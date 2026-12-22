@@ -1,0 +1,107 @@
+.visit-map-box {
+  background: #fff;
+  border: 1px solid rgba(110, 43, 38, 0.18);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(24, 16, 14, 0.18);
+}
+.visit-map-box-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  background: #6e2b26;
+  color: #f7f1e8;
+}
+.visit-map-box-head h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+.visit-map-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #f0c9a0;
+}
+.visit-map-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #5ad07a;
+  box-shadow: 0 0 0 0 rgba(90, 208, 122, 0.7);
+  animation: visit-map-pulse 1.6s infinite;
+}
+@keyframes visit-map-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(90, 208, 122, 0.7); }
+  70% { box-shadow: 0 0 0 9px rgba(90, 208, 122, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(90, 208, 122, 0); }
+}
+.visit-map-box-frame {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  height: auto;
+  background: #efe7dc;
+}
+.visit-map-box-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+.visit-map-box-info {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 14px 18px 16px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #3a2b26;
+  background: #fff;
+  border-top: 1px solid rgba(110, 43, 38, 0.12);
+}
+.visit-map-box-info p { margin: 0; }
+.visit-map-box-info strong { color: #241815; }
+.visit-map-box-pin {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  color: #6e2b26;
+  white-space: nowrap;
+}
+.visit-map-box-pin svg { width: 15px; height: 15px; }
+.visit-map-band {
+  padding: 56px 0;
+  background: #f4ede4;
+}
+.visit-map-band .visit-map-box {
+  max-width: 440px;
+  margin: 0;
+}
+.visit-map-side {
+  margin-top: 28px;
+}
+.visit-map-col { max-width: 460px; width: 100%; justify-self: end; }
+.visit-map-side .visit-map-box-frame { height: auto; }
+@media (max-width: 640px) {
+  .visit-map-box-frame { height: auto; }
+  .visit-map-col, .visit-map-band .visit-map-box { max-width: 100%; justify-self: stretch; }
+}
+
+.product-thumbs { grid-template-columns: repeat(auto-fit, minmax(72px, 1fr)); }
+.product-layout { gap: clamp(24px, 3vw, 48px); }
+
+.product-gallery { align-self: stretch; display: flex; flex-direction: column; }
+.product-main { flex: 1 1 auto; aspect-ratio: auto; min-height: 420px; }

@@ -1,0 +1,602 @@
+[
+  {
+    "file": "detail-001.webp",
+    "source": "pashmina-boteh.webp",
+    "label": "Kani weave detail",
+    "index": 1
+  },
+  {
+    "file": "detail-002.webp",
+    "source": "pashmina-boteh.webp",
+    "label": "Kani weave detail",
+    "index": 2
+  },
+  {
+    "file": "detail-003.webp",
+    "source": "pashmina-boteh.webp",
+    "label": "Kani weave detail",
+    "index": 3
+  },
+  {
+    "file": "detail-004.webp",
+    "source": "pashmina-boteh.webp",
+    "label": "Kani weave detail",
+    "index": 4
+  },
+  {
+    "file": "detail-005.webp",
+    "source": "pashmina-boteh.webp",
+    "label": "Kani weave detail",
+    "index": 5
+  },
+  {
+    "file": "detail-006.webp",
+    "source": "pashmina-boteh.webp",
+    "label": "Kani weave detail",
+    "index": 6
+  },
+  {
+    "file": "detail-007.webp",
+    "source": "pashmina-boteh.webp",
+    "label": "Kani weave detail",
+    "index": 7
+  },
+  {
+    "file": "detail-008.webp",
+    "source": "pashmina-boteh.webp",
+    "label": "Kani weave detail",
+    "index": 8
+  },
+  {
+    "file": "detail-009.webp",
+    "source": "pashmina-boteh.webp",
+    "label": "Kani weave detail",
+    "index": 9
+  },
+  {
+    "file": "detail-010.webp",
+    "source": "pashmina-boteh.webp",
+    "label": "Kani weave detail",
+    "index": 10
+  },
+  {
+    "file": "detail-011.webp",
+    "source": "embroidered-pashmina.webp",
+    "label": "Sozni embroidery detail",
+    "index": 11
+  },
+  {
+    "file": "detail-012.webp",
+    "source": "embroidered-pashmina.webp",
+    "label": "Sozni embroidery detail",
+    "index": 12
+  },
+  {
+    "file": "detail-013.webp",
+    "source": "embroidered-pashmina.webp",
+    "label": "Sozni embroidery detail",
+    "index": 13
+  },
+  {
+    "file": "detail-014.webp",
+    "source": "embroidered-pashmina.webp",
+    "label": "Sozni embroidery detail",
+    "index": 14
+  },
+  {
+    "file": "detail-015.webp",
+    "source": "embroidered-pashmina.webp",
+    "label": "Sozni embroidery detail",
+    "index": 15
+  },
+  {
+    "file": "detail-016.webp",
+    "source": "embroidered-pashmina.webp",
+    "label": "Sozni embroidery detail",
+    "index": 16
+  },
+  {
+    "file": "detail-017.webp",
+    "source": "embroidered-pashmina.webp",
+    "label": "Sozni embroidery detail",
+    "index": 17
+  },
+  {
+    "file": "detail-018.webp",
+    "source": "embroidered-pashmina.webp",
+    "label": "Sozni embroidery detail",
+    "index": 18
+  },
+  {
+    "file": "detail-019.webp",
+    "source": "embroidered-pashmina.webp",
+    "label": "Sozni embroidery detail",
+    "index": 19
+  },
+  {
+    "file": "detail-020.webp",
+    "source": "embroidered-pashmina.webp",
+    "label": "Sozni embroidery detail",
+    "index": 20
+  },
+  {
+    "file": "detail-021.webp",
+    "source": "handwoven-pashmina.webp",
+    "label": "Handloom pashmina detail",
+    "index": 21
+  },
+  {
+    "file": "detail-022.webp",
+    "source": "handwoven-pashmina.webp",
+    "label": "Handloom pashmina detail",
+    "index": 22
+  },
+  {
+    "file": "detail-023.webp",
+    "source": "handwoven-pashmina.webp",
+    "label": "Handloom pashmina detail",
+    "index": 23
+  },
+  {
+    "file": "detail-024.webp",
+    "source": "handwoven-pashmina.webp",
+    "label": "Handloom pashmina detail",
+    "index": 24
+  },
+  {
+    "file": "detail-025.webp",
+    "source": "handwoven-pashmina.webp",
+    "label": "Handloom pashmina detail",
+    "index": 25
+  },
+  {
+    "file": "detail-026.webp",
+    "source": "handwoven-pashmina.webp",
+    "label": "Handloom pashmina detail",
+    "index": 26
+  },
+  {
+    "file": "detail-027.webp",
+    "source": "handwoven-pashmina.webp",
+    "label": "Handloom pashmina detail",
+    "index": 27
+  },
+  {
+    "file": "detail-028.webp",
+    "source": "handwoven-pashmina.webp",
+    "label": "Handloom pashmina detail",
+    "index": 28
+  },
+  {
+    "file": "detail-029.webp",
+    "source": "handwoven-pashmina.webp",
+    "label": "Handloom pashmina detail",
+    "index": 29
+  },
+  {
+    "file": "detail-030.webp",
+    "source": "handwoven-pashmina.webp",
+    "label": "Handloom pashmina detail",
+    "index": 30
+  },
+  {
+    "file": "detail-031.webp",
+    "source": "shawl.webp",
+    "label": "Shawl border detail",
+    "index": 31
+  },
+  {
+    "file": "detail-032.webp",
+    "source": "shawl.webp",
+    "label": "Shawl border detail",
+    "index": 32
+  },
+  {
+    "file": "detail-033.webp",
+    "source": "shawl.webp",
+    "label": "Shawl border detail",
+    "index": 33
+  },
+  {
+    "file": "detail-034.webp",
+    "source": "shawl.webp",
+    "label": "Shawl border detail",
+    "index": 34
+  },
+  {
+    "file": "detail-035.webp",
+    "source": "shawl.webp",
+    "label": "Shawl border detail",
+    "index": 35
+  },
+  {
+    "file": "detail-036.webp",
+    "source": "shawl.webp",
+    "label": "Shawl border detail",
+    "index": 36
+  },
+  {
+    "file": "detail-037.webp",
+    "source": "shawl.webp",
+    "label": "Shawl border detail",
+    "index": 37
+  },
+  {
+    "file": "detail-038.webp",
+    "source": "shawl.webp",
+    "label": "Shawl border detail",
+    "index": 38
+  },
+  {
+    "file": "detail-039.webp",
+    "source": "shawl.webp",
+    "label": "Shawl border detail",
+    "index": 39
+  },
+  {
+    "file": "detail-040.webp",
+    "source": "shawl.webp",
+    "label": "Shawl border detail",
+    "index": 40
+  },
+  {
+    "file": "detail-041.webp",
+    "source": "motif.webp",
+    "label": "Boteh motif detail",
+    "index": 41
+  },
+  {
+    "file": "detail-042.webp",
+    "source": "motif.webp",
+    "label": "Boteh motif detail",
+    "index": 42
+  },
+  {
+    "file": "detail-043.webp",
+    "source": "motif.webp",
+    "label": "Boteh motif detail",
+    "index": 43
+  },
+  {
+    "file": "detail-044.webp",
+    "source": "motif.webp",
+    "label": "Boteh motif detail",
+    "index": 44
+  },
+  {
+    "file": "detail-045.webp",
+    "source": "motif.webp",
+    "label": "Boteh motif detail",
+    "index": 45
+  },
+  {
+    "file": "detail-046.webp",
+    "source": "motif.webp",
+    "label": "Boteh motif detail",
+    "index": 46
+  },
+  {
+    "file": "detail-047.webp",
+    "source": "motif.webp",
+    "label": "Boteh motif detail",
+    "index": 47
+  },
+  {
+    "file": "detail-048.webp",
+    "source": "motif.webp",
+    "label": "Boteh motif detail",
+    "index": 48
+  },
+  {
+    "file": "detail-049.webp",
+    "source": "motif.webp",
+    "label": "Boteh motif detail",
+    "index": 49
+  },
+  {
+    "file": "detail-050.webp",
+    "source": "motif.webp",
+    "label": "Boteh motif detail",
+    "index": 50
+  },
+  {
+    "file": "detail-051.webp",
+    "source": "millefleur-carpet.webp",
+    "label": "Millefleur carpet detail",
+    "index": 51
+  },
+  {
+    "file": "detail-052.webp",
+    "source": "millefleur-carpet.webp",
+    "label": "Millefleur carpet detail",
+    "index": 52
+  },
+  {
+    "file": "detail-053.webp",
+    "source": "millefleur-carpet.webp",
+    "label": "Millefleur carpet detail",
+    "index": 53
+  },
+  {
+    "file": "detail-054.webp",
+    "source": "millefleur-carpet.webp",
+    "label": "Millefleur carpet detail",
+    "index": 54
+  },
+  {
+    "file": "detail-055.webp",
+    "source": "millefleur-carpet.webp",
+    "label": "Millefleur carpet detail",
+    "index": 55
+  },
+  {
+    "file": "detail-056.webp",
+    "source": "millefleur-carpet.webp",
+    "label": "Millefleur carpet detail",
+    "index": 56
+  },
+  {
+    "file": "detail-057.webp",
+    "source": "millefleur-carpet.webp",
+    "label": "Millefleur carpet detail",
+    "index": 57
+  },
+  {
+    "file": "detail-058.webp",
+    "source": "millefleur-carpet.webp",
+    "label": "Millefleur carpet detail",
+    "index": 58
+  },
+  {
+    "file": "detail-059.webp",
+    "source": "millefleur-carpet.webp",
+    "label": "Millefleur carpet detail",
+    "index": 59
+  },
+  {
+    "file": "detail-060.webp",
+    "source": "millefleur-carpet.webp",
+    "label": "Millefleur carpet detail",
+    "index": 60
+  },
+  {
+    "file": "detail-061.webp",
+    "source": "durbar-carpet.webp",
+    "label": "Durbar carpet detail",
+    "index": 61
+  },
+  {
+    "file": "detail-062.webp",
+    "source": "durbar-carpet.webp",
+    "label": "Durbar carpet detail",
+    "index": 62
+  },
+  {
+    "file": "detail-063.webp",
+    "source": "durbar-carpet.webp",
+    "label": "Durbar carpet detail",
+    "index": 63
+  },
+  {
+    "file": "detail-064.webp",
+    "source": "durbar-carpet.webp",
+    "label": "Durbar carpet detail",
+    "index": 64
+  },
+  {
+    "file": "detail-065.webp",
+    "source": "durbar-carpet.webp",
+    "label": "Durbar carpet detail",
+    "index": 65
+  },
+  {
+    "file": "detail-066.webp",
+    "source": "durbar-carpet.webp",
+    "label": "Durbar carpet detail",
+    "index": 66
+  },
+  {
+    "file": "detail-067.webp",
+    "source": "durbar-carpet.webp",
+    "label": "Durbar carpet detail",
+    "index": 67
+  },
+  {
+    "file": "detail-068.webp",
+    "source": "durbar-carpet.webp",
+    "label": "Durbar carpet detail",
+    "index": 68
+  },
+  {
+    "file": "detail-069.webp",
+    "source": "durbar-carpet.webp",
+    "label": "Durbar carpet detail",
+    "index": 69
+  },
+  {
+    "file": "detail-070.webp",
+    "source": "durbar-carpet.webp",
+    "label": "Durbar carpet detail",
+    "index": 70
+  },
+  {
+    "file": "detail-071.webp",
+    "source": "woolen-carpet.webp",
+    "label": "Wool carpet detail",
+    "index": 71
+  },
+  {
+    "file": "detail-072.webp",
+    "source": "woolen-carpet.webp",
+    "label": "Wool carpet detail",
+    "index": 72
+  },
+  {
+    "file": "detail-073.webp",
+    "source": "woolen-carpet.webp",
+    "label": "Wool carpet detail",
+    "index": 73
+  },
+  {
+    "file": "detail-074.webp",
+    "source": "woolen-carpet.webp",
+    "label": "Wool carpet detail",
+    "index": 74
+  },
+  {
+    "file": "detail-075.webp",
+    "source": "woolen-carpet.webp",
+    "label": "Wool carpet detail",
+    "index": 75
+  },
+  {
+    "file": "detail-076.webp",
+    "source": "woolen-carpet.webp",
+    "label": "Wool carpet detail",
+    "index": 76
+  },
+  {
+    "file": "detail-077.webp",
+    "source": "woolen-carpet.webp",
+    "label": "Wool carpet detail",
+    "index": 77
+  },
+  {
+    "file": "detail-078.webp",
+    "source": "woolen-carpet.webp",
+    "label": "Wool carpet detail",
+    "index": 78
+  },
+  {
+    "file": "detail-079.webp",
+    "source": "woolen-carpet.webp",
+    "label": "Wool carpet detail",
+    "index": 79
+  },
+  {
+    "file": "detail-080.webp",
+    "source": "woolen-carpet.webp",
+    "label": "Wool carpet detail",
+    "index": 80
+  },
+  {
+    "file": "detail-081.webp",
+    "source": "papier-mache-boxes.webp",
+    "label": "Papier-mache detail",
+    "index": 81
+  },
+  {
+    "file": "detail-082.webp",
+    "source": "papier-mache-boxes.webp",
+    "label": "Papier-mache detail",
+    "index": 82
+  },
+  {
+    "file": "detail-083.webp",
+    "source": "papier-mache-boxes.webp",
+    "label": "Papier-mache detail",
+    "index": 83
+  },
+  {
+    "file": "detail-084.webp",
+    "source": "papier-mache-boxes.webp",
+    "label": "Papier-mache detail",
+    "index": 84
+  },
+  {
+    "file": "detail-085.webp",
+    "source": "papier-mache-boxes.webp",
+    "label": "Papier-mache detail",
+    "index": 85
+  },
+  {
+    "file": "detail-086.webp",
+    "source": "papier-mache-boxes.webp",
+    "label": "Papier-mache detail",
+    "index": 86
+  },
+  {
+    "file": "detail-087.webp",
+    "source": "papier-mache-boxes.webp",
+    "label": "Papier-mache detail",
+    "index": 87
+  },
+  {
+    "file": "detail-088.webp",
+    "source": "papier-mache-boxes.webp",
+    "label": "Papier-mache detail",
+    "index": 88
+  },
+  {
+    "file": "detail-089.webp",
+    "source": "papier-mache-boxes.webp",
+    "label": "Papier-mache detail",
+    "index": 89
+  },
+  {
+    "file": "detail-090.webp",
+    "source": "papier-mache-boxes.webp",
+    "label": "Papier-mache detail",
+    "index": 90
+  },
+  {
+    "file": "detail-091.webp",
+    "source": "woodcarving.webp",
+    "label": "Walnut carving detail",
+    "index": 91
+  },
+  {
+    "file": "detail-092.webp",
+    "source": "woodcarving.webp",
+    "label": "Walnut carving detail",
+    "index": 92
+  },
+  {
+    "file": "detail-093.webp",
+    "source": "woodcarving.webp",
+    "label": "Walnut carving detail",
+    "index": 93
+  },
+  {
+    "file": "detail-094.webp",
+    "source": "woodcarving.webp",
+    "label": "Walnut carving detail",
+    "index": 94
+  },
+  {
+    "file": "detail-095.webp",
+    "source": "woodcarving.webp",
+    "label": "Walnut carving detail",
+    "index": 95
+  },
+  {
+    "file": "detail-096.webp",
+    "source": "woodcarving.webp",
+    "label": "Walnut carving detail",
+    "index": 96
+  },
+  {
+    "file": "detail-097.webp",
+    "source": "woodcarving.webp",
+    "label": "Walnut carving detail",
+    "index": 97
+  },
+  {
+    "file": "detail-098.webp",
+    "source": "woodcarving.webp",
+    "label": "Walnut carving detail",
+    "index": 98
+  },
+  {
+    "file": "detail-099.webp",
+    "source": "woodcarving.webp",
+    "label": "Walnut carving detail",
+    "index": 99
+  },
+  {
+    "file": "detail-100.webp",
+    "source": "woodcarving.webp",
+    "label": "Walnut carving detail",
+    "index": 100
+  }
+]
