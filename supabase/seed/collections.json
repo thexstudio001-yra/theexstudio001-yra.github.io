@@ -1,0 +1,33 @@
+[
+  {
+    "slug": "new-arrivals",
+    "name": "New Arrivals",
+    "description": "The latest pieces to reach the counter at Spencer Plaza.",
+    "badge": "New",
+    "is_active": true,
+    "sort_order": 0,
+    "product_ids": [
+      "pash-pure-pashmina-border-shawl",
+      "pash-pure-pashmina-kani-border-shawl",
+      "pash-pure-pashmina-soozni-shawl",
+      "pash-soozni-work-pure-pashmina",
+      "pash-kashmiri-embroidery-pashmina",
+      "pash-embroidery-pashmina",
+      "pash-ladies-pure-kashmiri-shawl",
+      "pash-ladies-kashmiri-shawl"
+    ]
+  },
+  {
+    "slug": "best-collection",
+    "name": "Best Collection",
+    "description": "Signature pieces from the counter, chosen for the craft and the story.",
+    "badge": "Best",
+    "is_active": true,
+    "sort_order": 1,
+    "product_ids": [
+      "kani-indigo",
+      "carpet-millefleur",
+      "box-crimson"
+    ]
+  }
+]

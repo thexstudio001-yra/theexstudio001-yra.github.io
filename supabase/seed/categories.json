@@ -1,0 +1,53 @@
+[
+  {
+    "slug": "pashmina",
+    "label": "Pashmina",
+    "title": "The pashmina counter",
+    "lede": "Shawls and wraps woven in the Valley, chosen for the light in Chennai.",
+    "filters": [
+      "Kani",
+      "Sozni",
+      "Handloom",
+      "Embroidery",
+      "Jamawar",
+      "Kalamkari"
+    ],
+    "sort_order": 0,
+    "is_active": true
+  },
+  {
+    "slug": "carpets",
+    "label": "Carpets",
+    "title": "The carpet room",
+    "lede": "Hand-knotted carpets in silk and wool, one knot at a time.",
+    "filters": [
+      "Silk",
+      "Wool"
+    ],
+    "sort_order": 1,
+    "is_active": true
+  },
+  {
+    "slug": "objects",
+    "label": "Objects",
+    "title": "Small objects, fine detail",
+    "lede": "Papier-mâché and carved walnut for the shelf and the desk.",
+    "filters": [
+      "Papier-mâché",
+      "Walnut"
+    ],
+    "sort_order": 2,
+    "is_active": true
+  },
+  {
+    "slug": "neckscarf",
+    "label": "Neck Scarves",
+    "title": "The neck scarf counter",
+    "lede": "Soft wool scarves in different colours, knotted at the neck.",
+    "filters": [
+      "Wool"
+    ],
+    "sort_order": 3,
+    "is_active": true
+  }
+]

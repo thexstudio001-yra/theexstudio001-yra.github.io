@@ -1,0 +1,1003 @@
+[
+  {
+    "slug": "shipping",
+    "title": "Shipping & Returns | Kashmir Emporium",
+    "description": "Shipping and returns policy for Kashmir Emporium: dispatch times, delivery windows, packaging, returns, exchanges, refunds and customer support.",
+    "eyebrow": "Kashmir Emporium",
+    "heading": "Shipping & Returns",
+    "intro": "Every shawl carries a story. We make sure it reaches you with care.",
+    "note": "Delivery times are estimates and may vary depending on courier availability, location, weather, customs clearance and other circumstances.",
+    "link_label": "",
+    "link_href": "",
+    "blocks": [
+      {
+        "type": "cards",
+        "items": [
+          {
+            "label": "01",
+            "title": "Secure Packaging",
+            "body": "Carefully packed for delivery."
+          },
+          {
+            "label": "02",
+            "title": "Order Tracking",
+            "body": "Track your parcel online."
+          },
+          {
+            "label": "03",
+            "title": "Easy Returns",
+            "body": "Eligible products can be returned."
+          },
+          {
+            "label": "04",
+            "title": "Customer Support",
+            "body": "We're here to help."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "html": "At Kashmir Emporium, every shawl represents the beauty of Kashmiri craftsmanship, tradition and artistry. We take special care in preparing and delivering your order."
+      },
+      {
+        "type": "paragraph",
+        "html": "Our goal is to ensure that your shopping experience is smooth, secure and convenient."
+      },
+      {
+        "type": "heading",
+        "id": "shipping-policy",
+        "text": "1. Shipping Policy"
+      },
+      {
+        "type": "paragraph",
+        "html": "We aim to deliver every order safely and in excellent condition."
+      },
+      {
+        "type": "subheading",
+        "text": "Order Processing"
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          "Orders are generally processed within 1–3 business days after successful payment.",
+          "Orders placed on Sundays or public holidays may be processed on the next working day.",
+          "Each product is checked and carefully packed before dispatch.",
+          "You will receive an order confirmation after placing your order.",
+          "A shipping confirmation with tracking details will be shared once your order is dispatched."
+        ]
+      },
+      {
+        "type": "subheading",
+        "text": "Delivery Time"
+      },
+      {
+        "type": "paragraph",
+        "html": "Estimated delivery timelines:"
+      },
+      {
+        "type": "table",
+        "head": [
+          "Delivery Location",
+          "Estimated Time"
+        ],
+        "rows": [
+          [
+            "Within India – Major Cities",
+            "3–7 business days"
+          ],
+          [
+            "Other Indian Locations",
+            "5–10 business days"
+          ],
+          [
+            "Remote / Difficult-to-Reach Areas",
+            "7–12 business days"
+          ],
+          [
+            "International Orders",
+            "10–20 business days"
+          ]
+        ]
+      },
+      {
+        "type": "subheading",
+        "text": "Shipping Charges"
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          "Shipping charges will be displayed during checkout before payment.",
+          "Any free-shipping offer will be clearly mentioned on the website.",
+          "Additional charges, if applicable, will be shown before order confirmation.",
+          "International customers may be responsible for applicable customs duties, import taxes and other local charges."
+        ]
+      },
+      {
+        "type": "subheading",
+        "text": "Order Tracking"
+      },
+      {
+        "type": "paragraph",
+        "html": "Once your order has been dispatched:"
+      },
+      {
+        "type": "list",
+        "ordered": true,
+        "items": [
+          "You will receive a tracking number.",
+          "Open the Track an Order page.",
+          "Enter your Order ID and registered email or phone number.",
+          "View your shipment status."
+        ]
+      },
+      {
+        "type": "heading",
+        "id": "packaging-safety",
+        "text": "2. Packaging & Product Safety"
+      },
+      {
+        "type": "paragraph",
+        "html": "We understand the value of every Kashmiri shawl."
+      },
+      {
+        "type": "paragraph",
+        "html": "Therefore:"
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          "Products are inspected before dispatch.",
+          "Shawls are folded carefully.",
+          "Suitable protective packaging is used.",
+          "Embroidered and delicate products receive additional care.",
+          "Orders are packed to reduce the risk of damage during transportation."
+        ]
+      },
+      {
+        "type": "heading",
+        "id": "return-policy",
+        "text": "3. Return Policy"
+      },
+      {
+        "type": "paragraph",
+        "html": "We want you to be happy with your purchase."
+      },
+      {
+        "type": "paragraph",
+        "html": "Eligible products may be returned within 7 calendar days from the date of delivery."
+      },
+      {
+        "type": "subheading",
+        "text": "Return Eligibility"
+      },
+      {
+        "type": "paragraph",
+        "html": "A return request may be accepted if:"
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          "You received a damaged product.",
+          "You received a defective product.",
+          "The product is different from what you ordered.",
+          "The product does not match its description.",
+          "You received an incorrect item."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "html": "For a change-of-mind return, the product must:"
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          "Be unused and unworn.",
+          "Be in its original condition.",
+          "Have all original tags and packaging.",
+          "Include any accessories or certificates supplied with it."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "html": "Products that are personalised or specially customised may not qualify for change-of-mind returns. This does not affect your legal rights where a product is defective, deficient, spurious or not as described."
+      },
+      {
+        "type": "subheading",
+        "text": "How to Request a Return"
+      },
+      {
+        "type": "list",
+        "ordered": true,
+        "items": [
+          "Visit our Contact Us or Returns page.",
+          "Enter your Order ID.",
+          "Select the reason for return.",
+          "Upload photographs of the product if relevant.",
+          "Submit your request.",
+          "Our customer support team will review your request and provide return instructions."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "html": "Please wait for return instructions before sending a product back."
+      },
+      {
+        "type": "heading",
+        "id": "exchange-policy",
+        "text": "4. Exchange Policy"
+      },
+      {
+        "type": "paragraph",
+        "html": "Exchange requests may be accepted for eligible products, subject to stock availability."
+      },
+      {
+        "type": "paragraph",
+        "html": "Exchange may be requested when:"
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          "The wrong product was delivered.",
+          "The product arrived damaged.",
+          "An eligible product has a manufacturing defect."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "html": "Contact our customer support team with your Order ID and product details."
+      },
+      {
+        "type": "heading",
+        "id": "refund-policy",
+        "text": "5. Refund Policy"
+      },
+      {
+        "type": "paragraph",
+        "html": "Once an approved return reaches us, the product will be inspected."
+      },
+      {
+        "type": "paragraph",
+        "html": "After the return is approved:"
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          "Prepaid orders will generally be refunded to the original payment method.",
+          "For Cash on Delivery orders, refund arrangements will be communicated by our support team.",
+          "Refund processing will generally take 5–7 business days after approval, subject to the payment provider and bank.",
+          "Any applicable refund status will be shared with the customer."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "html": "Shipping charges, if any, will be refunded according to the applicable return reason and policy."
+      },
+      {
+        "type": "heading",
+        "id": "order-cancellation",
+        "text": "6. Order Cancellation"
+      },
+      {
+        "type": "paragraph",
+        "html": "Customers may request cancellation before the order is dispatched."
+      },
+      {
+        "type": "paragraph",
+        "html": "Once an order has been dispatched, cancellation may no longer be possible through the normal cancellation process. Customers may contact support for assistance."
+      },
+      {
+        "type": "paragraph",
+        "html": "Approved prepaid cancellations will be refunded through the applicable payment method."
+      },
+      {
+        "type": "paragraph",
+        "html": "No unfair cancellation charges will be imposed."
+      },
+      {
+        "type": "heading",
+        "id": "damaged-incorrect",
+        "text": "7. Damaged or Incorrect Products"
+      },
+      {
+        "type": "paragraph",
+        "html": "If your order arrives damaged or incorrect:"
+      },
+      {
+        "type": "list",
+        "ordered": true,
+        "items": [
+          "Contact us as soon as reasonably possible.",
+          "Share your Order ID.",
+          "Provide clear photographs of the product and packaging.",
+          "Our team will review the issue.",
+          "We will arrange an appropriate resolution, such as replacement, return or refund, as applicable."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "html": "Please retain the original packaging until the issue is resolved."
+      },
+      {
+        "type": "heading",
+        "id": "delayed-undelivered",
+        "text": "8. Delayed or Undelivered Orders"
+      },
+      {
+        "type": "paragraph",
+        "html": "If your order is delayed:"
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          "Check your tracking information.",
+          "Contact our support team if tracking is not updated.",
+          "We will coordinate with the courier partner.",
+          "We will assist you in resolving delivery issues."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "html": "Delivery delays caused by circumstances beyond our control may affect estimated delivery dates. Your applicable consumer rights remain unaffected."
+      },
+      {
+        "type": "heading",
+        "id": "international-shipping",
+        "text": "9. International Shipping"
+      },
+      {
+        "type": "paragraph",
+        "html": "International orders may be subject to:"
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          "Customs duties.",
+          "Import taxes.",
+          "Local delivery charges.",
+          "Customs inspections.",
+          "Country-specific import restrictions."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "html": "Any applicable customs charges and responsibilities will be communicated as clearly as possible before purchase."
+      },
+      {
+        "type": "heading",
+        "id": "contact-support",
+        "text": "10. Contact & Customer Support"
+      },
+      {
+        "type": "paragraph",
+        "html": "For shipping, returns, exchanges and refund assistance:"
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          "<strong>Email:</strong> <a href=\"mailto:shibiramarts@hotmail.com\">shibiramarts@hotmail.com</a>",
+          "<strong>Phone:</strong> <a href=\"tel:+919840168196\">+91 98401 68196</a>",
+          "<strong>Business Address:</strong> F 110 &amp; F 53, First Floor, Second Phase, Spencer Plaza, 769 Anna Salai, Chennai 600002",
+          "<strong>Customer Support Hours:</strong> Daily, 9:30am–9:00pm",
+          "<strong>Grievance Officer:</strong> [Name and Designation]",
+          "<strong>Grievance Email:</strong> [Official Grievance Email]"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "html": "We aim to acknowledge consumer complaints within 48 hours and resolve them within the applicable legal timeline."
+      }
+    ],
+    "is_published": true,
+    "sort_order": 0
+  },
+  {
+    "slug": "care",
+    "title": "Care & Repair | Kashmir Emporium",
+    "description": "Care and repair guide for Kashmir Emporium shawls: cleaning, drying, storage, embroidery care, repair services and how to request a repair.",
+    "eyebrow": "Kashmir Emporium",
+    "heading": "Care & Repair",
+    "intro": "Preserving the Beauty of Kashmiri Craftsmanship",
+    "note": "",
+    "link_label": "",
+    "link_href": "",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "html": "Every Kashmir Emporium shawl is a piece of art. With proper care and gentle handling, you can preserve its beauty, softness and craftsmanship for years to come."
+      },
+      {
+        "type": "heading",
+        "id": "shawl-care",
+        "text": "1. How to Care for Your Shawl"
+      },
+      {
+        "type": "subheading",
+        "text": "Gentle Handling"
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          "Handle your shawl with clean, dry hands.",
+          "Avoid pulling delicate threads or embroidery.",
+          "Keep away from rough surfaces and sharp objects."
+        ]
+      },
+      {
+        "type": "subheading",
+        "text": "Cleaning"
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          "Professional dry cleaning is recommended for delicate Pashmina and embroidered shawls.",
+          "Avoid harsh detergents and bleach.",
+          "Do not scrub or wring the fabric.",
+          "Always follow the care instructions provided with your product."
+        ]
+      },
+      {
+        "type": "subheading",
+        "text": "Drying"
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          "Avoid direct sunlight for long periods.",
+          "Do not tumble dry.",
+          "Lay the shawl flat on a clean, dry surface when appropriate."
+        ]
+      },
+      {
+        "type": "subheading",
+        "text": "Storage"
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          "Store in a clean, dry and breathable fabric bag.",
+          "Avoid damp places and excessive humidity.",
+          "Fold gently and refold occasionally.",
+          "Keep away from perfumes, sprays and direct heat."
+        ]
+      },
+      {
+        "type": "heading",
+        "id": "embroidery-care",
+        "text": "2. Embroidery Care"
+      },
+      {
+        "type": "paragraph",
+        "html": "Our embroidered shawls require extra attention."
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          "Avoid snagging embroidery on jewellery or sharp accessories.",
+          "Do not pull loose threads.",
+          "Avoid excessive friction.",
+          "Store embroidered shawls separately from rough fabrics."
+        ]
+      },
+      {
+        "type": "heading",
+        "id": "repair-services",
+        "text": "3. Repair Services"
+      },
+      {
+        "type": "paragraph",
+        "html": "We understand that treasured shawls may need occasional care and restoration."
+      },
+      {
+        "type": "paragraph",
+        "html": "Kashmir Emporium offers assistance for eligible repair enquiries, subject to product condition and service availability."
+      },
+      {
+        "type": "paragraph",
+        "html": "Our repair assistance may include:"
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          "Minor thread repairs.",
+          "Loose embroidery assistance.",
+          "Small fabric damage assessment.",
+          "Tassel and fringe repair assessment.",
+          "Guidance on professional shawl restoration."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "html": "Repair services, charges and turnaround times will be confirmed after inspection."
+      },
+      {
+        "type": "heading",
+        "id": "request-repair",
+        "text": "4. Request a Repair"
+      },
+      {
+        "type": "paragraph",
+        "html": "If your shawl needs attention, please contact our team."
+      },
+      {
+        "type": "subheading",
+        "text": "Repair Request Details"
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          "Full Name",
+          "Email Address",
+          "Phone Number",
+          "Order ID",
+          "Product Name",
+          "Type of Repair",
+          "Description of the Issue",
+          "Upload Product Images"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "html": "Our customer care team will review your request and contact you with the next steps."
+      },
+      {
+        "type": "heading",
+        "id": "important-information",
+        "text": "5. Important Information"
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          "Repair approval depends on product condition.",
+          "Repair charges may apply.",
+          "Repair timelines depend on the nature of the damage.",
+          "Please do not send your product before receiving instructions from our team.",
+          "Normal wear and tear may not qualify for complimentary repair."
+        ]
+      },
+      {
+        "type": "heading",
+        "id": "our-promise",
+        "text": "Our Promise"
+      },
+      {
+        "type": "paragraph",
+        "html": "At Kashmir Emporium, we believe every shawl deserves thoughtful care. Our aim is to help preserve the beauty, artistry and tradition woven into every piece."
+      },
+      {
+        "type": "paragraph",
+        "html": "<strong>Kashmir Emporium – A Tradition Woven with Love.</strong>"
+      }
+    ],
+    "is_published": true,
+    "sort_order": 1
+  },
+  {
+    "slug": "terms",
+    "title": "Terms & Conditions | Kashmir Emporium",
+    "description": "Terms and conditions for Kashmir Emporium: website usage, products, pricing, payments, orders, shipping, returns, intellectual property, privacy and contact information.",
+    "eyebrow": "Kashmir Emporium",
+    "heading": "Terms & Conditions",
+    "intro": "Welcome to Kashmir Emporium. By accessing or using our website, you agree to the following Terms & Conditions. Please read them carefully before making a purchase.",
+    "note": "Last Updated: 24 December 2026",
+    "link_label": "",
+    "link_href": "",
+    "blocks": [
+      {
+        "type": "heading",
+        "id": "website-usage",
+        "text": "1. Website Usage"
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          "Users must use this website for lawful purposes only.",
+          "You must not misuse, damage or disrupt the website.",
+          "All website content is protected by applicable intellectual property laws."
+        ]
+      },
+      {
+        "type": "heading",
+        "id": "products-descriptions",
+        "text": "2. Products & Descriptions"
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          "We aim to display accurate product descriptions, images and details.",
+          "Colours may vary slightly due to screen settings and lighting.",
+          "Product availability is subject to stock."
+        ]
+      },
+      {
+        "type": "heading",
+        "id": "pricing-payments",
+        "text": "3. Pricing & Payments"
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          "All product prices are displayed in the selected currency.",
+          "Prices may change without prior notice.",
+          "Orders are subject to successful payment confirmation.",
+          "Applicable taxes and delivery charges will be displayed at checkout."
+        ]
+      },
+      {
+        "type": "heading",
+        "id": "orders-confirmation",
+        "text": "4. Orders & Confirmation"
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          "Customers must provide accurate contact and delivery details.",
+          "Order confirmation will be sent after successful placement.",
+          "Kashmir Emporium reserves the right to cancel orders for valid reasons, subject to applicable law."
+        ]
+      },
+      {
+        "type": "heading",
+        "id": "shipping-delivery",
+        "text": "5. Shipping & Delivery"
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          "Orders will be processed and dispatched according to our <a href=\"/theexstudio001-yra.github.io/shipping\">Shipping Policy</a>.",
+          "Delivery timelines are estimates and may vary by location.",
+          "Customers can track eligible orders through our <a href=\"/theexstudio001-yra.github.io/order\">Track an Order</a> page."
+        ]
+      },
+      {
+        "type": "heading",
+        "id": "returns-exchanges-refunds",
+        "text": "6. Returns, Exchanges & Refunds"
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          "Returns, exchanges and refunds are governed by our <a href=\"/theexstudio001-yra.github.io/shipping\">Shipping &amp; Returns Policy</a>.",
+          "Customers must follow the applicable return procedure.",
+          "Defective, damaged or incorrectly delivered products will be handled according to applicable consumer laws."
+        ]
+      },
+      {
+        "type": "heading",
+        "id": "intellectual-property",
+        "text": "7. Intellectual Property"
+      },
+      {
+        "type": "paragraph",
+        "html": "All website content, including logos, photographs, designs, text, graphics and product descriptions, belongs to Kashmir Emporium or its respective rights holders."
+      },
+      {
+        "type": "paragraph",
+        "html": "Unauthorised copying, reproduction or commercial use is prohibited."
+      },
+      {
+        "type": "heading",
+        "id": "user-accounts",
+        "text": "8. User Accounts"
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          "Customers are responsible for maintaining the confidentiality of their login details.",
+          "Information provided during registration must be accurate.",
+          "Any suspicious account activity should be reported to customer support."
+        ]
+      },
+      {
+        "type": "heading",
+        "id": "privacy-security",
+        "text": "9. Privacy & Security"
+      },
+      {
+        "type": "paragraph",
+        "html": "Customer information is handled according to our <a href=\"/theexstudio001-yra.github.io/privacy\">Privacy Policy</a>. We take reasonable measures to protect personal information and secure transactions."
+      },
+      {
+        "type": "heading",
+        "id": "product-authenticity",
+        "text": "10. Product Authenticity"
+      },
+      {
+        "type": "paragraph",
+        "html": "Product descriptions and authenticity claims will be based on the actual characteristics and supporting documentation of the products offered. Customers can contact us for product-related information."
+      },
+      {
+        "type": "heading",
+        "id": "limitation-liability",
+        "text": "11. Limitation of Liability"
+      },
+      {
+        "type": "paragraph",
+        "html": "Kashmir Emporium will take reasonable steps to maintain website availability and accurate information. Nothing in these Terms excludes or limits any consumer rights or liability that cannot legally be excluded."
+      },
+      {
+        "type": "heading",
+        "id": "changes-to-terms",
+        "text": "12. Changes to Terms"
+      },
+      {
+        "type": "paragraph",
+        "html": "Kashmir Emporium may update these Terms &amp; Conditions when necessary. Updated terms will be published on this page with a revised date."
+      },
+      {
+        "type": "heading",
+        "id": "governing-law",
+        "text": "13. Governing Law"
+      },
+      {
+        "type": "paragraph",
+        "html": "These Terms &amp; Conditions are governed by the applicable laws of India. Any disputes will be handled by the competent courts having jurisdiction, subject to applicable law."
+      },
+      {
+        "type": "heading",
+        "id": "contact-information",
+        "text": "14. Contact Information"
+      },
+      {
+        "type": "paragraph",
+        "html": "For questions regarding these Terms &amp; Conditions, contact us:"
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          "<strong>Brand:</strong> Kashmir Emporium",
+          "<strong>Email:</strong> <a href=\"mailto:shibiramarts@hotmail.com\">shibiramarts@hotmail.com</a>",
+          "<strong>Phone:</strong> <a href=\"tel:+919840168196\">+91 98401 68196</a>",
+          "<strong>Address:</strong> F 110 &amp; F 53, First Floor, Second Phase, Spencer Plaza, 769 Anna Salai, Chennai 600002"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "html": "<strong>Kashmir Emporium – A Tradition Woven with Love.</strong>"
+      }
+    ],
+    "is_published": true,
+    "sort_order": 2
+  },
+  {
+    "slug": "privacy",
+    "title": "Privacy Policy | Kashmir Emporium",
+    "description": "Kashmir Emporium Privacy Policy: information we collect, how we use it, payment security, cookies, sharing, data protection, your privacy rights and contact details.",
+    "eyebrow": "Kashmir Emporium",
+    "heading": "Privacy Policy",
+    "intro": "At Kashmir Emporium, we respect your privacy and are committed to protecting your personal information. This Privacy Policy explains how we collect, use, store and protect your information when you visit or shop on our website.",
+    "note": "Last Updated: 24 December 2026",
+    "link_label": "",
+    "link_href": "",
+    "blocks": [
+      {
+        "type": "heading",
+        "id": "information-we-collect",
+        "text": "1. Information We Collect"
+      },
+      {
+        "type": "paragraph",
+        "html": "We may collect the following information:"
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          "Full name",
+          "Email address",
+          "Phone number",
+          "Billing and shipping address",
+          "Order and purchase details",
+          "Payment transaction details",
+          "Website usage and browsing information"
+        ]
+      },
+      {
+        "type": "heading",
+        "id": "how-we-use-your-information",
+        "text": "2. How We Use Your Information"
+      },
+      {
+        "type": "paragraph",
+        "html": "We use your information to:"
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          "Process and deliver your orders.",
+          "Send order confirmations and updates.",
+          "Provide customer support.",
+          "Manage returns, refunds and exchanges.",
+          "Improve our website and shopping experience.",
+          "Send promotional updates where you have given consent.",
+          "Prevent fraudulent transactions."
+        ]
+      },
+      {
+        "type": "heading",
+        "id": "payment-security",
+        "text": "3. Payment Security"
+      },
+      {
+        "type": "paragraph",
+        "html": "Payments are processed through secure third-party payment providers. Kashmir Emporium does not store complete debit card, credit card or banking passwords on its website."
+      },
+      {
+        "type": "heading",
+        "id": "cookies",
+        "text": "4. Cookies"
+      },
+      {
+        "type": "paragraph",
+        "html": "Our website may use cookies to:"
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          "Remember your shopping cart.",
+          "Improve website performance.",
+          "Understand website traffic.",
+          "Provide a better browsing experience."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "html": "You can manage cookies through your browser settings."
+      },
+      {
+        "type": "heading",
+        "id": "sharing-of-information",
+        "text": "5. Sharing of Information"
+      },
+      {
+        "type": "paragraph",
+        "html": "We do not sell your personal information. We may share necessary information with trusted service providers such as:"
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          "Payment gateways",
+          "Delivery and courier partners",
+          "Website hosting providers",
+          "Customer support services"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "html": "Information is shared only when necessary for business operations, legal compliance or providing our services."
+      },
+      {
+        "type": "heading",
+        "id": "data-protection",
+        "text": "6. Data Protection"
+      },
+      {
+        "type": "paragraph",
+        "html": "We take reasonable technical and organisational measures to protect customer information against unauthorised access, misuse, loss or disclosure."
+      },
+      {
+        "type": "heading",
+        "id": "your-privacy-rights",
+        "text": "7. Your Privacy Rights"
+      },
+      {
+        "type": "paragraph",
+        "html": "You may request to:"
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          "Access your personal information.",
+          "Correct inaccurate information.",
+          "Update your account details.",
+          "Request deletion of eligible personal information.",
+          "Withdraw consent for promotional communications."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "html": "Some information may need to be retained where required by law."
+      },
+      {
+        "type": "heading",
+        "id": "third-party-websites",
+        "text": "8. Third-Party Websites"
+      },
+      {
+        "type": "paragraph",
+        "html": "Our website may contain links to third-party websites. We are not responsible for their privacy policies or practices. Please review their policies before sharing personal information."
+      },
+      {
+        "type": "heading",
+        "id": "childrens-privacy",
+        "text": "9. Children's Privacy"
+      },
+      {
+        "type": "paragraph",
+        "html": "Our website is not intended for children under 18 to make purchases independently. We do not knowingly collect children's personal information without appropriate consent."
+      },
+      {
+        "type": "heading",
+        "id": "changes-to-this-privacy-policy",
+        "text": "10. Changes to This Privacy Policy"
+      },
+      {
+        "type": "paragraph",
+        "html": "Kashmir Emporium may update this Privacy Policy from time to time. Any changes will be published on this page with the updated effective date."
+      },
+      {
+        "type": "heading",
+        "id": "contact-us",
+        "text": "11. Contact Us"
+      },
+      {
+        "type": "paragraph",
+        "html": "If you have any questions about this Privacy Policy, please contact us:"
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          "<strong>Brand:</strong> Kashmir Emporium",
+          "<strong>Email:</strong> <a href=\"mailto:shibiramarts@hotmail.com\">shibiramarts@hotmail.com</a>",
+          "<strong>Phone:</strong> <a href=\"tel:+919840168196\">+91 98401 68196</a>",
+          "<strong>Address:</strong> F 110 &amp; F 53, First Floor, Second Phase, Spencer Plaza, 769 Anna Salai, Chennai 600002"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "html": "<strong>© Kashmir Emporium. All Rights Reserved.</strong>"
+      }
+    ],
+    "is_published": true,
+    "sort_order": 3
+  },
+  {
+    "slug": "credits",
+    "title": "Image credits | Kashmir Emporium",
+    "description": "Image credits for the Kashmir Emporium design prototype.",
+    "eyebrow": "",
+    "heading": "Image credits",
+    "intro": "Reference images for the design prototype. They will be replaced with photography of the shop's own stock.",
+    "note": "",
+    "link_label": "Shop the collection",
+    "link_href": "/theexstudio001-yra.github.io/collection",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "html": "These images are used to show the kind of object the shop carries, not to represent specific stock. Files have been cropped and resized for the web. Where an image is licensed CC BY-SA, the cropped and resized version on this site is shared under the same licence."
+      }
+    ],
+    "is_published": true,
+    "sort_order": 4
+  }
+]

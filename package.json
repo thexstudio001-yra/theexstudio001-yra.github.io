@@ -1,0 +1,26 @@
+{
+  "name": "kashmir-emporium-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Supabase backend (Postgres, Auth, Storage, Edge Functions) for the Kashmir Emporium static site",
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env scripts/dev-all.mjs",
+    "dev:api": "node --env-file-if-exists=.env scripts/dev-api.mjs",
+    "dev:site": "node scripts/dev-site.mjs",
+    "extract": "node scripts/extract-catalog.mjs && node scripts/extract-help.mjs",
+    "build:seed": "node scripts/build-seed-sql.mjs && node scripts/build-help-sql.mjs",
+    "seed:rebuild": "npm run extract && npm run build:seed",
+    "test:sql": "node scripts/test-sql.mjs",
+    "check:fn": "deno check --config supabase/functions/api/deno.json supabase/functions/api/index.ts",
+    "create-admin": "node --env-file-if-exists=.env scripts/create-admin.mjs",
+    "smoke": "node --env-file-if-exists=.env scripts/smoke-test.mjs"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "deno": "^2.9.10"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

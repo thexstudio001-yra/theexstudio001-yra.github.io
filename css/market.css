@@ -966,6 +966,33 @@ textarea {
   padding-block: clamp(44px, 6vw, 72px);
 }
 
+.visit--single {
+  padding-block: 0;
+}
+
+.visit-grid--single {
+  grid-template-columns: minmax(0, 1fr);
+  padding-block: clamp(36px, 4.5vw, 56px);
+}
+
+.visit-grid--single .visit-details {
+  margin-top: 18px;
+}
+
+.visit-grid--single .visit-actions {
+  margin-top: 20px;
+}
+
+.visit-grid--single .visit-copy {
+  max-width: 680px;
+}
+
+.visit-grid--single .visit-actions {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
 .visit-copy h2 {
   font-family: var(--display);
   font-size: clamp(32px, 4vw, 48px);

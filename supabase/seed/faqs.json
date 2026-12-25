@@ -1,0 +1,178 @@
+[
+  {
+    "category": "1. Products & Authenticity",
+    "question": "Q1. What types of shawls do you offer?",
+    "answer": "We offer a collection of Kashmiri shawls, including Pashmina, embroidered, woollen and traditional handcrafted shawls.",
+    "sort_order": 0,
+    "is_active": true,
+    "source_section": "products-authenticity"
+  },
+  {
+    "category": "1. Products & Authenticity",
+    "question": "Q2. Are your shawls handmade?",
+    "answer": "Our collection includes traditional handcrafted pieces and other selected designs. Please check the individual product description for details.",
+    "sort_order": 1,
+    "is_active": true,
+    "source_section": "products-authenticity"
+  },
+  {
+    "category": "1. Products & Authenticity",
+    "question": "Q3. How can I know the authenticity of a Pashmina shawl?",
+    "answer": "Please refer to the product description and any authenticity documentation provided with the product.",
+    "sort_order": 2,
+    "is_active": true,
+    "source_section": "products-authenticity"
+  },
+  {
+    "category": "1. Products & Authenticity",
+    "question": "Q4. Will the actual product look exactly like the website image?",
+    "answer": "Slight colour variations may occur due to lighting, photography and screen settings.",
+    "sort_order": 3,
+    "is_active": true,
+    "source_section": "products-authenticity"
+  },
+  {
+    "category": "2. Orders & Payments",
+    "question": "Q5. How can I place an order?",
+    "answer": "Select your favourite shawl, add it to your shopping bag, proceed to checkout and complete your payment.",
+    "sort_order": 4,
+    "is_active": true,
+    "source_section": "orders-payments"
+  },
+  {
+    "category": "2. Orders & Payments",
+    "question": "Q6. Can I modify my order after placing it?",
+    "answer": "Please contact our customer support team as soon as possible. Changes depend on the order processing status.",
+    "sort_order": 5,
+    "is_active": true,
+    "source_section": "orders-payments"
+  },
+  {
+    "category": "2. Orders & Payments",
+    "question": "Q7. Which payment methods are accepted?",
+    "answer": "Available payment methods will be displayed during checkout.",
+    "sort_order": 6,
+    "is_active": true,
+    "source_section": "orders-payments"
+  },
+  {
+    "category": "2. Orders & Payments",
+    "question": "Q8. Will I receive an order confirmation?",
+    "answer": "Yes, an order confirmation will be sent to your registered email or phone number.",
+    "sort_order": 7,
+    "is_active": true,
+    "source_section": "orders-payments"
+  },
+  {
+    "category": "3. Shipping & Delivery",
+    "question": "Q9. How long does delivery take?",
+    "answer": "Delivery timelines depend on your location and are displayed during checkout or in our Shipping & Returns policy.",
+    "sort_order": 8,
+    "is_active": true,
+    "source_section": "shipping-delivery"
+  },
+  {
+    "category": "3. Shipping & Delivery",
+    "question": "Q10. Do you offer international shipping?",
+    "answer": "International shipping availability will be displayed during checkout.",
+    "sort_order": 9,
+    "is_active": true,
+    "source_section": "shipping-delivery"
+  },
+  {
+    "category": "3. Shipping & Delivery",
+    "question": "Q11. How can I track my order?",
+    "answer": "Visit the Track an Order page and enter your order details.",
+    "sort_order": 10,
+    "is_active": true,
+    "source_section": "shipping-delivery"
+  },
+  {
+    "category": "3. Shipping & Delivery",
+    "question": "Q12. What should I do if my order is delayed?",
+    "answer": "Contact our customer support team with your Order ID for assistance.",
+    "sort_order": 11,
+    "is_active": true,
+    "source_section": "shipping-delivery"
+  },
+  {
+    "category": "4. Returns & Refunds",
+    "question": "Q13. Can I return my shawl?",
+    "answer": "Eligible products can be returned according to our Returns Policy.",
+    "sort_order": 12,
+    "is_active": true,
+    "source_section": "returns-refunds"
+  },
+  {
+    "category": "4. Returns & Refunds",
+    "question": "Q14. Can I exchange my product?",
+    "answer": "Exchange requests are subject to eligibility and product availability.",
+    "sort_order": 13,
+    "is_active": true,
+    "source_section": "returns-refunds"
+  },
+  {
+    "category": "4. Returns & Refunds",
+    "question": "Q15. How long does a refund take?",
+    "answer": "Approved refunds are generally processed within the timeline mentioned in our Refund Policy.",
+    "sort_order": 14,
+    "is_active": true,
+    "source_section": "returns-refunds"
+  },
+  {
+    "category": "4. Returns & Refunds",
+    "question": "Q16. What if I receive a damaged product?",
+    "answer": "Contact our support team with your Order ID and clear product photographs.",
+    "sort_order": 15,
+    "is_active": true,
+    "source_section": "returns-refunds"
+  },
+  {
+    "category": "5. Care & Maintenance",
+    "question": "Q17. How should I care for my Kashmiri shawl?",
+    "answer": "Follow the care instructions provided with your product. Delicate Pashmina and embroidered shawls may require professional dry cleaning.",
+    "sort_order": 16,
+    "is_active": true,
+    "source_section": "care-maintenance"
+  },
+  {
+    "category": "5. Care & Maintenance",
+    "question": "Q18. How should I store my shawl?",
+    "answer": "Store it clean and completely dry in a breathable fabric bag, away from moisture and direct sunlight.",
+    "sort_order": 17,
+    "is_active": true,
+    "source_section": "care-maintenance"
+  },
+  {
+    "category": "5. Care & Maintenance",
+    "question": "Q19. Can I iron my shawl?",
+    "answer": "Avoid direct high heat. Follow the product-specific care instructions.",
+    "sort_order": 18,
+    "is_active": true,
+    "source_section": "care-maintenance"
+  },
+  {
+    "category": "6. Account & Customer Support",
+    "question": "Q20. Do I need an account to place an order?",
+    "answer": "Follow the checkout options available on our website. Guest checkout may be available if enabled.",
+    "sort_order": 19,
+    "is_active": true,
+    "source_section": "account-support"
+  },
+  {
+    "category": "6. Account & Customer Support",
+    "question": "Q21. How can I reset my password?",
+    "answer": "Select Forgot Password on the login page and follow the instructions.",
+    "sort_order": 20,
+    "is_active": true,
+    "source_section": "account-support"
+  },
+  {
+    "category": "6. Account & Customer Support",
+    "question": "Q22. How can I contact Kashmir Emporium?",
+    "answer": "Visit our Contact Us page for customer support details.",
+    "sort_order": 21,
+    "is_active": true,
+    "source_section": "account-support"
+  }
+]

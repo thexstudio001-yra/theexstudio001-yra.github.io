@@ -1,0 +1,54 @@
+# Supabase CLI configuration for the Kashmir Emporium backend.
+# Reference: https://supabase.com/docs/guides/local-development/cli/config
+# Only the values that matter for this project are listed; everything else
+# uses the CLI defaults. Hosted projects ignore most of this file (it is used
+# by `supabase start` / `supabase functions deploy api`).
+
+project_id = "kashmir-emporium"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+shadow_port = 54320
+major_version = 17
+
+[studio]
+enabled = true
+port = 54323
+api_url = "http://127.0.0.1"
+
+[inbucket]
+enabled = false
+
+[storage]
+enabled = true
+file_size_limit = "50MiB"
+
+[auth]
+enabled = true
+site_url = "http://localhost:4173"
+additional_redirect_urls = [
+  "http://localhost:4173/**",
+  "https://thexstudio001-yra.github.io/theexstudio001-yra.github.io/**",
+]
+jwt_expiry = 3600
+enable_signup = true
+
+[auth.email]
+enable_signup = true
+double_confirm_changes = true
+enable_confirmations = false
+
+# The whole API is one Edge Function. The gateway does its own auth checks
+# (Supabase Auth user tokens + profiles.role), so the platform-level JWT check
+# must be OFF to let guests browse, check out and track orders.
+[functions.api]
+enabled = true
+verify_jwt = false
+entrypoint = "./functions/api/index.ts"

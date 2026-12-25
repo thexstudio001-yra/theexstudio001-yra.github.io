@@ -1,0 +1,365 @@
+// Shared helpers for orders and everything attached to them: payment method
+// settings, payment instructions, order bundle loading and caller checks.
+import type { SupabaseClient } from 'jsr:@supabase/supabase-js@2';
+import { escapeHtml, money, notFound, translateDbError } from './http.ts';
+import type { AuthInfo } from './supabase.ts';
+import type { OrderItemRow, OrderRow, PaymentRow, ReturnRow, ShipmentRow } from './types.ts';
+import { isUuid } from './validation.ts';
+
+export interface PaymentMethodSettings {
+  cod: { enabled: boolean; message: string };
+  upi: { enabled: boolean; payee_name: string; upi_id: string; message: string };
+  bank_transfer: {
+    enabled: boolean;
+    account_name: string;
+    account_number: string;
+    ifsc: string;
+    bank_name: string;
+    branch: string;
+    message: string;
+  };
+  razorpay: { enabled: boolean; message: string };
+}
+
+export const DEFAULT_PAYMENT_METHODS: PaymentMethodSettings = {
+  cod: { enabled: false, message: 'Cash on delivery is currently unavailable.' },
+  upi: { enabled: false, payee_name: 'Kashmir Emporium', upi_id: '', message: '' },
+  bank_transfer: {
+    enabled: false,
+    account_name: 'Kashmir Emporium',
+    account_number: '',
+    ifsc: '',
+    bank_name: '',
+    branch: '',
+    message: '',
+  },
+  razorpay: { enabled: true, message: '' },
+};
+
+function asString(value: unknown, fallback = ''): string {
+  if (value === undefined || value === null) return fallback;
+  return String(value);
+}
+
+function asBool(value: unknown, fallback: boolean): boolean {
+  return typeof value === 'boolean' ? value : fallback;
+}
+
+function section(raw: Record<string, unknown>, key: string): Record<string, unknown> {
+  const value = raw[key];
+  return value && typeof value === 'object' && !Array.isArray(value) ? (value as Record<string, unknown>) : {};
+}
+
+/** Merge a stored/partial payment_methods document with safe defaults. COD is always disabled. */
+export function mergePaymentMethods(raw: unknown): PaymentMethodSettings {
+  const src = raw && typeof raw === 'object' && !Array.isArray(raw) ? (raw as Record<string, unknown>) : {};
+  const cod = section(src, 'cod');
+  const upi = section(src, 'upi');
+  const bank = section(src, 'bank_transfer');
+  const rzp = section(src, 'razorpay');
+  const d = DEFAULT_PAYMENT_METHODS;
+  return {
+    cod: { enabled: false, message: asString(cod.message, d.cod.message).slice(0, 300) },
+    upi: {
+      enabled: asBool(upi.enabled, d.upi.enabled),
+      payee_name: asString(upi.payee_name, d.upi.payee_name).slice(0, 120),
+      upi_id: asString(upi.upi_id, d.upi.upi_id).trim().slice(0, 120),
+      message: asString(upi.message, d.upi.message).slice(0, 300),
+    },
+    bank_transfer: {
+      enabled: asBool(bank.enabled, d.bank_transfer.enabled),
+      account_name: asString(bank.account_name, d.bank_transfer.account_name).slice(0, 120),
+      account_number: asString(bank.account_number, d.bank_transfer.account_number).trim().slice(0, 40),
+      ifsc: asString(bank.ifsc, d.bank_transfer.ifsc).trim().toUpperCase().slice(0, 20),
+      bank_name: asString(bank.bank_name, d.bank_transfer.bank_name).slice(0, 120),
+      branch: asString(bank.branch, d.bank_transfer.branch).slice(0, 120),
+      message: asString(bank.message, d.bank_transfer.message).slice(0, 300),
+    },
+    razorpay: {
+      enabled: asBool(rzp.enabled, d.razorpay.enabled),
+      message: asString(rzp.message, d.razorpay.message).slice(0, 300),
+    },
+  };
+}
+
+export async function getPaymentMethods(sb: SupabaseClient): Promise<PaymentMethodSettings> {
+  const { data, error } = await sb.from('settings').select('value').eq('key', 'payment_methods').maybeSingle();
+  if (error) throw translateDbError(error);
+  return mergePaymentMethods(data?.value);
+}
+
+export interface StoreSettings {
+  name: string;
+  phone: string;
+  whatsapp: string;
+  email: string;
+  address: string;
+  hours: string;
+  instagram: string;
+}
+
+export const DEFAULT_STORE_SETTINGS: StoreSettings = {
+  name: 'Kashmir Emporium',
+  phone: '+91 98401 68196',
+  whatsapp: '+919840168196',
+  email: 'shibiramarts@hotmail.com',
+  address: 'F 110 & F 53, First Floor, Second Phase, Spencer Plaza, 769 Anna Salai, Chennai 600002',
+  hours: 'Daily, 9:30am-9:00pm',
+  instagram: 'https://www.instagram.com/kashmir_emporium_chennai/',
+};
+
+export function mergeStoreSettings(raw: unknown): StoreSettings {
+  const src = raw && typeof raw === 'object' && !Array.isArray(raw) ? (raw as Record<string, unknown>) : {};
+  const d = DEFAULT_STORE_SETTINGS;
+  const out = {} as StoreSettings;
+  for (const key of Object.keys(d) as (keyof StoreSettings)[]) {
+    out[key] = asString(src[key], d[key]).trim().slice(0, key === 'address' ? 500 : 300);
+  }
+  if (!out.name) out.name = d.name;
+  return out;
+}
+
+export async function getStoreSettings(sb: SupabaseClient): Promise<StoreSettings> {
+  const { data, error } = await sb.from('settings').select('value').eq('key', 'store').maybeSingle();
+  if (error) throw translateDbError(error);
+  return mergeStoreSettings(data?.value);
+}
+
+export interface ShippingSettings {
+  flat: number;
+  free_from: number;
+}
+
+export function mergeShippingSettings(raw: unknown): ShippingSettings {
+  const src = raw && typeof raw === 'object' && !Array.isArray(raw) ? (raw as Record<string, unknown>) : {};
+  const flat = Number(src.flat ?? 0);
+  const freeFrom = Number(src.free_from ?? 0);
+  return {
+    flat: Number.isFinite(flat) && flat > 0 ? Math.round(flat * 100) / 100 : 0,
+    free_from: Number.isFinite(freeFrom) && freeFrom > 0 ? Math.round(freeFrom * 100) / 100 : 0,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Payment instructions (returned by checkout and embedded in emails)
+// ---------------------------------------------------------------------------
+export interface PaymentInstructions {
+  method: string;
+  title: string;
+  lines: string[];
+  upi_link?: string;
+  html: string;
+}
+
+const WHATSAPP_NOTE = 'After paying, share the payment reference or screenshot with the store on WhatsApp +91 98401 68196 (or reply to this email).';
+
+export function instructionsFor(
+  method: string,
+  cfg: PaymentMethodSettings,
+  order: Pick<OrderRow, 'order_no' | 'total'>,
+): PaymentInstructions {
+  const amount = Number(order.total);
+  let title = 'Payment';
+  let lines: string[] = [];
+  let upiLink: string | undefined;
+
+  if (method === 'upi') {
+    title = 'Pay by UPI';
+    const upiId = cfg.upi.upi_id || '(UPI ID not configured)';
+    upiLink = cfg.upi.upi_id
+      ? `upi://pay?pa=${encodeURIComponent(cfg.upi.upi_id)}&pn=${encodeURIComponent(cfg.upi.payee_name)}&am=${amount.toFixed(2)}&cu=INR&tn=${encodeURIComponent(order.order_no)}`
+      : undefined;
+    lines = [
+      `Pay ${money(amount)} by UPI to ${upiId} (${cfg.upi.payee_name}).`,
+      `Use ${order.order_no} as the payment note.`,
+      WHATSAPP_NOTE,
+    ];
+  } else if (method === 'bank_transfer') {
+    title = 'Pay by bank transfer';
+    lines = [
+      `Transfer ${money(amount)} to:`,
+      `Account name: ${cfg.bank_transfer.account_name}`,
+      `Account number: ${cfg.bank_transfer.account_number}`,
+      `IFSC: ${cfg.bank_transfer.ifsc}`,
+      `${cfg.bank_transfer.bank_name}${cfg.bank_transfer.branch ? ` — ${cfg.bank_transfer.branch}` : ''}`,
+      `Reference: ${order.order_no}`,
+      WHATSAPP_NOTE,
+    ];
+  } else if (method === 'razorpay') {
+    title = 'Pay online';
+    lines = [`Complete the Razorpay payment for ${money(amount)} using the checkout window.`];
+  }
+
+  const html = [
+    `<p style="margin:0 0 6px"><strong>${escapeHtml(title)}</strong></p>`,
+    '<ul style="margin:0;padding-left:20px">',
+    ...lines.map((line) => `<li>${escapeHtml(line)}</li>`),
+    '</ul>',
+    upiLink ? `<p style="margin:10px 0 0"><a href="${escapeHtml(upiLink)}" style="color:#6e2b26">Open your UPI app to pay</a></p>` : '',
+  ].join('');
+
+  const out: PaymentInstructions = { method, title, lines, html };
+  if (upiLink) out.upi_link = upiLink;
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// Order bundle loading
+// ---------------------------------------------------------------------------
+export async function fetchOrder(sb: SupabaseClient, idOrNo: string): Promise<OrderRow> {
+  const ref = String(idOrNo ?? '').trim();
+  if (!ref) throw notFound('Order not found.');
+  const column = isUuid(ref) ? 'id' : 'order_no';
+  const value = column === 'order_no' ? ref.toUpperCase() : ref;
+  const { data, error } = await sb.from('orders').select('*').eq(column, value).maybeSingle();
+  if (error) throw translateDbError(error);
+  if (!data) throw notFound('Order not found.');
+  return data as OrderRow;
+}
+
+export async function fetchOrderItems(sb: SupabaseClient, orderId: string): Promise<OrderItemRow[]> {
+  const { data, error } = await sb
+    .from('order_items')
+    .select('*')
+    .eq('order_id', orderId)
+    .order('created_at', { ascending: true });
+  if (error) throw translateDbError(error);
+  return (data ?? []) as OrderItemRow[];
+}
+
+export async function fetchShipment(sb: SupabaseClient, orderId: string): Promise<ShipmentRow | null> {
+  const { data, error } = await sb.from('shipments').select('*').eq('order_id', orderId).limit(1).maybeSingle();
+  if (error) throw translateDbError(error);
+  return (data ?? null) as ShipmentRow | null;
+}
+
+export async function fetchOrderPayments(sb: SupabaseClient, orderId: string): Promise<PaymentRow[]> {
+  const { data, error } = await sb
+    .from('payments')
+    .select('*')
+    .eq('order_id', orderId)
+    .order('created_at', { ascending: false });
+  if (error) throw translateDbError(error);
+  return (data ?? []) as PaymentRow[];
+}
+
+export async function fetchPrimaryPayment(sb: SupabaseClient, orderId: string): Promise<PaymentRow> {
+  const rows = await fetchOrderPayments(sb, orderId);
+  if (rows.length === 0) throw notFound('No payment record exists for this order.');
+  return rows[0];
+}
+
+export interface OrderBundle {
+  order: OrderRow;
+  items: OrderItemRow[];
+  payment: PaymentRow | null;
+  shipment: ShipmentRow | null;
+  returns: ReturnRow[];
+}
+
+export async function loadOrderBundle(sb: SupabaseClient, order: OrderRow): Promise<OrderBundle> {
+  const [itemsRes, paymentsRes, shipmentRes, returnsRes] = await Promise.all([
+    sb.from('order_items').select('*').eq('order_id', order.id).order('created_at', { ascending: true }),
+    sb.from('payments').select('*').eq('order_id', order.id).order('created_at', { ascending: false }),
+    sb.from('shipments').select('*').eq('order_id', order.id).limit(1).maybeSingle(),
+    sb.from('returns').select('*').eq('order_id', order.id).order('created_at', { ascending: false }),
+  ]);
+  const firstError = itemsRes.error || paymentsRes.error || shipmentRes.error || returnsRes.error;
+  if (firstError) throw translateDbError(firstError);
+  const payments = (paymentsRes.data ?? []) as PaymentRow[];
+  return {
+    order,
+    items: (itemsRes.data ?? []) as OrderItemRow[],
+    payment: payments[0] ?? null,
+    shipment: (shipmentRes.data ?? null) as ShipmentRow | null,
+    returns: (returnsRes.data ?? []) as ReturnRow[],
+  };
+}
+
+/** Payment view for customers/guests: hides Razorpay internals and raw payloads. */
+export function publicPayment(p: PaymentRow | null): Record<string, unknown> | null {
+  if (!p) return null;
+  return {
+    id: p.id,
+    order_id: p.order_id,
+    provider: p.provider,
+    amount: p.amount,
+    status: p.status,
+    upi_id: p.upi_id ?? null,
+    utr: p.utr ?? null,
+    bank_reference: p.bank_reference ?? null,
+    proof_url: p.proof_url ?? null,
+    notes: p.notes ?? '',
+    verified_at: p.verified_at ?? null,
+    created_at: p.created_at,
+    updated_at: p.updated_at,
+  };
+}
+
+/** True when the caller is an admin, the order's user, or supplied the order email. */
+export function canViewOrder(order: OrderRow, auth: AuthInfo, email?: string | null): boolean {
+  if (auth.isAdmin) return true;
+  if (auth.user) {
+    const userEmail = (auth.user.email || '').toLowerCase();
+    if (order.user_id === auth.user.id) return true;
+    if (userEmail && order.email.toLowerCase() === userEmail) return true;
+  }
+  const supplied = String(email ?? '').trim().toLowerCase();
+  if (supplied && order.email.toLowerCase() === supplied) return true;
+  return false;
+}
+
+/** Customer-facing order row: hides the internal admin notes column. */
+export function publicOrder(order: OrderRow): OrderRow {
+  if (!order || typeof order !== 'object') return order;
+  const { admin_notes: _adminNotes, ...rest } = order as OrderRow & Record<string, unknown>;
+  return rest as OrderRow;
+}
+
+/** Throws 404 (not 403) so order existence is not leaked to strangers. */
+export function assertCanViewOrder(order: OrderRow, auth: AuthInfo, email?: string | null): void {
+  if (!canViewOrder(order, auth, email)) throw notFound('Order not found.');
+}
+
+export interface OrderDetailOptions {
+  admin: boolean;
+}
+
+/** Full order detail payload (order + items + payment + shipment + returns + payment instructions). */
+export async function orderDetail(
+  sb: SupabaseClient,
+  order: OrderRow,
+  opts: OrderDetailOptions,
+): Promise<Record<string, unknown>> {
+  const bundle = await loadOrderBundle(sb, order);
+  let instructions: PaymentInstructions | null = null;
+  if (
+    (order.payment_method === 'upi' || order.payment_method === 'bank_transfer') &&
+    ['pending', 'pending_verification', 'failed'].includes(order.payment_status)
+  ) {
+    const cfg = await getPaymentMethods(sb);
+    const enabled = order.payment_method === 'upi' ? cfg.upi.enabled : cfg.bank_transfer.enabled;
+    if (enabled) instructions = instructionsFor(order.payment_method, cfg, order);
+  }
+  if (opts.admin) {
+    return {
+      order: bundle.order,
+      items: bundle.items,
+      payment: bundle.payment,
+      shipment: bundle.shipment,
+      returns: bundle.returns,
+      instructions,
+    };
+  }
+  // Customer/guest view: hide internal notes on the order, shipment and returns.
+  return {
+    order: publicOrder(bundle.order),
+    items: bundle.items,
+    payment: publicPayment(bundle.payment),
+    shipment: bundle.shipment
+      ? { ...bundle.shipment, notes: '' }
+      : null,
+    returns: bundle.returns.map((r) => ({ ...r, admin_note: '' })),
+    instructions,
+  };
+}
