@@ -136,6 +136,46 @@ const buckets = await all(`select id, public from storage.buckets`);
 check('products storage bucket created (public)', buckets.length === 1 && buckets[0].id === 'products' && buckets[0].public === true, JSON.stringify(buckets));
 
 // ---------------------------------------------------------------------------
+section('Payment methods (000008)');
+
+const pmSettings = (await one(`select value from public.settings where key = 'payment_methods'`)).value;
+check(
+  'payment_methods defaults enable COD, UPI, card and razorpay; bank transfer stays off',
+  pmSettings?.cod?.enabled === true &&
+    pmSettings?.upi?.enabled === true &&
+    pmSettings?.card?.enabled === true &&
+    pmSettings?.razorpay?.enabled === true &&
+    pmSettings?.bank_transfer?.enabled === false,
+  JSON.stringify(pmSettings),
+);
+check(
+  'payment method messages describe each option',
+  /cash/i.test(pmSettings?.cod?.message || '') &&
+    /UPI app/i.test(pmSettings?.upi?.message || '') &&
+    /card/i.test(pmSettings?.card?.message || '') &&
+    /Razorpay/i.test(pmSettings?.razorpay?.message || ''),
+  JSON.stringify(pmSettings),
+);
+const ordersPmDef = (await one(`
+  select pg_get_constraintdef(oid) as def from pg_constraint
+  where conname = 'orders_payment_method_check' and conrelid = 'public.orders'::regclass
+`))?.def || '';
+check(
+  'orders payment_method check lists all five methods',
+  ['cod', 'upi', 'card', 'bank_transfer', 'razorpay'].every((m) => ordersPmDef.includes(`'${m}'`)),
+  ordersPmDef,
+);
+const paymentsProvDef = (await one(`
+  select pg_get_constraintdef(oid) as def from pg_constraint
+  where conname = 'payments_provider_check' and conrelid = 'public.payments'::regclass
+`))?.def || '';
+check(
+  'payments provider check adds cod and keeps razorpay/upi/bank_transfer/manual',
+  ['cod', 'razorpay', 'upi', 'bank_transfer', 'manual'].every((m) => paymentsProvDef.includes(`'${m}'`)),
+  paymentsProvDef,
+);
+
+// ---------------------------------------------------------------------------
 section('Profiles trigger');
 
 const userId = (await one(`insert into auth.users (email, raw_user_meta_data) values ('buyer@example.com', '{"full_name":"Test Buyer","phone":"9840012345"}') returning id`)).id;
@@ -188,6 +228,12 @@ const baseCustomer = {
 
 await db.query(`insert into public.inventory (product_id, variant, stock) values ($1, $2, 2)`, [prod.id, variant0]);
 
+const altProd = await one(`
+  select id, variants from public.products p
+  where p.id <> $1 and p.price is not null and jsonb_array_length(p.variants) > 0
+    and not exists (select 1 from public.inventory i where i.product_id = p.id)
+  order by p.position limit 1`, [prod.id]);
+
 const orderPayload = (over = {}) => JSON.stringify({
   items: [{ product_id: prod.id, variant: variant0, qty: 2 }],
   customer: baseCustomer,
@@ -201,9 +247,30 @@ await expectError('order rejected when stock is insufficient', /insufficient_sto
 let inv = await one(`select stock from public.inventory where product_id = $1 and variant = $2`, [prod.id, variant0]);
 check('stock untouched after failed order', inv.stock === 2, JSON.stringify(inv));
 
-await expectError('order rejected for cash on delivery', /payment_method_unavailable/, () =>
-  db.query(`select public.create_order($1::jsonb) as v`, [orderPayload({ payment_method: 'cod' })])
+await expectError('order rejected for an unknown payment method', /invalid_payment_method/, () =>
+  db.query(`select public.create_order($1::jsonb) as v`, [orderPayload({ payment_method: 'bogus' })])
 );
+const codCreated = (await one(`select public.create_order($1::jsonb) as v`, [
+  orderPayload({ payment_method: 'cod', items: [{ product_id: altProd.id, variant: altProd.variants[0], qty: 1 }] }),
+])).v;
+check(
+  'cash on delivery order accepted with provider cod',
+  codCreated.order?.payment_method === 'cod' &&
+    codCreated.order?.payment_status === 'pending' &&
+    codCreated.payment?.provider === 'cod' &&
+    codCreated.payment?.status === 'pending',
+  JSON.stringify({ order: codCreated.order?.payment_method, payment: codCreated.payment }),
+);
+const cardCreated = (await one(`select public.create_order($1::jsonb) as v`, [
+  orderPayload({ payment_method: 'card', items: [{ product_id: altProd.id, variant: altProd.variants[0], qty: 1 }] }),
+])).v;
+check(
+  'card order accepted with provider razorpay',
+  cardCreated.order?.payment_method === 'card' && cardCreated.payment?.provider === 'razorpay',
+  JSON.stringify({ order: cardCreated.order?.payment_method, payment: cardCreated.payment?.provider }),
+);
+await db.query(`delete from public.orders where id = $1`, [codCreated.order.id]);
+await db.query(`delete from public.orders where id = $1`, [cardCreated.order.id]);
 await expectError('order rejected for on-request (null price) product', /price_on_request/, async () => {
   const onRequest = await one(`select id from public.products where price is null limit 1`);
   return db.query(`select public.create_order($1::jsonb) as v`, [orderPayload({ items: [{ product_id: onRequest.id, variant: '', qty: 1 }] })]);
@@ -234,7 +301,14 @@ check('duplicate lines aggregated to qty 2', created.items?.length === 1 && crea
 check('subtotal = server price x qty (49000)', Number(created.order.subtotal) === Number(prod.price) * 2, JSON.stringify(created.order.subtotal));
 check('coupon discount capped at 2000', Number(created.order.discount) === 2000 && created.order.coupon_code === 'WELCOME10', JSON.stringify({ d: created.order.discount, c: created.order.coupon_code }));
 check('total = subtotal - discount + shipping', Number(created.order.total) === Number(created.order.subtotal) - Number(created.order.discount) + Number(created.order.shipping), JSON.stringify(created.order.total));
-check('payment row pending with provider upi', created.payment?.provider === 'upi' && created.payment?.status === 'pending' && created.order.payment_status === 'pending', JSON.stringify(created.payment));
+check(
+  'UPI order stores payment row with provider razorpay',
+  created.order?.payment_method === 'upi' &&
+    created.payment?.provider === 'razorpay' &&
+    created.payment?.status === 'pending' &&
+    created.order.payment_status === 'pending',
+  JSON.stringify(created.payment),
+);
 check('user_id linked', created.order.user_id === userId, JSON.stringify(created.order.user_id));
 
 inv = await one(`select stock from public.inventory where product_id = $1 and variant = $2`, [prod.id, variant0]);
@@ -242,11 +316,6 @@ check('tracked stock decremented to 0', inv.stock === 0, JSON.stringify(inv));
 let coupon = await one(`select used_count from public.coupons where code = 'WELCOME10'`);
 check('coupon used_count incremented', coupon.used_count === 1, JSON.stringify(coupon));
 
-const altProd = await one(`
-  select id, variants from public.products p
-  where p.id <> $1 and p.price is not null and jsonb_array_length(p.variants) > 0
-    and not exists (select 1 from public.inventory i where i.product_id = p.id)
-  order by p.position limit 1`, [prod.id]);
 await expectError('per-user coupon limit enforced on second order', /coupon_invalid/, () =>
   db.query(`select public.create_order($1::jsonb) as v`, [orderPayload({ coupon_code: 'WELCOME10', items: [{ product_id: altProd.id, variant: altProd.variants[0], qty: 1 }] })])
 );
@@ -278,6 +347,11 @@ await expectError('cancelled order cannot change status again', /invalid_transit
 await db.query(`update public.settings set value = '{"flat": 250, "free_from": 100000}'::jsonb where key = 'shipping'`);
 const created2 = (await one(`select public.create_order($1::jsonb) as v`, [orderPayload({ payment_method: 'razorpay', items: [{ product_id: prod.id, variant: variant0, qty: 1 }] })])).v;
 check('flat shipping applied from settings', Number(created2.order.shipping) === 250 && Number(created2.order.total) === Number(prod.price) + 250, JSON.stringify({ s: created2.order.shipping, t: created2.order.total }));
+check(
+  'razorpay order stores payment row with provider razorpay',
+  created2.order?.payment_method === 'razorpay' && created2.payment?.provider === 'razorpay',
+  JSON.stringify(created2.payment),
+);
 await db.query(`update public.settings set value = '{"flat": 0, "free_from": 0}'::jsonb where key = 'shipping'`);
 
 const shipped = (await one(`select public.set_order_status($1::uuid, 'shipped', null) as v`, [created2.order.id])).v;
@@ -323,6 +397,42 @@ check('report_top_products ranks by revenue (cancelled order excluded)', Array.i
 
 const low = (await one(`select public.report_low_stock(null) as v`)).v;
 check('report_low_stock reports the variant at stock 0 (threshold 3)', Array.isArray(low) && low.some((r) => r.product_id === prod.id && r.variant === variant0 && r.stock === 0 && r.out_of_stock === true), JSON.stringify(low).slice(0, 300));
+
+// ---------------------------------------------------------------------------
+section('Cash on delivery lifecycle');
+
+const codFlow = (await one(`select public.create_order($1::jsonb) as v`, [
+  orderPayload({ payment_method: 'cod', items: [{ product_id: altProd.id, variant: altProd.variants[0], qty: 1 }] }),
+])).v;
+check(
+  'COD order starts placed with payment pending and provider cod',
+  codFlow.order?.status === 'placed' &&
+    codFlow.order?.payment_status === 'pending' &&
+    codFlow.order?.payment_method === 'cod' &&
+    codFlow.payment?.provider === 'cod' &&
+    codFlow.payment?.status === 'pending',
+  JSON.stringify({ order: codFlow.order?.status, ps: codFlow.order?.payment_status, provider: codFlow.payment?.provider }),
+);
+const codShipped = (await one(`select public.set_order_status($1::uuid, 'shipped', null) as v`, [codFlow.order.id])).v;
+check(
+  'COD order can ship while cash is still due',
+  codShipped.order?.status === 'shipped' && codShipped.order?.payment_status === 'pending',
+  JSON.stringify({ s: codShipped.order?.status, ps: codShipped.order?.payment_status }),
+);
+const codDelivered = (await one(`select public.set_order_status($1::uuid, 'delivered', null) as v`, [codFlow.order.id])).v;
+const codPayment = await one(`select status, verified_at, notes from public.payments where order_id = $1`, [codFlow.order.id]);
+check(
+  'COD order delivered marks payment paid and captures the payment row',
+  codDelivered.order?.status === 'delivered' &&
+    codDelivered.order?.payment_status === 'paid' &&
+    codPayment?.status === 'captured' &&
+    !!codPayment?.verified_at &&
+    /Cash collected on delivery/i.test(codPayment?.notes || ''),
+  JSON.stringify({ order: codDelivered.order?.status, ps: codDelivered.order?.payment_status, pay: codPayment }),
+);
+await expectError('payments provider constraint rejects an unknown provider', /payments_provider_check|check constraint/i, () =>
+  db.query(`insert into public.payments (order_id, provider, amount, status) values ($1, 'bogus', 10, 'pending')`, [codFlow.order.id])
+);
 
 // ---------------------------------------------------------------------------
 section('Catalogue replacement (PUT /api/products compatibility)');
@@ -530,6 +640,210 @@ const probePrivs = await one(`
 `);
 check('new public tables default to service_role only', probePrivs.anon_sel === false && probePrivs.auth_sel === false && probePrivs.svc_sel === true, JSON.stringify(probePrivs));
 await db.query(`drop table public._priv_probe`);
+
+// ---------------------------------------------------------------------------
+section('Admin coverage (000009)');
+
+// Product media + variants are synced from the products jsonb columns.
+const prodCount = (await one(`select count(*)::int as n from public.products`)).n;
+const imgTotal = (await one(`select count(*)::int as n from public.product_images`)).n;
+check('product_images backfilled from the catalogue', imgTotal >= prodCount, `${imgTotal} images / ${prodCount} products`);
+const varTotal = (await one(`select count(*)::int as n from public.product_variants`)).n;
+check('product_variants backfilled from the catalogue', varTotal > 0, String(varTotal));
+const missingImages = await one(`
+  select count(*)::int as n from public.products p
+  where not exists (select 1 from public.product_images i where i.product_id = p.id)
+    and (coalesce(p.image->>'src', '') <> '' or jsonb_array_length(p.gallery) > 0)
+`);
+check('no product with photos is missing image rows', missingImages.n === 0, JSON.stringify(missingImages));
+const primCount = (await one(`select count(*)::int as n from public.product_images where product_id = $1 and is_primary`, [prod.id])).n;
+check('exactly one primary photo per product', primCount === 1, String(primCount));
+const firstSrc = (await one(`select src from public.product_images where product_id = $1 order by sort_order limit 1`, [prod.id])).src;
+check('primary photo is the first gallery entry', firstSrc === (prod.image?.src || prod.gallery?.[0]?.src), `${firstSrc}`);
+const variantRows = await all(`select variant from public.product_variants where product_id = $1 order by sort_order`, [prod.id]);
+check(
+  'product_variants matches products.variants',
+  variantRows.length === prod.variants.length && variantRows.map((r) => r.variant).join('|') === prod.variants.join('|'),
+  JSON.stringify(variantRows.map((r) => r.variant)),
+);
+
+// Updating gallery / variants re-syncs the child tables (dupes dropped, empty skipped).
+const syncProd = await one(`select image, gallery from public.products where id = $1`, [prod.id]);
+const origImageSrc = String(syncProd.image?.src || '');
+const origGallery = JSON.stringify(syncProd.gallery ?? []);
+const origImageCount = (await one(`select count(*)::int as n from public.product_images where product_id = $1`, [prod.id])).n;
+const newGallery = JSON.stringify([
+  { src: origImageSrc || '/assets/test-a.jpg', alt: 'Main' },
+  { src: '', alt: 'skipped' },
+  { src: '/assets/test-b.jpg', alt: 'Second' },
+  { src: origImageSrc || '/assets/test-a.jpg', alt: 'duplicate' },
+]);
+await db.query(`update public.products set gallery = $1::jsonb, variants = $2::jsonb where id = $3`, [
+  newGallery,
+  JSON.stringify(['Alpha', 'Beta']),
+  prod.id,
+]);
+const synced = await all(`select src, sort_order, is_primary from public.product_images where product_id = $1 order by sort_order`, [prod.id]);
+const syncedVariants = await all(`select variant from public.product_variants where product_id = $1 order by sort_order`, [prod.id]);
+check(
+  'gallery update re-syncs product_images (deduped, empty skipped)',
+  synced.length === 2 && synced[0].is_primary === true && synced[0].sort_order === 0 && synced[1].sort_order === 1,
+  JSON.stringify(synced),
+);
+check('variants update re-syncs product_variants', syncedVariants.map((r) => r.variant).join(',') === 'Alpha,Beta', JSON.stringify(syncedVariants));
+await db.query(`update public.products set gallery = $1::jsonb where id = $2`, [origGallery, prod.id]);
+const restored = (await one(`select count(*)::int as n from public.product_images where product_id = $1`, [prod.id])).n;
+check('restoring the gallery restores its image rows', restored === origImageCount, `${restored} vs ${origImageCount}`);
+
+await expectError('product_images rejects an empty src', /check constraint|violates check/i, () =>
+  db.query(`insert into public.product_images (product_id, src) values ($1, '')`, [prod.id])
+);
+
+// Addresses
+const addr1 = await one(
+  `insert into public.addresses (user_id, name, phone, door, address, city, state, pincode, is_default)
+   values ($1, 'Test Buyer', '9840012345', '12A', '1 Test Street', 'Chennai', 'Tamil Nadu', '600002', true) returning *`,
+  [userId],
+);
+check('first address saved as default', addr1.is_default === true, JSON.stringify(addr1).slice(0, 160));
+const addr2 = await one(
+  `insert into public.addresses (user_id, name, phone, address, city, state, pincode)
+   values ($1, 'Test Buyer', '9840012345', '2 Test Street', 'Chennai', 'Tamil Nadu', '600003') returning *`,
+  [userId],
+);
+check('second address is not default', addr2.is_default === false, String(addr2.is_default));
+await expectError('only one default address per user', /addresses_one_default|duplicate key/i, () =>
+  db.query(`insert into public.addresses (user_id, name, phone, address, city, state, pincode, is_default) values ($1, 'X', '9840012345', '3 St', 'Chennai', 'TN', '600004', true)`, [userId])
+);
+await expectError('address pincode must be 6 digits', /addresses_pincode_check|check constraint/i, () =>
+  db.query(`insert into public.addresses (user_id, name, phone, address, city, state, pincode) values ($1, 'X', '9840012345', '3 St', 'Chennai', 'TN', '123')`, [userId])
+);
+
+// Carts + cart items
+const cartA = await one(`insert into public.carts (token, status) values ('cart_test_token_a', 'active') returning *`);
+await db.query(`insert into public.cart_items (cart_id, product_id, variant, qty) values ($1, $2, $3, 3)`, [cartA.id, prod.id, variant0]);
+await expectError('duplicate cart line rejected', /cart_items_cart_id_product_id_variant_key|duplicate key/i, () =>
+  db.query(`insert into public.cart_items (cart_id, product_id, variant, qty) values ($1, $2, $3, 1)`, [cartA.id, prod.id, variant0])
+);
+await expectError('cart qty capped at 99', /cart_items_qty_check|check constraint/i, () =>
+  db.query(`insert into public.cart_items (cart_id, product_id, variant, qty) values ($1, $2, $3, 100)`, [cartA.id, prod.id, 'Another'])
+);
+await one(`insert into public.carts (user_id, token, status) values ($1, 'cart_user_a', 'active')`, [userId]);
+await expectError('one active cart per signed-in user', /carts_one_active_per_user|duplicate key/i, () =>
+  db.query(`insert into public.carts (user_id, token, status) values ($1, 'cart_user_b', 'active')`, [userId])
+);
+await db.query(`delete from public.carts where id = $1`, [cartA.id]);
+const orphanItems = (await one(`select count(*)::int as n from public.cart_items where cart_id = $1`, [cartA.id])).n;
+check('deleting a cart removes its items', orphanItems === 0, String(orphanItems));
+
+// Wishlists
+await one(`insert into public.wishlists (user_id, product_id) values ($1, $2) returning id`, [userId, prod.id]);
+await expectError('one wishlist row per user + product', /wishlists_user_id_product_id_key|duplicate key/i, () =>
+  db.query(`insert into public.wishlists (user_id, product_id) values ($1, $2)`, [userId, prod.id])
+);
+
+// Refunds
+const rf1 = (await one(`select public.next_refund_no() as v`)).v;
+const rf2 = (await one(`select public.next_refund_no() as v`)).v;
+check(
+  'next_refund_no formats RF-YYMMDD-NNNN and increments',
+  /^RF-\d{6}-\d{4}$/.test(rf1) && rf2 !== rf1 && Number(rf2.slice(-4)) === Number(rf1.slice(-4)) + 1,
+  rf1 + ' / ' + rf2,
+);
+const refundRow = await one(`insert into public.refunds (refund_no, order_id, amount) values ($1, $2, 100.5) returning *`, [rf1, created2.order.id]);
+check(
+  'refund row saved with manual provider and processed status',
+  refundRow.provider === 'manual' && refundRow.status === 'processed' && Number(refundRow.amount) === 100.5,
+  JSON.stringify(refundRow).slice(0, 200),
+);
+await expectError('refund amount must be positive', /refunds_amount_check|check constraint/i, () =>
+  db.query(`insert into public.refunds (refund_no, order_id, amount) values ('RF-TEST-0001', $1, -1)`, [created2.order.id])
+);
+await expectError('refund provider constrained', /refunds_provider_check|check constraint/i, () =>
+  db.query(`insert into public.refunds (refund_no, order_id, amount, provider) values ('RF-TEST-0002', $1, 10, 'paypal')`, [created2.order.id])
+);
+
+// Showrooms
+const showroom = await one(`select * from public.showrooms where slug = 'spencer-plaza'`);
+check(
+  'Chennai showroom seeded and active',
+  Boolean(showroom) && showroom.is_active === true && showroom.pincode === '600002' && showroom.phone !== '' && showroom.hours !== '',
+  JSON.stringify(showroom).slice(0, 200),
+);
+await expectError('showroom slug must be kebab-case', /showrooms_slug_check|check constraint/i, () =>
+  db.query(`insert into public.showrooms (slug, name, address) values ('Not A Slug', 'X', 'Y')`)
+);
+await expectError('showroom slug must be unique', /showrooms_slug_key|duplicate key/i, () =>
+  db.query(`insert into public.showrooms (slug, name, address) values ('spencer-plaza', 'X', 'Y')`)
+);
+
+// Stories
+const story = await one(
+  `insert into public.stories (slug, title, status, tags) values ('test-story', 'Test Story', 'published', '["Kashmir","weaving"]') returning *`
+);
+check(
+  'published story saved with tags',
+  story.status === 'published' && Array.isArray(story.tags) && story.tags.length === 2,
+  JSON.stringify(story).slice(0, 200),
+);
+await expectError('story slug must be kebab-case', /stories_slug_check|check constraint/i, () =>
+  db.query(`insert into public.stories (slug, title) values ('Not A Slug', 'X')`)
+);
+await expectError('story status constrained', /stories_status_check|check constraint/i, () =>
+  db.query(`insert into public.stories (slug, title, status) values ('test-story-2', 'X', 'bogus')`)
+);
+await expectError('story tags must be a json array', /stories_tags_check|check constraint/i, () =>
+  db.query(`insert into public.stories (slug, title, tags) values ('test-story-3', 'X', '{"a":1}')`)
+);
+await db.query(`delete from public.stories where slug = 'test-story'`);
+
+// shipping alias view
+const shipCounts = await one(
+  `select (select count(*)::int from public.shipping) as v, (select count(*)::int from public.shipments) as s`
+);
+check('shipping view mirrors shipments', shipCounts.v === shipCounts.s, JSON.stringify(shipCounts));
+
+// Privileges and RLS for every new table
+const newTables = ['product_images', 'product_variants', 'addresses', 'carts', 'cart_items', 'wishlists', 'refunds', 'showrooms', 'stories'];
+const privRows = await all(
+  `select c.relname,
+          has_table_privilege('anon', 'public.' || c.relname, 'select') as anon_sel,
+          has_table_privilege('authenticated', 'public.' || c.relname, 'select') as auth_sel,
+          has_table_privilege('service_role', 'public.' || c.relname, 'select') as svc_sel,
+          c.relrowsecurity as rls
+   from pg_class c join pg_namespace n on n.oid = c.relnamespace
+   where n.nspname = 'public' and c.relname = any($1) and c.relkind = 'r'`,
+  [newTables],
+);
+check('all new tables exist', privRows.length === newTables.length, `${privRows.length}/${newTables.length}: ${JSON.stringify(privRows.map((r) => r.relname))}`);
+const badPrivs = privRows.filter((r) => r.anon_sel === true || r.auth_sel === true || r.svc_sel !== true);
+check('new tables are service_role only', badPrivs.length === 0, JSON.stringify(badPrivs));
+const noRls = privRows.filter((r) => r.rls !== true);
+check('RLS enabled on all new tables', noRls.length === 0, JSON.stringify(noRls));
+
+const viewPrivs = await one(`
+  select has_table_privilege('anon', 'public.shipping', 'select') as anon_sel,
+         has_table_privilege('service_role', 'public.shipping', 'select') as svc_sel
+`);
+check('shipping view is service_role only', viewPrivs.anon_sel === false && viewPrivs.svc_sel === true, JSON.stringify(viewPrivs));
+
+const seqPrivs = await one(`
+  select has_sequence_privilege('anon', 'public.refund_no_seq', 'usage') as anon_use,
+         has_sequence_privilege('service_role', 'public.refund_no_seq', 'usage') as svc_use
+`);
+check('refund_no_seq usage limited to service_role', seqPrivs.anon_use === false && seqPrivs.svc_use === true, JSON.stringify(seqPrivs));
+
+const fnPrivs = await one(`
+  select has_function_privilege('anon', 'public.next_refund_no()', 'execute') as anon_exec,
+         has_function_privilege('anon', 'public.sync_product_children()', 'execute') as sync_anon_exec,
+         has_function_privilege('service_role', 'public.next_refund_no()', 'execute') as svc_exec,
+         has_function_privilege('service_role', 'public.sync_product_children()', 'execute') as sync_svc_exec
+`);
+check(
+  'new functions execute only as service_role',
+  fnPrivs.anon_exec === false && fnPrivs.sync_anon_exec === false && fnPrivs.svc_exec === true && fnPrivs.sync_svc_exec === true,
+  JSON.stringify(fnPrivs),
+);
 
 // ---------------------------------------------------------------------------
 console.log('\n' + '-'.repeat(60));

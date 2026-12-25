@@ -108,10 +108,11 @@ const settings = {
   },
   shipping: { flat: 0, free_from: 0 },
   payment_methods: {
-    cod: { enabled: false, message: 'Cash on delivery is currently unavailable.' },
-    upi: { enabled: false, payee_name: 'Kashmir Emporium', upi_id: '' },
-    bank_transfer: { enabled: false, account_name: 'Kashmir Emporium', account_number: '', ifsc: '', bank_name: '', branch: '' },
-    razorpay: { enabled: true }
+    cod: { enabled: true, message: 'Pay in cash when your order arrives.' },
+    upi: { enabled: true, message: 'Pay instantly with Google Pay, PhonePe, Paytm or any UPI app.' },
+    card: { enabled: true, message: 'Pay securely by credit or debit card (Visa, Mastercard, RuPay, Amex).' },
+    bank_transfer: { enabled: false, account_name: 'Kashmir Emporium', account_number: '', ifsc: '', bank_name: '', branch: '', message: '' },
+    razorpay: { enabled: true, message: 'Cards, UPI, netbanking, wallets and EMI via Razorpay.' }
   }
 };
 
@@ -187,26 +188,62 @@ function publicPayment(p) {
   };
 }
 
+const ONLINE_METHODS = ['upi', 'card', 'razorpay'];
+
+function pmEnabled(method) {
+  const pm = settings.payment_methods[method];
+  return Boolean(pm && pm.enabled);
+}
+
 function instructionsFor(order) {
-  if (order.payment_method !== 'upi') return null;
-  const upi = settings.payment_methods.upi || {};
-  const payee = upi.payee_name || settings.store.name;
-  const vpa = upi.upi_id || '';
   const total = Number(order.total);
-  const lines = [
-    `Pay ${fmtMoney(total)} by UPI to ${vpa} (${payee}).`,
-    `Use ${order.order_no} as the payment note.`,
-    `After paying, share the payment reference or screenshot with the store on WhatsApp ${settings.store.whatsapp}.`
-  ];
-  const upiLink = `upi://pay?pa=${encodeURIComponent(vpa)}&pn=${encodeURIComponent(payee)}&am=${total.toFixed(2)}&cu=INR&tn=${encodeURIComponent(order.order_no)}`;
+  const amount = fmtMoney(total);
+  const whatsapp = settings.store.whatsapp;
+  let title = 'Payment';
+  let lines = [];
+  if (order.payment_method === 'cod') {
+    title = 'Pay on delivery';
+    lines = [
+      `Pay ${amount} in cash when order ${order.order_no} is delivered.`,
+      'Please keep the exact amount ready for the delivery partner.'
+    ];
+  } else if (order.payment_method === 'upi') {
+    title = 'Pay by UPI';
+    lines = [
+      `Complete the UPI payment of ${amount} for order ${order.order_no} in the Razorpay checkout window.`,
+      'Choose Google Pay, PhonePe, Paytm or any other UPI app.'
+    ];
+  } else if (order.payment_method === 'card') {
+    title = 'Pay by card';
+    lines = [
+      `Complete the card payment of ${amount} for order ${order.order_no} in the Razorpay checkout window.`,
+      'Credit, debit and ATM cards (Visa, Mastercard, RuPay, Amex) are accepted.'
+    ];
+  } else if (order.payment_method === 'bank_transfer') {
+    const bank = settings.payment_methods.bank_transfer || {};
+    title = 'Pay by bank transfer';
+    lines = [
+      `Transfer ${amount} to:`,
+      `Account name: ${bank.account_name || settings.store.name}`,
+      `Account number: ${bank.account_number || ''}`,
+      `IFSC: ${bank.ifsc || ''}`,
+      `${bank.bank_name || ''}${bank.branch ? ` — ${bank.branch}` : ''}`,
+      `Reference: ${order.order_no}`,
+      `After paying, share the payment reference or screenshot with the store on WhatsApp ${whatsapp}.`
+    ];
+  } else if (order.payment_method === 'razorpay') {
+    title = 'Pay online';
+    lines = [`Complete the Razorpay payment for ${amount} using the checkout window.`];
+  } else {
+    return null;
+  }
   const html = [
-    '<p style="margin:0 0 6px"><strong>Pay by UPI</strong></p>',
+    `<p style="margin:0 0 6px"><strong>${title}</strong></p>`,
     '<ul style="margin:0;padding-left:20px">',
     ...lines.map((line) => `<li>${line.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</li>`),
-    '</ul>',
-    `<p style="margin:10px 0 0"><a href="${upiLink.replace(/&/g, '&amp;')}" style="color:#6e2b26">Open your UPI app to pay</a></p>`
+    '</ul>'
   ].join('');
-  return { method: 'upi', title: 'Pay by UPI', lines, upi_link: upiLink, html };
+  return { method: order.payment_method, title, lines, html };
 }
 
 function publicInstructions(instructions) {
@@ -219,7 +256,9 @@ function publicInstructions(instructions) {
 function lookupDetail(entry) {
   const { order, items, payment } = entry;
   let instructions = null;
-  if (order.payment_method === 'upi' && ['pending', 'pending_verification', 'failed'].includes(order.payment_status)) {
+  if (['cod', 'upi', 'card', 'bank_transfer', 'razorpay'].includes(order.payment_method) &&
+      pmEnabled(order.payment_method) &&
+      ['pending', 'pending_verification', 'failed'].includes(order.payment_status)) {
     instructions = instructionsFor(order);
   }
   return {
@@ -297,11 +336,24 @@ const server = http.createServer(async (req, res) => {
       const body = await readBody(req);
       const rawItems = Array.isArray(body.items) ? body.items : [];
       if (!rawItems.length) { status = 400; return fail(res, 400, 'Your bag is empty.', 'empty_order'); }
-      const methodPm = String(body.payment_method || '').toLowerCase();
-      if (methodPm === 'cod') { status = 400; return fail(res, 400, settings.payment_methods.cod.message, 'payment_method_unavailable'); }
-      if (!['upi', 'bank_transfer', 'razorpay'].includes(methodPm)) { status = 400; return fail(res, 400, 'Please choose a valid payment method.', 'invalid_payment_method'); }
+      const rawPm = String(body.payment_method || '').trim().toLowerCase();
+      const PM_ALIASES = {
+        cod: 'cod', cash: 'cod', cash_on_delivery: 'cod',
+        upi: 'upi',
+        card: 'card', credit_card: 'card', debit_card: 'card', atm_card: 'card', card_payment: 'card',
+        razorpay: 'razorpay', online: 'razorpay', online_payment: 'razorpay',
+        bank_transfer: 'bank_transfer'
+      };
+      const methodPm = PM_ALIASES[rawPm] || rawPm;
+      if (!['cod', 'upi', 'card', 'bank_transfer', 'razorpay'].includes(methodPm)) {
+        status = 400;
+        return fail(res, 400, 'Please choose a valid payment method: cash on delivery, UPI, card, online payment or bank transfer.', 'invalid_payment_method');
+      }
       const pm = settings.payment_methods[methodPm];
-      if (!pm || !pm.enabled) { status = 400; return fail(res, 400, 'That payment method is not available right now.', 'payment_method_unavailable'); }
+      if (!pm || !pm.enabled) {
+        status = 400;
+        return fail(res, 400, (pm && pm.message) || 'That payment method is not available right now.', 'payment_method_unavailable');
+      }
 
       const lineItems = [];
       let subtotal = 0;
@@ -361,9 +413,10 @@ const server = http.createServer(async (req, res) => {
         shipment: null
       };
       const items = lineItems.map((li, i) => ({ id: 'oi-' + orderSeq + '-' + i, order_id: id, ...li, created_at: now }));
-      const payment = { id: 'pay-' + paymentSeq, order_id: id, provider: methodPm, amount: total, status: 'pending', created_at: now, updated_at: now };
+      const provider = ONLINE_METHODS.includes(methodPm) ? 'razorpay' : methodPm;
+      const payment = { id: 'pay-' + paymentSeq, order_id: id, provider, amount: total, status: 'pending', created_at: now, updated_at: now };
       let razorpay = null;
-      if (methodPm === 'razorpay') {
+      if (ONLINE_METHODS.includes(methodPm)) {
         payment.status = 'created';
         if (razorpayConfigured()) {
           let rzp;
@@ -383,6 +436,7 @@ const server = http.createServer(async (req, res) => {
             currency: rzp.currency || 'INR',
             name: settings.store.name,
             description: 'Order ' + order.order_no,
+            method: methodPm,
             mock: false
           };
         } else {
@@ -395,6 +449,7 @@ const server = http.createServer(async (req, res) => {
             currency: 'INR',
             name: settings.store.name,
             description: 'Order ' + order.order_no,
+            method: methodPm,
             mock: true
           };
         }

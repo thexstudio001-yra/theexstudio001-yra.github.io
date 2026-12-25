@@ -8,7 +8,8 @@ import { isUuid } from './validation.ts';
 
 export interface PaymentMethodSettings {
   cod: { enabled: boolean; message: string };
-  upi: { enabled: boolean; payee_name: string; upi_id: string; message: string };
+  upi: { enabled: boolean; message: string };
+  card: { enabled: boolean; message: string };
   bank_transfer: {
     enabled: boolean;
     account_name: string;
@@ -22,8 +23,9 @@ export interface PaymentMethodSettings {
 }
 
 export const DEFAULT_PAYMENT_METHODS: PaymentMethodSettings = {
-  cod: { enabled: false, message: 'Cash on delivery is currently unavailable.' },
-  upi: { enabled: false, payee_name: 'Kashmir Emporium', upi_id: '', message: '' },
+  cod: { enabled: true, message: 'Pay in cash when your order arrives.' },
+  upi: { enabled: true, message: 'Pay instantly with Google Pay, PhonePe, Paytm or any UPI app.' },
+  card: { enabled: true, message: 'Pay securely by credit or debit card (Visa, Mastercard, RuPay, Amex).' },
   bank_transfer: {
     enabled: false,
     account_name: 'Kashmir Emporium',
@@ -33,7 +35,7 @@ export const DEFAULT_PAYMENT_METHODS: PaymentMethodSettings = {
     branch: '',
     message: '',
   },
-  razorpay: { enabled: true, message: '' },
+  razorpay: { enabled: true, message: 'Cards, UPI, netbanking, wallets and EMI via Razorpay.' },
 };
 
 function asString(value: unknown, fallback = ''): string {
@@ -50,21 +52,27 @@ function section(raw: Record<string, unknown>, key: string): Record<string, unkn
   return value && typeof value === 'object' && !Array.isArray(value) ? (value as Record<string, unknown>) : {};
 }
 
-/** Merge a stored/partial payment_methods document with safe defaults. COD is always disabled. */
+/** Merge a stored/partial payment_methods document with safe defaults. */
 export function mergePaymentMethods(raw: unknown): PaymentMethodSettings {
   const src = raw && typeof raw === 'object' && !Array.isArray(raw) ? (raw as Record<string, unknown>) : {};
   const cod = section(src, 'cod');
   const upi = section(src, 'upi');
+  const card = section(src, 'card');
   const bank = section(src, 'bank_transfer');
   const rzp = section(src, 'razorpay');
   const d = DEFAULT_PAYMENT_METHODS;
   return {
-    cod: { enabled: false, message: asString(cod.message, d.cod.message).slice(0, 300) },
+    cod: {
+      enabled: asBool(cod.enabled, d.cod.enabled),
+      message: asString(cod.message, d.cod.message).slice(0, 300),
+    },
     upi: {
       enabled: asBool(upi.enabled, d.upi.enabled),
-      payee_name: asString(upi.payee_name, d.upi.payee_name).slice(0, 120),
-      upi_id: asString(upi.upi_id, d.upi.upi_id).trim().slice(0, 120),
       message: asString(upi.message, d.upi.message).slice(0, 300),
+    },
+    card: {
+      enabled: asBool(card.enabled, d.card.enabled),
+      message: asString(card.message, d.card.message).slice(0, 300),
     },
     bank_transfer: {
       enabled: asBool(bank.enabled, d.bank_transfer.enabled),
@@ -161,18 +169,24 @@ export function instructionsFor(
   const amount = Number(order.total);
   let title = 'Payment';
   let lines: string[] = [];
-  let upiLink: string | undefined;
 
-  if (method === 'upi') {
-    title = 'Pay by UPI';
-    const upiId = cfg.upi.upi_id || '(UPI ID not configured)';
-    upiLink = cfg.upi.upi_id
-      ? `upi://pay?pa=${encodeURIComponent(cfg.upi.upi_id)}&pn=${encodeURIComponent(cfg.upi.payee_name)}&am=${amount.toFixed(2)}&cu=INR&tn=${encodeURIComponent(order.order_no)}`
-      : undefined;
+  if (method === 'cod') {
+    title = 'Pay on delivery';
     lines = [
-      `Pay ${money(amount)} by UPI to ${upiId} (${cfg.upi.payee_name}).`,
-      `Use ${order.order_no} as the payment note.`,
-      WHATSAPP_NOTE,
+      `Pay ${money(amount)} in cash when order ${order.order_no} is delivered.`,
+      'Please keep the exact amount ready for the delivery partner.',
+    ];
+  } else if (method === 'upi') {
+    title = 'Pay by UPI';
+    lines = [
+      `Complete the UPI payment of ${money(amount)} for order ${order.order_no} in the Razorpay checkout window.`,
+      'Choose Google Pay, PhonePe, Paytm or any other UPI app.',
+    ];
+  } else if (method === 'card') {
+    title = 'Pay by card';
+    lines = [
+      `Complete the card payment of ${money(amount)} for order ${order.order_no} in the Razorpay checkout window.`,
+      'Credit, debit and ATM cards (Visa, Mastercard, RuPay, Amex) are accepted.',
     ];
   } else if (method === 'bank_transfer') {
     title = 'Pay by bank transfer';
@@ -195,12 +209,9 @@ export function instructionsFor(
     '<ul style="margin:0;padding-left:20px">',
     ...lines.map((line) => `<li>${escapeHtml(line)}</li>`),
     '</ul>',
-    upiLink ? `<p style="margin:10px 0 0"><a href="${escapeHtml(upiLink)}" style="color:#6e2b26">Open your UPI app to pay</a></p>` : '',
   ].join('');
 
-  const out: PaymentInstructions = { method, title, lines, html };
-  if (upiLink) out.upi_link = upiLink;
-  return out;
+  return { method, title, lines, html };
 }
 
 // ---------------------------------------------------------------------------
@@ -333,12 +344,22 @@ export async function orderDetail(
 ): Promise<Record<string, unknown>> {
   const bundle = await loadOrderBundle(sb, order);
   let instructions: PaymentInstructions | null = null;
+  const pendingPayment = ['pending', 'pending_verification', 'failed'].includes(order.payment_status);
   if (
-    (order.payment_method === 'upi' || order.payment_method === 'bank_transfer') &&
-    ['pending', 'pending_verification', 'failed'].includes(order.payment_status)
+    pendingPayment &&
+    ['cod', 'upi', 'card', 'bank_transfer', 'razorpay'].includes(order.payment_method)
   ) {
     const cfg = await getPaymentMethods(sb);
-    const enabled = order.payment_method === 'upi' ? cfg.upi.enabled : cfg.bank_transfer.enabled;
+    const enabled =
+      order.payment_method === 'cod'
+        ? cfg.cod.enabled
+        : order.payment_method === 'upi'
+        ? cfg.upi.enabled
+        : order.payment_method === 'card'
+        ? cfg.card.enabled
+        : order.payment_method === 'bank_transfer'
+        ? cfg.bank_transfer.enabled
+        : cfg.razorpay.enabled;
     if (enabled) instructions = instructionsFor(order.payment_method, cfg, order);
   }
   if (opts.admin) {

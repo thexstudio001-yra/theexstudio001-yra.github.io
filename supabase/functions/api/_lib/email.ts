@@ -16,7 +16,9 @@ import type {
 } from './types.ts';
 
 export const PAYMENT_METHOD_LABELS: Record<string, string> = {
-  upi: 'UPI',
+  cod: 'Cash on delivery',
+  upi: 'UPI (Razorpay)',
+  card: 'Credit / debit / ATM card (Razorpay)',
   bank_transfer: 'Bank transfer',
   razorpay: 'Razorpay (online payment)',
 };
@@ -222,7 +224,9 @@ export async function sendOrderPlacedEmail(
     instructionsHtml
       ? `<div style="margin-top:12px;padding:14px 16px;background:#f6efe6;border-radius:6px">${instructionsHtml}</div>`
       : '',
-    '<p style="margin-top:16px">We will email you again as soon as your payment is verified.</p>',
+    order.payment_method === 'cod'
+      ? '<p style="margin-top:16px">Pay in cash when your order arrives. We will email you again when it is dispatched.</p>'
+      : '<p style="margin-top:16px">We will email you again as soon as your payment is verified.</p>',
   ].join(''));
   await sendEmail(sb, {
     to: order.email,
@@ -296,6 +300,9 @@ export async function sendShipmentEmail(
     `<p>Dear ${escapeHtml(order.customer_name)},</p>`,
     '<p>Your order has been handed to the courier and is on its way from Chennai.</p>',
     trackingHtml(shipment),
+    order.payment_method === 'cod' && order.payment_status !== 'paid'
+      ? `<p>Please keep ${money(order.total)} ready in cash for the delivery partner.</p>`
+      : '',
     `<p style="margin-top:14px"><strong>Total:</strong> ${money(order.total)}</p>`,
   ].join(''));
   await sendEmail(sb, {

@@ -1,6 +1,7 @@
-// Shipping / tracking. Creating a shipment moves a paid order to `shipped`
-// and emails the customer the tracking details; marking the shipment
-// delivered moves the order to `delivered`.
+// Shipping / tracking. Creating a shipment moves a paid order (or a cash on
+// delivery order with cash due at the door) to `shipped` and emails the
+// customer the tracking details; marking the shipment delivered moves the
+// order to `delivered` (which settles COD payments as paid).
 import type { Ctx, Router } from './router.ts';
 import type { SupabaseClient } from 'jsr:@supabase/supabase-js@2';
 import { sendOrderStatusEmail, sendShipmentEmail } from './email.ts';
@@ -60,9 +61,10 @@ async function createShipment(c: Ctx): Promise<Response> {
   if (['shipped', 'delivered'].includes(order.status)) {
     throw conflict('This order has already been shipped.', 'invalid_transition');
   }
-  if (order.payment_status !== 'paid') {
+  const codCollectOnDelivery = order.payment_method === 'cod' && order.payment_status === 'pending';
+  if (order.payment_status !== 'paid' && !codCollectOnDelivery) {
     throw conflict(
-      'Only paid orders can be shipped (cash on delivery is not available). Verify the payment first.',
+      'Only paid orders (or cash on delivery orders with cash due on delivery) can be shipped. Verify the payment first.',
       'payment_required',
       { payment_status: order.payment_status },
     );

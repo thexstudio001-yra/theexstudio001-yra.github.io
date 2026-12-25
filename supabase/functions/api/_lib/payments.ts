@@ -1,6 +1,7 @@
-// Payments: Razorpay order creation + signature verification + webhook,
-// UPI / bank transfer proof submission, and admin verification/refunds.
-// Cash on delivery is intentionally unsupported.
+// Payments: Razorpay order creation + signature verification + webhook for
+// the online methods (UPI, card, online payment), bank transfer proof
+// submission, cash on delivery (paid at the door) and admin verification /
+// refunds.
 import type { Ctx, Router } from './router.ts';
 import type { SupabaseClient } from 'jsr:@supabase/supabase-js@2';
 import { env } from './env.ts';
@@ -29,9 +30,11 @@ import {
   publicOrder,
   publicPayment,
 } from './order-common.ts';
+import { recordRefund } from './refunds.ts';
 import {
   createRazorpayOrder,
   mockPaymentsAllowed,
+  razorpayAvailable,
   razorpayConfigured,
   razorpayKeys,
   verifyPaymentSignature,
@@ -61,13 +64,23 @@ export interface RazorpayCheckout {
   currency: string;
   name: string;
   description: string;
+  method: 'upi' | 'card' | 'razorpay';
   mock: boolean;
 }
 
+export const ONLINE_PAYMENT_METHODS = ['upi', 'card', 'razorpay'] as const;
+export type OnlinePaymentMethod = (typeof ONLINE_PAYMENT_METHODS)[number];
+
+export function isOnlinePaymentMethod(value: unknown): value is OnlinePaymentMethod {
+  return typeof value === 'string' && (ONLINE_PAYMENT_METHODS as readonly string[]).includes(value);
+}
+
 /**
- * Create (or reuse) a Razorpay order for an existing order and return the
- * parameters the frontend needs for Razorpay Checkout. MOCK_PAYMENTS=true
- * without Razorpay keys enables a local test flow.
+ * Create (or reuse) a Razorpay order for an existing online order and return
+ * the parameters the frontend needs for Razorpay Checkout. UPI and card orders
+ * narrow the checkout to that instrument (method: 'upi' | 'card'); 'razorpay'
+ * opens the full checkout. MOCK_PAYMENTS=true without keys enables the local
+ * test flow.
  */
 export async function startRazorpayPayment(
   sb: SupabaseClient,
@@ -75,15 +88,20 @@ export async function startRazorpayPayment(
   payment: PaymentRow,
 ): Promise<RazorpayCheckout> {
   if (order.status === 'cancelled') throw conflict('This order has been cancelled.', 'order_cancelled');
-  if (order.payment_method !== 'razorpay') {
+  if (!isOnlinePaymentMethod(order.payment_method) || payment.provider !== 'razorpay') {
     throw badRequest('This order is not set up for online payment.', 'invalid_payment_method');
   }
   if (['captured', 'verified', 'refunded', 'partially_refunded'].includes(payment.status) || order.payment_status === 'paid') {
     throw conflict('This payment is already complete.', 'already_paid');
   }
+  const method = order.payment_method;
   const cfg = await getPaymentMethods(sb);
-  if (!cfg.razorpay.enabled) {
-    throw badRequest(cfg.razorpay.message || 'Online payment is not available right now.', 'payment_method_unavailable');
+  const methodCfg = method === 'upi' ? cfg.upi : method === 'card' ? cfg.card : cfg.razorpay;
+  if (!methodCfg.enabled || !razorpayAvailable()) {
+    throw badRequest(
+      methodCfg.message || 'Online payment is not available right now. Please choose another payment method.',
+      'payment_method_unavailable',
+    );
   }
   const amountPaise = Math.round(Number(order.total) * 100);
   if (amountPaise <= 0) throw badRequest('This order has nothing left to pay.', 'invalid_amount');
@@ -93,6 +111,7 @@ export async function startRazorpayPayment(
     currency: 'INR',
     name: store.name || 'Kashmir Emporium',
     description: `Order ${order.order_no}`,
+    method,
   };
 
   if (mockPaymentsAllowed()) {
@@ -106,7 +125,7 @@ export async function startRazorpayPayment(
   }
   if (!razorpayConfigured()) {
     throw badRequest(
-      cfg.razorpay.message || 'Online payment is not available right now. Please choose another payment method.',
+      methodCfg.message || 'Online payment is not available right now. Please choose another payment method.',
       'payment_method_unavailable',
     );
   }
@@ -118,7 +137,7 @@ export async function startRazorpayPayment(
   const rzp = await createRazorpayOrder({
     amountPaise,
     receipt: order.order_no,
-    notes: { order_id: order.id, order_no: order.order_no },
+    notes: { order_id: order.id, order_no: order.order_no, method },
   });
   const { error } = await sb
     .from('payments')
@@ -355,6 +374,19 @@ async function razorpayWebhook(c: Ctx): Promise<Response> {
           .from('orders')
           .update({ payment_status: fullOrder ? 'refunded' : 'partially_refunded' })
           .eq('id', order.id);
+        // Ledger the refund (refund.created then refund.processed reuse the
+        // same payment+reference row instead of double recording).
+        const refundRow = await recordRefund(c.sb, {
+          orderId: order.id,
+          paymentId: payment.id,
+          amount: refundAmount,
+          status: event === 'refund.processed' ? 'processed' : 'pending',
+          provider: 'razorpay',
+          reference: str(rEntity?.id),
+          notes: `Razorpay webhook ${event}.`,
+          dedupe: true,
+        });
+        if (refundRow) result.refund = refundRow;
         result.processed = true;
       } else {
         result.ignored = 'payment_not_found';
@@ -369,7 +401,8 @@ async function razorpayWebhook(c: Ctx): Promise<Response> {
 }
 
 // ---------------------------------------------------------------------------
-// POST /orders/:id/payment-proof — customer submits UPI / bank transfer details
+// POST /orders/:id/payment-proof — customer submits bank transfer details
+// (online Razorpay payments and cash on delivery never take a proof)
 // ---------------------------------------------------------------------------
 async function submitPaymentProof(c: Ctx): Promise<Response> {
   const auth = await c.auth();
@@ -377,10 +410,13 @@ async function submitPaymentProof(c: Ctx): Promise<Response> {
   const order = await fetchOrder(c.sb, c.params.id);
   assertCanViewOrder(order, auth, str(body.email ?? c.url.searchParams.get('email')));
   if (order.status === 'cancelled') throw conflict('This order has been cancelled.', 'order_cancelled');
-  if (order.payment_method === 'razorpay') {
+  const payment = await fetchPrimaryPayment(c.sb, order.id);
+  if (payment.provider === 'razorpay') {
     throw badRequest('This order is paid online through Razorpay; payment proof is not needed.', 'invalid_payment_method');
   }
-  const payment = await fetchPrimaryPayment(c.sb, order.id);
+  if (payment.provider === 'cod') {
+    throw badRequest('Cash on delivery orders are paid in cash when the order arrives; payment proof is not needed.', 'invalid_payment_method');
+  }
   if (['captured', 'verified', 'refunded', 'partially_refunded'].includes(payment.status) || order.payment_status === 'paid') {
     throw conflict('This order is already marked as paid.', 'already_paid');
   }
@@ -528,7 +564,7 @@ async function adminFailPayment(c: Ctx): Promise<Response> {
 }
 
 async function adminRefundPayment(c: Ctx): Promise<Response> {
-  await requireAdmin(await c.auth());
+  const admin = requireAdmin(await c.auth());
   const body = await c.body();
   const payment = await loadPayment(c.sb, c.params.id);
   if (!['verified', 'captured'].includes(payment.status)) {
@@ -561,5 +597,16 @@ async function adminRefundPayment(c: Ctx): Promise<Response> {
   if (orderError) throw translateDbError(orderError);
 
   await sendPaymentRefundedEmail(c.sb, updOrder as OrderRow, { amount, reference: reference || null });
-  return json({ ok: true, order: updOrder, payment: updPay }, 200, c.req);
+  const refundRow = await recordRefund(c.sb, {
+    orderId: order.id,
+    paymentId: payment.id,
+    amount,
+    provider: payment.provider,
+    reference,
+    notes: note || `Refund ${money(amount)} on payment ${payment.razorpay_payment_id || payment.id}.`,
+    createdBy: admin.id,
+  });
+  const payload: Record<string, unknown> = { ok: true, order: updOrder, payment: updPay };
+  if (refundRow) payload.refund = refundRow;
+  return json(payload, 200, c.req);
 }

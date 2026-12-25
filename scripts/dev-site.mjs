@@ -64,10 +64,10 @@ const server = http.createServer((req, res) => {
 
   fs.stat(file, (err, stat) => {
     if (err || !stat.isFile()) {
-      const fallback = path.join(ROOT, '404.html');
+      const fallback = path.join(ROOT, 'index.html');
       return fs.stat(fallback, (err2, stat2) => {
         if (err2 || !stat2.isFile()) return plain(res, 404, 'Not found');
-        res.writeHead(404, {
+        res.writeHead(200, {
           'Content-Type': 'text/html; charset=utf-8',
           'Content-Length': stat2.size,
           'Cache-Control': 'no-cache'

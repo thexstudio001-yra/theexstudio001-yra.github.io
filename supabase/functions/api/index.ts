@@ -5,8 +5,10 @@ import { errorResponse, json, notFound, parseJsonBody, preflight, readTextBody }
 import { Router, type Ctx } from './_lib/router.ts';
 import { resolveAuth, serviceClient } from './_lib/supabase.ts';
 
+import { registerAccountRoutes } from './_lib/account.ts';
 import { registerAdminRoutes } from './_lib/admin.ts';
 import { registerAuthRoutes } from './_lib/auth.ts';
+import { registerCartRoutes } from './_lib/carts.ts';
 import { registerCatalogRoutes } from './_lib/catalog.ts';
 import { registerContactRoutes } from './_lib/contact.ts';
 import { registerCouponRoutes } from './_lib/coupons.ts';
@@ -17,12 +19,16 @@ import { registerOrderRoutes } from './_lib/orders.ts';
 import { registerPageRoutes } from './_lib/pages.ts';
 import { registerPaymentRoutes } from './_lib/payments.ts';
 import { registerProductRoutes } from './_lib/products.ts';
+import { registerRefundRoutes } from './_lib/refunds.ts';
 import { registerRepairRequestRoutes } from './_lib/repair-requests.ts';
 import { registerReportRoutes } from './_lib/reports.ts';
 import { registerReturnRoutes } from './_lib/returns.ts';
 import { registerReviewRoutes } from './_lib/reviews.ts';
 import { registerSettingsRoutes } from './_lib/settings.ts';
 import { registerShipmentRoutes } from './_lib/shipments.ts';
+import { registerShowroomRoutes } from './_lib/showrooms.ts';
+import { registerStoryRoutes } from './_lib/stories.ts';
+import { registerSystemRoutes } from './_lib/system.ts';
 
 const router = new Router();
 
@@ -30,16 +36,21 @@ const router = new Router();
 registerProductRoutes(router);
 registerCatalogRoutes(router);
 registerSettingsRoutes(router);
+registerShowroomRoutes(router);
+registerStoryRoutes(router);
 
 // Accounts
 registerAuthRoutes(router);
 registerAdminRoutes(router);
+registerAccountRoutes(router);
 
 // Commerce
 registerCouponRoutes(router);
 registerInventoryRoutes(router);
 registerOrderRoutes(router);
+registerCartRoutes(router);
 registerPaymentRoutes(router);
+registerRefundRoutes(router);
 registerShipmentRoutes(router);
 registerReturnRoutes(router);
 registerReviewRoutes(router);
@@ -51,6 +62,9 @@ registerRepairRequestRoutes(router);
 registerContactRoutes(router);
 registerNotificationRoutes(router);
 registerReportRoutes(router);
+
+// Admin API management
+registerSystemRoutes(router);
 
 router.get('/health', (c: Ctx) =>
   json(

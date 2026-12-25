@@ -11,8 +11,8 @@
 // review, contact message, help page, image credit, repair request and
 // tracked inventory row (untracked again during the run). Two orders are
 // placed: one is returned (not deletable through the API), the second is
-// cancelled then deleted. It enables UPI payments during the run and restores
-// the original payment_methods setting afterwards. It deletes everything it
+// cancelled then deleted. It enables bank transfer payments during the run and
+// restores the original payment_methods setting afterwards. It deletes everything it
 // can through the API, but a completed return cannot be deleted through the
 // API, so one "returned" order (with its payment/shipment/return rows) and one
 // uploaded 1x1 PNG in the `products` storage bucket are left behind. Use it on
@@ -254,7 +254,7 @@ async function main() {
 
   const settingsRes = await callOk('GET /settings (public)', 'GET', '/settings');
   const pubSettings = settingsRes.data ?? {};
-  check('cash on delivery is disabled in public settings', pubSettings.payment_methods?.cod?.enabled === false);
+  check('cash on delivery is enabled in public settings', pubSettings.payment_methods?.cod?.enabled === true);
   check('store profile is populated', typeof pubSettings.store?.name === 'string' && pubSettings.store.name.length > 0);
   check(
     'shipping settings are numeric',
@@ -373,7 +373,8 @@ async function main() {
   );
 
   // -------------------------------------------------------------------------
-  // 3. Admin settings: enable UPI for the test, confirm COD cannot be enabled
+  // 3. Admin settings: enable bank transfer for the test, confirm COD can be
+  // enabled/configured
   // -------------------------------------------------------------------------
   const adminSettings = await callOk('GET /admin/settings', 'GET', '/admin/settings', { token: adminToken });
   const originalPaymentMethods = adminSettings.data?.payment_methods;
@@ -385,33 +386,43 @@ async function main() {
     () => ({ token: adminToken, body: originalPaymentMethods }),
   );
 
-  await expectStatus(
-    'enabling COD through settings is rejected (400)',
-    'PUT',
-    '/settings/payment_methods',
-    { token: adminToken, body: { cod: { enabled: true } } },
-    400,
+  const enableCod = await callOk('PUT /settings/payment_methods enables COD', 'PUT', '/settings/payment_methods', {
+    token: adminToken,
+    body: { cod: { enabled: true, message: 'Smoke test COD' } },
+  });
+  check(
+    'COD is enabled with its message',
+    enableCod.data?.value?.cod?.enabled === true && enableCod.data?.value?.cod?.message === 'Smoke test COD',
+    short(enableCod.data),
   );
 
-  const enableUpi = await callOk('PUT /settings/payment_methods enables UPI', 'PUT', '/settings/payment_methods', {
+  const enableBank = await callOk('PUT /settings/payment_methods enables bank transfer', 'PUT', '/settings/payment_methods', {
     token: adminToken,
     body: {
-      upi: {
+      bank_transfer: {
         enabled: true,
-        upi_id: 'smoketest@okhdfcbank',
-        payee_name: 'Kashmir Emporium',
-        message: 'Smoke test UPI',
+        account_name: 'Kashmir Emporium Smoke',
+        account_number: '123456789012',
+        ifsc: 'HDFC0001234',
+        bank_name: 'HDFC Bank',
+        branch: 'Chennai',
+        message: 'Smoke test bank transfer',
       },
     },
   });
   check(
-    'UPI is enabled while COD stays off',
-    enableUpi.data?.value?.upi?.enabled === true &&
-      enableUpi.data?.value?.cod?.enabled === false &&
-      enableUpi.data?.value?.upi?.upi_id === 'smoketest@okhdfcbank',
+    'bank transfer is enabled with account details',
+    enableBank.data?.value?.bank_transfer?.enabled === true &&
+      enableBank.data?.value?.bank_transfer?.account_number === '123456789012' &&
+      enableBank.data?.value?.bank_transfer?.ifsc === 'HDFC0001234',
+    short(enableBank.data),
   );
-  const pubAfterUpi = await callOk('GET /settings shows UPI enabled', 'GET', '/settings');
-  check('public settings expose the UPI id', pubAfterUpi.data?.payment_methods?.upi?.upi_id === 'smoketest@okhdfcbank');
+  const pubAfterBank = await callOk('GET /settings shows bank transfer enabled', 'GET', '/settings');
+  check(
+    'public settings expose the bank account details',
+    pubAfterBank.data?.payment_methods?.bank_transfer?.enabled === true &&
+      pubAfterBank.data?.payment_methods?.bank_transfer?.account_number === '123456789012',
+  );
 
   // -------------------------------------------------------------------------
   // 4. Temporary category, product, upload and coupon
@@ -559,19 +570,8 @@ async function main() {
     notes: 'Smoke test order',
   };
 
-  await expectStatus(
-    'checkout with cash on delivery is rejected (400)',
-    'POST',
-    '/orders',
-    {
-      token: customerToken,
-      body: { items: [{ product_id: productId, variant: 'Default', qty: 1 }], customer: address, payment_method: 'cod' },
-    },
-    400,
-  );
-
   const orderRes = await callOk(
-    'POST /orders places an order (UPI + coupon)',
+    'POST /orders places an order (bank transfer + coupon)',
     'POST',
     '/orders',
     {
@@ -579,7 +579,7 @@ async function main() {
       body: {
         items: [{ product_id: productId, variant: 'Default', qty: 2 }],
         customer: address,
-        payment_method: 'upi',
+        payment_method: 'bank_transfer',
         coupon_code: couponCode,
       },
     },
@@ -605,9 +605,10 @@ async function main() {
     'order starts placed with payment pending',
     order1.status === 'placed' &&
       order1.payment_status === 'pending' &&
+      order1.payment_method === 'bank_transfer' &&
       payment1?.status === 'pending' &&
-      payment1?.provider === 'upi',
-    `status=${order1.status} payment_status=${order1.payment_status} payment=${payment1?.status}`,
+      payment1?.provider === 'bank_transfer',
+    `status=${order1.status} payment_status=${order1.payment_status} payment=${payment1?.status} provider=${payment1?.provider}`,
   );
   check(
     'order items snapshot product data',
@@ -618,14 +619,14 @@ async function main() {
       Number(orderRes.data.items[0].line_total) === 3000,
   );
   check(
-    'UPI instructions are returned',
-    orderRes.data?.instructions?.method === 'upi' &&
+    'bank transfer instructions are returned',
+    orderRes.data?.instructions?.method === 'bank_transfer' &&
       Array.isArray(orderRes.data.instructions.lines) &&
       orderRes.data.instructions.lines.length >= 2 &&
-      String(orderRes.data.instructions.upi_link || '').startsWith('upi://pay?pa='),
+      orderRes.data.instructions.lines.some((l) => String(l).includes('123456789012')),
     short(orderRes.data?.instructions),
   );
-  check('no Razorpay checkout is created for UPI', orderRes.data?.razorpay === null);
+  check('no Razorpay checkout is created for bank transfer', orderRes.data?.razorpay === null);
   results.orderNo = order1.order_no;
 
   // -------------------------------------------------------------------------
@@ -695,7 +696,7 @@ async function main() {
 
   const oversell = await call('POST', '/orders', {
     token: customerToken,
-    body: { items: [{ product_id: productId, variant: 'Default', qty: 6 }], customer: address, payment_method: 'upi' },
+    body: { items: [{ product_id: productId, variant: 'Default', qty: 6 }], customer: address, payment_method: 'cod' },
   });
   check(
     'checkout above tracked stock is rejected (409 insufficient_stock)',
@@ -823,7 +824,7 @@ async function main() {
     detail.data?.order?.id === order1Id &&
       detail.data?.items?.length === 1 &&
       detail.data?.payment?.id === payment1?.id &&
-      detail.data?.instructions?.method === 'upi' &&
+      detail.data?.instructions?.method === 'bank_transfer' &&
       detail.data?.shipment === null &&
       Array.isArray(detail.data?.returns),
   );
@@ -881,11 +882,11 @@ async function main() {
   );
 
   // -------------------------------------------------------------------------
-  // 6. UPI payment proof + admin verification
+  // 6. Bank transfer payment proof + admin verification
   // -------------------------------------------------------------------------
-  const proof = await callOk('POST /orders/:id/payment-proof submits a UPI reference', 'POST', `/orders/${order1Id}/payment-proof`, {
+  const proof = await callOk('POST /orders/:id/payment-proof submits a bank reference', 'POST', `/orders/${order1Id}/payment-proof`, {
     token: customerToken,
-    body: { utr: '123456789012', upi_id: 'smoketest@okhdfcbank', notes: 'Paid via UPI (smoke test)' },
+    body: { bank_reference: 'SMKREF123456', notes: 'Paid via bank transfer (smoke test)' },
   });
   check(
     'payment moves to pending_verification',
@@ -899,7 +900,7 @@ async function main() {
   });
   const listedPayment = (paymentsList.data?.payments ?? []).find((p) => p.id === payment1?.id);
   const paymentId = ensure('payment listed for the order', listedPayment?.id);
-  check('proof details are stored on the payment', listedPayment?.utr === '123456789012');
+  check('proof details are stored on the payment', listedPayment?.bank_reference === 'SMKREF123456');
 
   const verify = await callOk('POST /payments/:id/verify marks the payment paid', 'POST', `/payments/${paymentId}/verify`, {
     token: adminToken,
@@ -1705,7 +1706,7 @@ async function main() {
       body: {
         items: [{ product_id: productId, variant: 'Default', qty: 1 }],
         customer: address,
-        payment_method: 'upi',
+        payment_method: 'cod',
       },
     },
     [201],
@@ -1780,7 +1781,269 @@ async function main() {
   );
 
   // -------------------------------------------------------------------------
-  // 15. Logout
+  // 15. Admin coverage 000009: content, customer data, carts, refunds, system
+  // -------------------------------------------------------------------------
+  const showrooms = await callOk('GET /showrooms lists active showrooms', 'GET', '/showrooms');
+  check(
+    'seeded spencer-plaza showroom is present',
+    Array.isArray(showrooms.data?.showrooms) &&
+      showrooms.data.showrooms.some((s) => s.slug === 'spencer-plaza' && s.pincode === '600002'),
+    short(showrooms.data),
+  );
+  const showroomBySlug = await callOk('GET /showrooms/:id resolves a slug', 'GET', '/showrooms/spencer-plaza');
+  check(
+    'showroom detail carries the store contact',
+    showroomBySlug.data?.showroom?.phone === '+91 98401 68196',
+    short(showroomBySlug.data),
+  );
+
+  const showroomCreate = await callOk(
+    'POST /showrooms creates a showroom',
+    'POST',
+    '/showrooms',
+    {
+      token: adminToken,
+      body: {
+        name: `Smoke Counter ${tag}`,
+        address: '2 Test Street',
+        city: 'Chennai',
+        state: 'Tamil Nadu',
+        pincode: '600002',
+        phone: '+91 98400 00000',
+      },
+    },
+    [201],
+  );
+  const smokeShowroomId = ensure('showroom id present', showroomCreate.data?.showroom?.id);
+  check(
+    'showroom slug auto-derived from the name',
+    /^smoke-counter-/.test(String(showroomCreate.data?.showroom?.slug)),
+    showroomCreate.data?.showroom?.slug,
+  );
+  addCleanup('delete test showroom', 'DELETE', `/showrooms/${smokeShowroomId}`, () => ({ token: adminToken }));
+  const adminShowrooms = await callOk('GET /admin/showrooms includes every row', 'GET', '/admin/showrooms', {
+    token: adminToken,
+  });
+  check(
+    'admin showroom list contains the new row',
+    (adminShowrooms.data?.showrooms ?? []).some((s) => s.id === smokeShowroomId),
+    short(adminShowrooms.data),
+  );
+  await callOk('PATCH /showrooms/:id hides a showroom', 'PATCH', `/showrooms/${smokeShowroomId}`, {
+    token: adminToken,
+    body: { is_active: false },
+  });
+  const showroomsAfterHide = await call('GET', '/showrooms');
+  check(
+    'hidden showroom disappears from the public list',
+    !(showroomsAfterHide.data?.showrooms ?? []).some((s) => s.id === smokeShowroomId),
+    short(showroomsAfterHide.data),
+  );
+
+  const storyRes = await callOk(
+    'POST /stories creates a published story',
+    'POST',
+    '/stories',
+    {
+      token: adminToken,
+      body: {
+        title: `Smoke Story ${tag}`,
+        slug: `smoke-story-${tag}`,
+        excerpt: 'Temporary story created by scripts/smoke-test.mjs.',
+        body: 'Story body written by the smoke test.',
+        author: 'Smoke Test',
+        tags: ['smoke'],
+        status: 'published',
+      },
+    },
+    [201],
+  );
+  const storyId = ensure('story id present', storyRes.data?.story?.id);
+  check(
+    'published story gets a published_at stamp',
+    Boolean(storyRes.data?.story?.published_at),
+    short(storyRes.data),
+  );
+  addCleanup('delete test story', 'DELETE', `/stories/${storyId}`, () => ({ token: adminToken }));
+  const storyPatch = await callOk('PATCH /stories/:id renames a story', 'PATCH', `/stories/${storyId}`, {
+    token: adminToken,
+    body: { title: `Smoke Story Renamed ${tag}` },
+  });
+  check(
+    'story slug stays immutable after creation',
+    storyPatch.data?.story?.slug === `smoke-story-${tag}`,
+    short(storyPatch.data),
+  );
+  const publicStories = await callOk('GET /stories returns published posts', 'GET', '/stories');
+  check(
+    'published story is publicly visible',
+    (publicStories.data?.stories ?? []).some((s) => s.id === storyId),
+    short(publicStories.data),
+  );
+  const draftRes = await call('POST', '/stories', {
+    token: adminToken,
+    body: { title: 'Hidden Smoke Story', slug: `hidden-story-${tag}`, body: 'Draft body.', status: 'draft' },
+  });
+  check('draft story is created', draftRes.status === 201, `HTTP ${draftRes.status} — ${short(draftRes.data)}`);
+  if (draftRes.data?.story?.id) {
+    addCleanup('delete draft story', 'DELETE', `/stories/${draftRes.data.story.id}`, () => ({ token: adminToken }));
+  }
+  const storiesAfterDraft = await call('GET', '/stories');
+  check(
+    'draft story is hidden from the public list',
+    !(storiesAfterDraft.data?.stories ?? []).some((s) => s.id === draftRes.data?.story?.id),
+    short(storiesAfterDraft.data),
+  );
+
+  const addresses = await callOk('GET /addresses lists saved addresses', 'GET', '/addresses', {
+    token: customerToken,
+  });
+  check(
+    'checkout saved the delivery address',
+    (addresses.data?.addresses ?? []).some((a) => a.address === '1 Test Street' && a.pincode === '600002'),
+    short(addresses.data),
+  );
+  const addrRes = await call('POST', '/addresses', {
+    token: customerToken,
+    body: {
+      label: 'Work',
+      name: 'Smoke Buyer',
+      phone: '9876500000',
+      address: '2 Work Street',
+      city: 'Chennai',
+      state: 'Tamil Nadu',
+      pincode: '600003',
+    },
+  });
+  check('POST /addresses creates an address', addrRes.status === 201, `HTTP ${addrRes.status} — ${short(addrRes.data)}`);
+  if (addrRes.data?.address?.id) {
+    addCleanup('delete test address', 'DELETE', `/addresses/${addrRes.data.address.id}`, () => ({ token: customerToken }));
+  }
+  const badPin = await call('POST', '/addresses', {
+    token: customerToken,
+    body: { name: 'X', phone: '9876500000', address: 'Y', city: 'Chennai', state: 'TN', pincode: '12' },
+  });
+  check('short pincode is rejected (400)', badPin.status === 400, `HTTP ${badPin.status}`);
+
+  const wishAdd = await call('POST', '/wishlist', { token: customerToken, body: { product_id: productId } });
+  check(
+    'POST /wishlist saves a piece',
+    wishAdd.status === 201 || wishAdd.status === 200,
+    `HTTP ${wishAdd.status} — ${short(wishAdd.data)}`,
+  );
+  const wishList = await callOk('GET /wishlist returns saved pieces', 'GET', '/wishlist', { token: customerToken });
+  check(
+    'saved product shows up in the wishlist',
+    (wishList.data?.items ?? []).some((i) => i.product_id === productId),
+    short(wishList.data),
+  );
+  const wishAgain = await call('POST', '/wishlist', { token: customerToken, body: { product_id: productId } });
+  check(
+    'saving twice is idempotent (200 already)',
+    wishAgain.status === 200 && wishAgain.data?.already === true,
+    `HTTP ${wishAgain.status} — ${short(wishAgain.data)}`,
+  );
+  const adminWish = await callOk('GET /admin/wishlists counts saves', 'GET', '/admin/wishlists', {
+    token: adminToken,
+  });
+  check(
+    'admin wishlist counts the product',
+    (adminWish.data?.products ?? []).some((p) => p.product_id === productId && Number(p.count) >= 1),
+    short(adminWish.data),
+  );
+  await callOk('DELETE /wishlist/:productId unsaves the piece', 'DELETE', `/wishlist/${productId}`, {
+    token: customerToken,
+  });
+
+  const guestCartToken = `cart_smoke_${tag}`;
+  const cartAdd = await call('POST', '/cart/items', {
+    body: { token: guestCartToken, product_id: productId, variant: 'Default', qty: 1 },
+  });
+  check(
+    'POST /cart/items creates a guest cart',
+    cartAdd.status === 201,
+    `HTTP ${cartAdd.status} — ${short(cartAdd.data)}`,
+  );
+  const smokeCartId = ensure('guest cart id present', cartAdd.data?.cart?.id);
+  const smokeCartItemId = ensure('guest cart item id present', cartAdd.data?.item?.id);
+  const cartGet = await callOk('GET /cart returns the guest cart', 'GET', `/cart?token=${guestCartToken}`);
+  check(
+    'cart totals cover the added line',
+    cartGet.data?.cart?.item_count === 1 && cartGet.data?.cart?.subtotal === 1500,
+    short(cartGet.data),
+  );
+  const cartPatch = await callOk('PATCH /cart/items/:id changes quantity', 'PATCH', `/cart/items/${smokeCartItemId}`, {
+    body: { token: guestCartToken, qty: 2 },
+  });
+  check(
+    'quantity update recalculates the cart',
+    cartPatch.data?.cart?.item_count === 2 && cartPatch.data?.cart?.subtotal === 3000,
+    short(cartPatch.data),
+  );
+  const adminCarts = await callOk('GET /admin/carts lists carts', 'GET', '/admin/carts?status=active', {
+    token: adminToken,
+  });
+  check(
+    'admin cart list contains the guest cart',
+    (adminCarts.data?.carts ?? []).some((ct) => ct.id === smokeCartId),
+    short(adminCarts.data),
+  );
+  const adminCartOne = await callOk('GET /admin/carts/:id returns the full cart', 'GET', `/admin/carts/${smokeCartId}`, {
+    token: adminToken,
+  });
+  check(
+    'admin cart detail enriches items with price and name',
+    (adminCartOne.data?.cart?.items ?? []).some(
+      (i) => i.product_id === productId && i.unit_price === 1500 && i.qty === 2,
+    ),
+    short(adminCartOne.data),
+  );
+  await callOk('PATCH /admin/carts/:id abandons the cart', 'PATCH', `/admin/carts/${smokeCartId}`, {
+    token: adminToken,
+    body: { status: 'abandoned', notes: 'smoke cleanup' },
+  });
+  await expectStatus('abandoned cart rejects item edits (409)', 'PATCH', `/cart/items/${smokeCartItemId}`, {
+    body: { token: guestCartToken, qty: 3 },
+  }, 409);
+  await callOk('DELETE /admin/carts/:id removes the cart', 'DELETE', `/admin/carts/${smokeCartId}`, {
+    token: adminToken,
+  });
+
+  const refundsRes = await callOk('GET /refunds lists the ledger', 'GET', '/refunds', { token: adminToken });
+  const refundRows = Array.isArray(refundsRes.data?.refunds) ? refundsRes.data.refunds : [];
+  check('return refund wrote a ledger row', refundRows.length >= 1, short(refundsRes.data));
+  check(
+    'refund numbers use RF-YYMMDD-NNNN',
+    refundRows.every((r) => /^RF-\d{6}-\d{4}$/.test(String(r.refund_no))),
+    refundRows.map((r) => r.refund_no).join(', '),
+  );
+  if (refundRows[0]) {
+    const refundOne = await callOk('GET /refunds/:id returns one row', 'GET', `/refunds/${refundRows[0].id}`, {
+      token: adminToken,
+    });
+    check('refund detail matches the list row', refundOne.data?.refund?.refund_no === refundRows[0].refund_no);
+  }
+
+  const system = await callOk('GET /admin/system reports integration status', 'GET', '/admin/system', {
+    token: adminToken,
+  });
+  const sys = system.data ?? {};
+  const sysText = JSON.stringify(sys);
+  check('system snapshot reports Supabase', typeof sys.supabase === 'object' && sys.supabase !== null, sysText.slice(0, 300));
+  check('system snapshot reports the Razorpay mode', typeof sys.razorpay?.mode === 'string', sysText.slice(0, 300));
+  check(
+    'system snapshot reports the webhook path',
+    String(sys.webhooks?.razorpay ?? '').includes('/payments/webhook/razorpay'),
+    sysText.slice(0, 300),
+  );
+  check(
+    'system snapshot never leaks secrets',
+    !/rzp_(test|live)_[A-Za-z0-9]+/.test(sysText) && !/"sk_[A-Za-z0-9]+"/.test(sysText),
+    sysText.slice(0, 300),
+  );
+
+  // -------------------------------------------------------------------------
+  // 16. Logout
   // -------------------------------------------------------------------------
   const logout = await callOk('POST /auth/logout signs the customer out', 'POST', '/auth/logout', {
     token: customerToken,

@@ -1,10 +1,10 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kashmir Emporium | Pashmina, carpets and craft in Chennai</title>
-  <meta name="description" content="Pashmina shawls, hand-knotted silk carpets, papier-mâché and walnut, chosen at the Kashmir Emporium counter in Spencer Plaza, Chennai.">
+  <meta name="description" content="Pashmina shawls, hand-knotted silk carpets, papier-mache and walnut, chosen at the Kashmir Emporium counter in Spencer Plaza, Chennai.">
   <meta name="theme-color" content="#6e2b26">
   <link rel="icon" href="/theexstudio001-yra.github.io/assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/theexstudio001-yra.github.io/assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -14,6 +14,31 @@
   <link rel="stylesheet" href="/theexstudio001-yra.github.io/css/editorial.css">
   <link rel="stylesheet" href="/theexstudio001-yra.github.io/css/map-box.css">
   <link rel="stylesheet" href="/theexstudio001-yra.github.io/css/care-widget.css">
+  <script>
+    (function () {
+      var BASE = '/theexstudio001-yra.github.io';
+      var p = location.pathname;
+      if (p.indexOf(BASE) === 0) p = p.slice(BASE.length) || '/';
+      var map = {
+        '/shop': '/collection',
+        '/cart': '/checkout',
+        '/bag': '/checkout',
+        '/search': '/collection',
+        '/track-order': '/order',
+        '/shipping-policy': '/shipping',
+        '/refund-policy': '/shipping',
+        '/return-policy': '/shipping',
+        '/returns': '/shipping',
+        '/privacy-policy': '/privacy'
+      };
+      var to = map[p];
+      if (!to && /^\/product\/[^/]+/.test(p)) {
+        var slug = p.split('/')[2];
+        if (slug) to = '/product?piece=' + encodeURIComponent(slug);
+      }
+      if (to) location.replace(BASE + to + location.search + location.hash);
+    })();
+  </script>
   <script src="/theexstudio001-yra.github.io/assets/ke-config.js"></script>
   <script src="/theexstudio001-yra.github.io/assets/ke-api.js"></script>
   <script type="module" crossorigin src="/theexstudio001-yra.github.io/assets/index-DBmb-sy4.js"></script>

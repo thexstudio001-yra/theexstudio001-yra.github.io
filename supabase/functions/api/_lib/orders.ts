@@ -15,6 +15,7 @@ import {
   sendOrderStatusEmail,
   sendPaymentReceivedEmail,
 } from './email.ts';
+import { rememberAddress } from './account.ts';
 import {
   assertCanViewOrder,
   fetchOrder,
@@ -26,7 +27,11 @@ import {
   publicPayment,
   type PaymentInstructions,
 } from './order-common.ts';
-import { startRazorpayPayment, type RazorpayCheckout } from './payments.ts';
+import {
+  isOnlinePaymentMethod,
+  startRazorpayPayment,
+  type RazorpayCheckout,
+} from './payments.ts';
 import { razorpayAvailable } from './razorpay.ts';
 import { requireAdmin, requireUser } from './supabase.ts';
 import type { OrderItemRow, OrderRow, PaymentRow } from './types.ts';
@@ -123,6 +128,28 @@ function publicInstructions(instructions: PaymentInstructions): Record<string, u
   return out;
 }
 
+const PAYMENT_METHOD_ALIASES: Record<string, string> = {
+  cod: 'cod',
+  cash: 'cod',
+  cash_on_delivery: 'cod',
+  upi: 'upi',
+  card: 'card',
+  credit_card: 'card',
+  debit_card: 'card',
+  atm_card: 'card',
+  card_payment: 'card',
+  razorpay: 'razorpay',
+  online: 'razorpay',
+  online_payment: 'razorpay',
+  bank_transfer: 'bank_transfer',
+};
+
+const ONLINE_INSTRUCTION_TITLES: Record<string, string> = {
+  upi: 'Pay by UPI',
+  card: 'Pay by card',
+  razorpay: 'Pay online',
+};
+
 // ---------------------------------------------------------------------------
 // POST /orders — checkout
 // ---------------------------------------------------------------------------
@@ -131,26 +158,28 @@ async function checkout(c: Ctx): Promise<Response> {
   const auth = await c.auth();
   const items = normalizeItems(body);
   const customer = normalizeCustomer(body);
-  const paymentMethod = str(body.payment_method ?? body.paymentMethod).toLowerCase();
+  const rawPaymentMethod = str(body.payment_method ?? body.paymentMethod).trim().toLowerCase();
+  const paymentMethod = PAYMENT_METHOD_ALIASES[rawPaymentMethod] ?? rawPaymentMethod;
   const couponCode = str(body.coupon_code ?? body.couponCode ?? body.coupon).toUpperCase();
 
   const cfg = await getPaymentMethods(c.sb);
-  if (['cod', 'cash', 'cash_on_delivery'].includes(paymentMethod)) {
-    throw badRequest(cfg.cod.message || 'Cash on delivery is currently unavailable.', 'payment_method_unavailable');
+  if (!['cod', 'upi', 'card', 'razorpay', 'bank_transfer'].includes(paymentMethod)) {
+    throw badRequest(
+      'Please choose a valid payment method: cash on delivery, UPI, card, online payment or bank transfer.',
+      'invalid_payment_method',
+    );
   }
-  if (!['upi', 'bank_transfer', 'razorpay'].includes(paymentMethod)) {
-    throw badRequest('Please choose a valid payment method: upi, bank_transfer or razorpay.', 'invalid_payment_method');
-  }
-  if (paymentMethod === 'upi' && !cfg.upi.enabled) {
-    throw badRequest(cfg.upi.message || 'UPI payment is not available right now.', 'payment_method_unavailable');
+  if (paymentMethod === 'cod' && !cfg.cod.enabled) {
+    throw badRequest(cfg.cod.message || 'Cash on delivery is not available right now.', 'payment_method_unavailable');
   }
   if (paymentMethod === 'bank_transfer' && !cfg.bank_transfer.enabled) {
     throw badRequest(cfg.bank_transfer.message || 'Bank transfer is not available right now.', 'payment_method_unavailable');
   }
-  if (paymentMethod === 'razorpay') {
-    if (!cfg.razorpay.enabled || !razorpayAvailable()) {
+  if (isOnlinePaymentMethod(paymentMethod)) {
+    const methodCfg = paymentMethod === 'upi' ? cfg.upi : paymentMethod === 'card' ? cfg.card : cfg.razorpay;
+    if (!methodCfg.enabled || !razorpayAvailable()) {
       throw badRequest(
-        cfg.razorpay.message || 'Online payment is not available right now. Please choose another payment method.',
+        methodCfg.message || 'Online payment is not available right now. Please choose another payment method.',
         'payment_method_unavailable',
       );
     }
@@ -166,6 +195,29 @@ async function checkout(c: Ctx): Promise<Response> {
     },
   });
   if (error) throw translateDbError(error);
+
+  // Keep the delivery address for signed-in customers (best effort, never fails checkout).
+  if (auth.user?.id) await rememberAddress(c.sb, auth.user.id, customer);
+
+  // Retire the shopping bag this order came from (signed-in cart and/or the
+  // guest cart_token sent with the checkout body).
+  if (auth.user?.id) {
+    const { error: cartError } = await c.sb
+      .from('carts')
+      .update({ status: 'converted' })
+      .eq('user_id', auth.user.id)
+      .eq('status', 'active');
+    if (cartError) console.error('cart conversion failed:', cartError.message);
+  }
+  const cartToken = str(body.cart_token ?? body.cartToken);
+  if (cartToken) {
+    const { error: tokenCartError } = await c.sb
+      .from('carts')
+      .update({ status: 'converted' })
+      .eq('token', cartToken)
+      .eq('status', 'active');
+    if (tokenCartError) console.error('guest cart conversion failed:', tokenCartError.message);
+  }
 
   const result = data as { order: OrderRow; items: OrderItemRow[]; payment: PaymentRow };
   let order = result.order;
@@ -200,17 +252,18 @@ async function checkout(c: Ctx): Promise<Response> {
       lines: ['Your order total is zero, so there is nothing to pay.'],
       html: '<p><strong>No payment due</strong></p><p>Your order total is zero, so there is nothing to pay.</p>',
     };
-  } else if (paymentMethod === 'razorpay') {
+  } else if (isOnlinePaymentMethod(paymentMethod)) {
+    const title = ONLINE_INSTRUCTION_TITLES[paymentMethod] || 'Pay online';
     try {
       razorpay = await startRazorpayPayment(c.sb, order, payment);
-      instructions = instructionsFor('razorpay', cfg, order);
+      instructions = instructionsFor(paymentMethod, cfg, order);
     } catch (err) {
       warning = err instanceof Error ? err.message : 'The online payment could not be started.';
       instructions = {
-        method: 'razorpay',
-        title: 'Pay online',
+        method: paymentMethod,
+        title,
         lines: [warning, 'You can retry the payment from the order lookup page using your order number and email.'],
-        html: `<p><strong>Pay online</strong></p><p>${escapeHtml(warning)}</p><p>You can retry the payment from the order lookup page using your order number and email.</p>`,
+        html: `<p><strong>${escapeHtml(title)}</strong></p><p>${escapeHtml(warning)}</p><p>You can retry the payment from the order lookup page using your order number and email.</p>`,
       };
     }
   } else {

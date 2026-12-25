@@ -1,6 +1,7 @@
 // Store settings: public view for the storefront (store profile, enabled
 // payment methods with their instructions, shipping) and admin editing.
-// Cash on delivery can never be enabled.
+// Cash on delivery, UPI, card and online payment are handled here; UPI and
+// card are processed online through Razorpay and need Razorpay available.
 import type { Ctx, Router } from './router.ts';
 import type { SupabaseClient } from 'jsr:@supabase/supabase-js@2';
 import { badRequest, json, notFound, translateDbError } from './http.ts';
@@ -45,11 +46,10 @@ async function publicSettings(c: Ctx): Promise<Response> {
   ]);
 
   const payment_methods: Record<string, unknown> = {
-    cod: { enabled: false, message: methods.cod.message },
+    cod: { enabled: methods.cod.enabled, message: methods.cod.message || '' },
+    upi: { enabled: methods.upi.enabled, message: methods.upi.message || '' },
+    card: { enabled: methods.card.enabled, message: methods.card.message || '' },
     razorpay: { enabled: methods.razorpay.enabled, message: methods.razorpay.message || '' },
-    upi: methods.upi.enabled
-      ? { enabled: true, payee_name: methods.upi.payee_name, upi_id: methods.upi.upi_id, message: methods.upi.message || '' }
-      : { enabled: false, message: methods.upi.message || '' },
     bank_transfer: methods.bank_transfer.enabled
       ? {
           enabled: true,
@@ -107,29 +107,43 @@ function section(body: Record<string, unknown>, key: string): Record<string, unk
 function savePaymentMethods(raw: unknown, existing: PaymentMethodSettings): PaymentMethodSettings {
   const body = asObject(raw, 'payment_methods');
 
+  const cod = { ...existing.cod };
   const codIn = section(body, 'cod');
-  if (codIn && parseBool(codIn.enabled, false)) {
-    throw badRequest('Cash on delivery is not supported and cannot be enabled.', 'cod_not_supported');
+  if (codIn) {
+    if (codIn.enabled !== undefined) cod.enabled = parseBool(codIn.enabled, existing.cod.enabled);
+    if (codIn.message !== undefined) cod.message = optionalStr(codIn.message, 'cod.message', 300);
   }
-  const codMessage = codIn && codIn.message !== undefined
-    ? optionalStr(codIn.message, 'cod.message', 300) || DEFAULT_PAYMENT_METHODS.cod.message
-    : existing.cod.message;
 
   const upi = { ...existing.upi };
   const upiIn = section(body, 'upi');
   if (upiIn) {
-    if (upiIn.enabled !== undefined) upi.enabled = parseBool(upiIn.enabled, existing.upi.enabled);
-    if (upiIn.payee_name !== undefined) {
-      upi.payee_name = optionalStr(upiIn.payee_name, 'upi.payee_name', 120) || DEFAULT_PAYMENT_METHODS.upi.payee_name;
+    if (upiIn.enabled !== undefined) {
+      const enabled = parseBool(upiIn.enabled, existing.upi.enabled);
+      if (enabled && !existing.upi.enabled && !razorpayAvailable()) {
+        throw badRequest(
+          'UPI payments need Razorpay. Set RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET (or MOCK_PAYMENTS=true locally) before enabling UPI.',
+          'razorpay_unavailable',
+        );
+      }
+      upi.enabled = enabled;
     }
-    if (upiIn.upi_id !== undefined) upi.upi_id = optionalStr(upiIn.upi_id, 'upi.upi_id', 120).toLowerCase();
     if (upiIn.message !== undefined) upi.message = optionalStr(upiIn.message, 'upi.message', 300);
   }
-  if (upi.enabled) {
-    if (!upi.upi_id) throw badRequest('Add a UPI ID before enabling UPI payments.', 'validation_error', { field: 'upi.upi_id' });
-    if (!/^[a-z0-9._-]{2,}@[a-z][a-z0-9.-]{1,}$/i.test(upi.upi_id)) {
-      throw badRequest('UPI ID looks invalid (expected something like name@okhdfcbank).', 'validation_error', { field: 'upi.upi_id' });
+
+  const card = { ...existing.card };
+  const cardIn = section(body, 'card');
+  if (cardIn) {
+    if (cardIn.enabled !== undefined) {
+      const enabled = parseBool(cardIn.enabled, existing.card.enabled);
+      if (enabled && !existing.card.enabled && !razorpayAvailable()) {
+        throw badRequest(
+          'Card payments need Razorpay. Set RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET (or MOCK_PAYMENTS=true locally) before enabling card payments.',
+          'razorpay_unavailable',
+        );
+      }
+      card.enabled = enabled;
     }
+    if (cardIn.message !== undefined) card.message = optionalStr(cardIn.message, 'card.message', 300);
   }
 
   const bank = { ...existing.bank_transfer };
@@ -177,7 +191,7 @@ function savePaymentMethods(raw: unknown, existing: PaymentMethodSettings): Paym
     if (rzpIn.message !== undefined) razorpay.message = optionalStr(rzpIn.message, 'razorpay.message', 300);
   }
 
-  return mergePaymentMethods({ cod: { enabled: false, message: codMessage }, upi, bank_transfer: bank, razorpay });
+  return mergePaymentMethods({ cod, upi, card, bank_transfer: bank, razorpay });
 }
 
 function saveShipping(raw: unknown, existing: ShippingSettings): ShippingSettings {

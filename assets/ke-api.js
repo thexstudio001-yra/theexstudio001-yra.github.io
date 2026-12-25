@@ -17,11 +17,13 @@
   var ADMIN_SESSION_KEY = 'ke_admin_session';
 
   var PAYMENT_LABELS = {
+    cod: 'Cash on delivery',
     upi: 'UPI',
+    card: 'Credit / debit / ATM card',
     bank_transfer: 'Bank transfer',
-    razorpay: 'Online payment (Razorpay)',
-    cod: 'Cash on delivery'
+    razorpay: 'Online payment (Razorpay)'
   };
+  var ONLINE_PAYMENT_METHODS = ['upi', 'card', 'razorpay'];
   var PAY_STATUS_LABELS = {
     pending: 'Payment pending',
     pending_verification: 'Payment under verification',
@@ -57,10 +59,11 @@
     "These images are used to show the kind of object the shop carries, not to represent specific stock. Files have been cropped and resized for the web. Where an image is licensed CC BY-SA, the cropped and resized version on this site is shared under the same licence.";
   var DEMO_SETTINGS = {
     payment_methods: {
-      cod: { enabled: false, message: 'Cash on delivery is currently unavailable.' },
-      upi: { enabled: false, payee_name: 'Kashmir Emporium', upi_id: '' },
-      bank_transfer: { enabled: false, account_name: 'Kashmir Emporium', account_number: '', ifsc: '', bank_name: '', branch: '' },
-      razorpay: { enabled: true, message: 'UPI, cards and netbanking via Razorpay.' }
+      cod: { enabled: true, message: 'Pay in cash when your order arrives.' },
+      upi: { enabled: true, message: 'Pay instantly with Google Pay, PhonePe, Paytm or any UPI app.' },
+      card: { enabled: true, message: 'Pay securely by credit or debit card (Visa, Mastercard, RuPay, Amex).' },
+      bank_transfer: { enabled: false, account_name: 'Kashmir Emporium', account_number: '', ifsc: '', bank_name: '', branch: '', message: '' },
+      razorpay: { enabled: true, message: 'Cards, UPI, netbanking, wallets and EMI via Razorpay.' }
     },
     shipping: { flat: 0, free_from: 0 }
   };
@@ -750,27 +753,42 @@
     var pm = state.settings.payment_methods;
     var methods = [];
     if (pm.upi && pm.upi.enabled) {
-      methods.push({ key: 'upi', title: 'UPI', desc: pm.upi.message || ('Pay by UPI to ' + (pm.upi.upi_id || 'the store UPI ID') + ' and share the reference on WhatsApp.') });
+      methods.push({ key: 'upi', title: 'UPI', desc: pm.upi.message || 'Pay instantly with Google Pay, PhonePe, Paytm or any UPI app.' });
+    }
+    if (pm.card && pm.card.enabled) {
+      methods.push({ key: 'card', title: 'Credit / Debit / ATM card', desc: pm.card.message || 'Pay securely by credit or debit card (Visa, Mastercard, RuPay, Amex).' });
+    }
+    if (pm.razorpay && pm.razorpay.enabled) {
+      methods.push({ key: 'razorpay', title: 'Online payment', desc: pm.razorpay.message || 'Razorpay secure checkout. Cards, UPI, netbanking and wallets.' });
+    }
+    if (pm.cod) {
+      methods.push({
+        key: 'cod',
+        title: 'Cash on delivery',
+        desc: pm.cod.enabled
+          ? (pm.cod.message || 'Pay in cash when your order arrives.')
+          : (pm.cod.message || 'Cash on delivery is currently unavailable.'),
+        disabled: !pm.cod.enabled
+      });
     }
     if (pm.bank_transfer && pm.bank_transfer.enabled) {
       methods.push({ key: 'bank_transfer', title: 'Bank transfer', desc: pm.bank_transfer.message || 'Transfer to the store bank account and share the reference on WhatsApp.' });
     }
-    if (pm.razorpay && pm.razorpay.enabled) {
-      methods.push({ key: 'razorpay', title: 'Pay online', desc: pm.razorpay.message || 'UPI, cards and netbanking via Razorpay.' });
-    }
+    var firstEnabled = '';
+    methods.forEach(function (method) { if (!method.disabled && !firstEnabled) firstEnabled = method.key; });
     var html = '';
     if (methods.length) {
       html += '<div class="radio-group" role="radiogroup" aria-label="Payment method">';
-      methods.forEach(function (method, index) {
-        html += '<label class="radio-card"><input type="radio" name="payment_method" value="' + method.key + '"' + (index === 0 ? ' checked' : '') + '><div><strong>' + esc(method.title) + '</strong><span>' + esc(method.desc) + '</span></div></label>';
+      methods.forEach(function (method) {
+        html += '<label class="radio-card' + (method.disabled ? ' is-disabled' : '') + '">' +
+          '<input type="radio" name="payment_method" value="' + method.key + '"' + (method.key === firstEnabled ? ' checked' : '') + (method.disabled ? ' disabled' : '') + '>' +
+          '<span class="radio-card-body"><strong>' + esc(method.title) + '</strong><span>' + esc(method.desc) + '</span></span></label>';
       });
       html += '</div>';
     } else {
       html += '<p class="checkout-status is-error" role="status">Online ordering is not available right now. Call or WhatsApp ' + esc(CONTACT.phone) + ' and we will take your order at the counter.</p>';
     }
-    if (pm.cod && pm.cod.enabled === false) {
-      html += '<p class="checkout-note">' + esc(pm.cod.message || 'Cash on delivery is currently unavailable.') + '</p>';
-    }
+    html += '<p class="checkout-note ke-co-pay-note">Online payments are processed securely by Razorpay. Card, UPI and netbanking details are entered in Razorpay\u2019s secure checkout, never on this site.</p>';
     var shipping = state.settings.shipping;
     if (shipping && Number(shipping.flat) > 0) {
       var note = 'Shipping: ' + money(Number(shipping.flat));
@@ -832,7 +850,8 @@
   function openMockRazorpay(rzp, order, contact, done) {
     var amountPaise = Number(rzp.amount) || Math.round(Number(order.total || 0) * 100);
     var amountText = money(amountPaise / 100);
-    var state = { view: 'methods', app: '', bank: '', upiValue: '', bankSel: '', cardNo: '', cardExp: '', cardCvv: '', cardName: '', custId: '', custPass: '', wallet: '', paylater: '', emi: '', phoneValue: '', error: '', busy: false };
+    var startView = rzp.method === 'upi' ? 'upi' : rzp.method === 'card' ? 'card' : 'methods';
+    var state = { view: startView, app: '', bank: '', upiValue: '', bankSel: '', cardNo: '', cardExp: '', cardCvv: '', cardName: '', custId: '', custPass: '', wallet: '', paylater: '', emi: '', phoneValue: '', error: '', busy: false };
     var closed = false;
     var overlay = document.createElement('div');
     overlay.className = 'mock-rzp-overlay';
@@ -846,7 +865,7 @@
       document.removeEventListener('keydown', onKey, true);
       document.documentElement.classList.remove('mock-rzp-open');
       if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
-      if (!paid) done(false, 'Payment was not completed. You can retry from the Track an Order page using your order number and email.');
+      if (!paid) done(false, 'Payment was not completed. You can retry from checkout or contact us with your order number and email.');
     }
 
     function onKey(e) {
@@ -1077,7 +1096,7 @@
       }, function (err) {
         state.busy = false;
         state.view = 'failed';
-        state.error = (err && err.message) || 'The test payment could not be confirmed. Please retry from the Track an Order page.';
+        state.error = (err && err.message) || 'The test payment could not be confirmed. Please retry from checkout or contact us.';
         render();
       });
     }
@@ -1308,23 +1327,46 @@
         },
         modal: {
           ondismiss: function () {
-            done(false, 'Payment was not completed. You can retry from the Track an Order page using your order number and email.');
+            done(false, 'Payment was not completed. You can retry from checkout or contact us with your order number and email.');
           }
         }
       };
+      if (rzp.method === 'upi') {
+        options.display = {
+          blocks: {
+            upi: {
+              name: 'Pay via UPI',
+              instruments: [{ method: 'upi' }]
+            }
+          },
+          sequence: ['block.upi'],
+          preferences: { show_default_blocks: false }
+        };
+      } else if (rzp.method === 'card') {
+        options.display = {
+          blocks: {
+            card: {
+              name: 'Pay by card',
+              instruments: [{ method: 'card' }]
+            }
+          },
+          sequence: ['block.card'],
+          preferences: { show_default_blocks: false }
+        };
+      }
       try {
         var rz = new window.Razorpay(options);
         if (rz && typeof rz.on === 'function') {
           rz.on('payment.failed', function (resp) {
-            done(false, (resp && resp.error && resp.error.description) || 'The payment failed. Please retry from the Track an Order page.');
+            done(false, (resp && resp.error && resp.error.description) || 'The payment failed. Please retry from checkout or contact us.');
           });
         }
         rz.open();
       } catch (e) {
-        done(false, 'The Razorpay window could not open. Please retry from the Track an Order page.');
+        done(false, 'The Razorpay window could not open. Please retry from checkout or contact us.');
       }
     }, function () {
-      done(false, 'The Razorpay checkout could not load. Please retry from the Track an Order page.');
+      done(false, 'The Razorpay checkout could not load. Please retry from checkout or contact us.');
     });
   }
 
@@ -1343,8 +1385,8 @@
     html += '</div>';
     if (!paid && instructions) html += instructionsHtml(instructions);
     if (warning && !instructions) html += '<p class="order-warning" role="alert">' + esc(warning) + '</p>';
-    if (payload.razorpay && !paid) html += '<p class="order-hint">Complete your payment in the secure Razorpay window. If the window did not open, you can retry from the Track an Order page.</p>';
-    html += '<p class="order-hint">You can follow this order on the <a href="' + BASE + '/order">Track an Order</a> page using order number <strong>' + esc(order.order_no || '') + '</strong> and your email address.</p>';
+    if (payload.razorpay && !paid) html += '<p class="order-hint">Complete your payment in the secure Razorpay window. If the window did not open, you can retry from checkout or contact us.</p>';
+    html += '<p class="order-hint">Need help with this order? <a href="' + BASE + '/contact">Contact us</a> with order number <strong>' + esc(order.order_no || '') + '</strong> and your email address.</p>';
     return html;
   }
 
@@ -1383,7 +1425,7 @@
       customer: { name: contact.name || '', email: contact.email || '', phone: contact.phone || '' }
     };
     var payload = { order: order, instructions: null, warning: '' };
-    if (method === 'razorpay') {
+    if (ONLINE_PAYMENT_METHODS.indexOf(method) >= 0) {
       payload.razorpay = {
         mock: true,
         demo: true,
@@ -1391,7 +1433,8 @@
         amount: Math.round(total * 100),
         currency: 'INR',
         name: 'Kashmir Emporium',
-        description: 'Order ' + orderNo
+        description: 'Order ' + orderNo,
+        method: method
       };
     }
     return payload;
@@ -1405,8 +1448,11 @@
       resultEl.innerHTML = '';
     }
     var fd = new FormData(form);
+    var first = String(fd.get('first_name') || '').trim();
+    var last = String(fd.get('last_name') || '').trim();
+    var fullName = (first + ' ' + last).trim() || String(fd.get('name') || '').trim();
     var contact = {
-      name: String(fd.get('name') || '').trim(),
+      name: fullName,
       email: String(fd.get('email') || '').trim(),
       phone: String(fd.get('phone') || '').trim(),
       door: String(fd.get('door') || '').trim(),

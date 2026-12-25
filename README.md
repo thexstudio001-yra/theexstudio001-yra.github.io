@@ -1,10 +1,10 @@
 # Kashmir Emporium — Backend (Supabase)
 
-API-only backend for the Kashmir Emporium static site in this repository. It adds accounts, catalogue/category/collection/FAQ management, inventory, orders, payments (Razorpay + UPI / bank transfer with manual verification), shipping, returns/refunds, reviews, coupons, notifications (email outbox), contact inbox, reports, settings, admin user management, editable help/policy pages (shipping & returns, care & repair, terms, privacy, credits), image credits and repair requests.
+API-only backend for the Kashmir Emporium static site in this repository. It adds accounts, catalogue/category/collection/FAQ management, inventory, orders, payments (cash on delivery, UPI, credit/debit/ATM card, online payment via Razorpay, and bank transfer with manual verification), shipping, returns/refunds, reviews, coupons, notifications (email outbox), contact inbox, reports, settings, admin user management, editable help/policy pages (shipping & returns, care & repair, terms, privacy, credits), image credits and repair requests.
 
 The static site is wired to the API through `assets/ke-config.js` (runtime config: local REST gateway on `localhost` / `127.0.0.1`, your Supabase project everywhere else) and `assets/ke-api.js` (`window.KEAPI`: catalogue/FAQ/page hydration, checkout, order tracking, contact, admin). `index.html` and `404.html` load both before the site bundle, and the bundle calls into `window.KEAPI`. The backend lives in `supabase/` plus the helper scripts in `scripts/`; a local REST gateway (`npm run dev`) mirrors the storefront API for development without a Supabase project.
 
-**Cash on delivery is intentionally not supported.** It is disabled in the database settings defaults, rejected by checkout, and cannot be enabled through the settings API. The COD FAQ answer reads "Cash on delivery is currently unavailable. Pay by UPI / bank transfer."
+**Payment methods**: `cod` (cash on delivery), `upi` and `card` (both processed through Razorpay), `razorpay` (full Razorpay checkout: cards, UPI, netbanking, wallets, EMI) and `bank_transfer` (manual verification). COD, UPI, card and Razorpay are enabled by default; bank transfer stays off until account details are set in settings. COD orders ship while the cash is still due and are marked paid on delivery (`set_order_status` captures the payment row). UPI/card/online orders open Razorpay with a `method` hint so the checkout starts on the right screen.
 
 ---
 
@@ -12,7 +12,7 @@ The static site is wired to the API through `assets/ke-config.js` (runtime confi
 
 - **PostgreSQL (Supabase)** — all tables, constraints, RLS and business logic in `supabase/migrations/`.
   - RLS is enabled on every `public.*` table and no anon/authenticated policies exist; direct table access with the anon key is denied.
-  - Privileged RPCs (`create_order`, `validate_coupon`, `set_order_status`, `replace_products`, `report_*`, `next_return_no`, `next_repair_no`, …) have `EXECUTE` revoked from `public`, `anon` and `authenticated`, and granted only to `service_role`.
+  - Privileged RPCs (`create_order`, `validate_coupon`, `set_order_status`, `replace_products`, `report_*`, `next_return_no`, `next_repair_no`, `next_refund_no`, …) have `EXECUTE` revoked from `public`, `anon` and `authenticated`, and granted only to `service_role`. The `sync_product_children()` trigger function is pinned the same way.
 - **Supabase Auth** — email/password accounts. A trigger keeps `public.profiles` in sync (`full_name`, `phone`, `role`, `is_active`).
 - **Supabase Storage** — public bucket `products` (max 6 MB, JPEG/PNG/WebP/GIF/AVIF) for product images uploaded through `POST /upload`.
 - **One Edge Function** (`supabase/functions/api`) — a small router + route modules in `_lib/` using the `service_role` key. It performs its own auth checks on every request (`Authorization: Bearer <user access token>`), resolves `profiles.role` and enforces admin/superadmin rules.
@@ -23,13 +23,26 @@ static site / admin / scripts
         │  HTTPS + JSON (+ apikey, Bearer <access token> when signed in)
         ▼
 Edge Function: api  (supabase/functions/api/index.ts)
-  router → auth / products / catalog / coupons / orders / payments /
-           shipments / returns / reviews / pages / credits / repair-requests /
-           contact / notifications / reports / settings / admin
+  router → auth / admin / account / products / catalog / coupons / carts /
+           orders / payments / refunds / shipments / returns / reviews /
+           pages / credits / repair-requests / showrooms / stories /
+           contact / notifications / reports / settings / system
         │  service_role
         ▼
 PostgreSQL + Auth + Storage (RLS on, no public policies)
 ```
+
+### Database tables
+
+| Area | Tables |
+| --- | --- |
+| Catalogue | `products`, `categories`, `collections`, `collection_products`, `product_images`*, `product_variants`* |
+| Stock & orders | `inventory`, `orders`, `order_items`, `payments`, `shipments` (public alias view `shipping`), `returns`, `refunds` |
+| Customers | `profiles`, `addresses`, `wishlists`, `carts`, `cart_items` |
+| Marketing & content | `coupons`, `reviews`, `faqs`, `site_pages`, `image_credits`, `stories`, `showrooms` |
+| Operations | `contact_messages`, `notifications`, `repair_requests`, `settings` |
+
+\* `product_images` / `product_variants` are queryable children of `products`; a trigger (`sync_product_children`) keeps them in step with the `products.image` / `gallery` / `variants` JSONB columns on every insert or change, and the migration backfills the whole catalogue.
 
 ---
 
@@ -50,14 +63,20 @@ supabase/
     20261223000004_return_no.sql    next_return_no() → RET-YYMMDD-NNNN
     20261223000005_help_service.sql  site_pages, repair_requests, image_credits, next_repair_no()
     20261223000006_help_seed.sql    page + image-credit seed (generated)
+    20261223000007_security_hardening.sql  non-negative refunds, one review per user, admin_notes,
+                                    empty search_path on SECURITY DEFINER fns, service_role defaults
+    20261225000008_payment_methods.sql  cod | upi | card | razorpay | bank_transfer (settings + RPC)
+    20261225000009_admin_coverage.sql   product_images/variants (+sync trigger), addresses, carts,
+                                    wishlists, refunds (+next_refund_no), showrooms, stories, shipping view
   seed/                             extracted JSON (products, categories, faqs, collections,
                                     pages, image-credits)
   functions/api/
     index.ts                        entry point (Deno.serve, prefix stripping, CORS)
     deno.json                       isolated Deno config for `deno check`
     _lib/                           env, http, router, supabase, validation, types, razorpay, email
-                                    + one module per feature (auth, admin, products, catalog,
-                                    pages, credits, repair-requests, …)
+                                    + one module per feature (auth, admin, account, products, catalog,
+                                    pages, credits, repair-requests, carts, refunds, showrooms,
+                                    stories, system, …)
 scripts/
   dev-api.mjs                       local REST gateway for the storefront (seed data, in-memory orders)
   dev-site.mjs                      static server matching GitHub Pages paths (SPA fallback)
@@ -101,8 +120,8 @@ npm run dev:site     # static server only (SITE_PORT, default 4173)
 npm run dev:api      # local REST gateway only (API_PORT, default 4174)
 ```
 
-- `scripts/dev-api.mjs` serves the storefront contract of the `api` Edge Function from `supabase/seed/*.json`, with the same settings defaults as the SQL migrations: `GET /products` (`?category=`), `/categories`, `/faqs`, `/credits`, `/settings`, `/pages/:slug`; `POST /contact`, `/orders`, `/orders/lookup`, `/orders/:id/payment/verify`, `/auth/login`, `/auth/refresh`; `GET /auth/me`; `PUT /products` and `POST /upload` (admin). Orders, contact messages and product edits are kept in memory and reset on restart. UPI / bank transfer follow the `payment_methods` settings (disabled by default, like the migrations).
-- **Razorpay on localhost**: with `RAZORPAY_KEY_ID` + `RAZORPAY_KEY_SECRET` in `.env` (loaded automatically by `npm run dev` / `dev:api`), "Pay online" creates a real Razorpay order and opens Razorpay's checkout window (cards / UPI / netbanking) — use **test keys** (`rzp_test_…`, test card `4111 1111 1111 1111`, any future expiry/CVV, OTP from the test page). Without keys the local mock flow marks the payment paid instantly instead.
+- `scripts/dev-api.mjs` serves the storefront contract of the `api` Edge Function from `supabase/seed/*.json`, with the same settings defaults as the SQL migrations: `GET /products` (`?category=`), `/categories`, `/faqs`, `/credits`, `/settings`, `/pages/:slug`; `POST /contact`, `/orders`, `/orders/lookup`, `/orders/:id/payment/verify`, `/auth/login`, `/auth/refresh`; `GET /auth/me`; `PUT /products` and `POST /upload` (admin). Orders, contact messages and product edits are kept in memory and reset on restart. COD, UPI, card and Razorpay follow the `payment_methods` settings (enabled by default, like the migrations); bank transfer needs enabling with account details first.
+- **Razorpay on localhost**: with `RAZORPAY_KEY_ID` + `RAZORPAY_KEY_SECRET` in `.env` (loaded automatically by `npm run dev` / `dev:api`), UPI / Card / Online payment creates a real Razorpay order and opens Razorpay's checkout window (cards / UPI / netbanking) — use **test keys** (`rzp_test_…`, test card `4111 1111 1111 1111`, any future expiry/CVV, OTP from the test page). Without keys the local mock flow opens a demo sheet on the matching screen (UPI form for `upi`, card form for `card`, method list for `razorpay`) and marks the payment paid instantly.
 - Demo admin login: `admin@example.com` / `secret123` (override with `DEV_ADMIN_EMAIL` / `DEV_ADMIN_PASSWORD`).
 - `assets/ke-config.js` is environment-aware: on `localhost` / `127.0.0.1` it points at `http://127.0.0.1:4174/api`; every other host uses the `YOUR-…` placeholders until you fill in your Supabase values (step 7 below).
 
@@ -152,7 +171,7 @@ npm run dev:api      # local REST gateway only (API_PORT, default 4174)
    - Until both values are filled in (they ship as `YOUR-…` placeholders), the site runs in preview mode: the built-in catalogue still renders and checkout/tracking/contact show a "not connected yet" message instead of calling the API.
    - Deploy the static files (`index.html`, `assets/`, `css/`, `js/`, images) together. On load the site fetches products, categories, settings, FAQs, credits and the editable pages; checkout, tracking, contact and letters all go through `window.KEAPI`. The static site has no admin sign-in page or product editor (`/admin` redirects to the home page); manage the catalogue through the REST API / scripts.
 
-   What the wiring uses: `POST /orders` (+ `POST /orders/:id/payment/verify` or Razorpay Checkout for `razorpay`, UPI/bank instructions for manual methods), `POST /orders/lookup` for order tracking, `POST /contact`, `POST /auth/login` + `GET /auth/me` for admin API access, `GET/PUT /products` and `POST /upload` for catalogue management, `GET /pages/:slug` + `GET /faqs` + `GET /credits` for the content pages. The category strip in the header collapses into a "Shop categories" button (≤1190px) so the nav never scrolls sideways.
+   What the wiring uses: `POST /orders` (+ Razorpay Checkout for `upi`/`card`/`razorpay`, bank-transfer instructions for manual methods, nothing extra for COD), `POST /orders/lookup` for order tracking, `POST /contact`, `POST /auth/login` + `GET /auth/me` for admin API access, `GET/PUT /products` and `POST /upload` for catalogue management, `GET /pages/:slug` + `GET /faqs` + `GET /credits` for the content pages. The category strip in the header collapses into a "Shop categories" button (≤1190px) so the nav never scrolls sideways.
 
 ---
 
@@ -186,7 +205,7 @@ npm run smoke
 
 Requires `API_URL`, admin credentials (`SMOKE_ADMIN_EMAIL` / `SMOKE_ADMIN_PASSWORD`, falling back to `ADMIN_EMAIL` / `ADMIN_PASSWORD` — use the **superadmin** created above), and ideally `SUPABASE_ANON_KEY` (sent as the `apikey` header).
 
-The script exercises the full surface: health/CORS, catalogue/categories/collections/FAQs, public settings, admin + customer auth (register, login, refresh, profile update, password change), settings (enables UPI, verifies COD can't be enabled, restores the original payment methods), temp category/product/upload/coupon, stock tracking (upsert, adjust, oversell rejection, low-stock/out-of-stock filters, restock on cancel, untrack), checkout with coupon, lookup by email or phone, order detail access control, UPI payment proof + admin verification, shipment + delivery, return → approved → received → refunded, reviews + moderation, contact inbox, help pages (public list/detail, admin CRUD, publish toggle), image credits (public/admin, visibility), repair requests (public submit, customer list, admin status flow + outbox emails), notification outbox resend, reports, admin user search, and a second order that is cancelled then deleted.
+The script exercises the full surface: health/CORS, catalogue/categories/collections/FAQs, public settings (COD enabled), admin + customer auth (register, login, refresh, profile update, password change), settings (enables COD + bank transfer with account details, restores the original payment methods), temp category/product/upload/coupon, stock tracking (upsert, adjust, oversell rejection, low-stock/out-of-stock filters, restock on cancel, untrack), checkout with coupon (bank transfer), lookup by email or phone, order detail access control, bank transfer payment proof + admin verification, shipment + delivery, return → approved → received → refunded, reviews + moderation, contact inbox, help pages (public list/detail, admin CRUD, publish toggle), image credits (public/admin, visibility), repair requests (public submit, customer list, admin status flow + outbox emails), notification outbox resend, reports, admin user search, and a second order (cash on delivery) that is cancelled then deleted.
 
 > **It writes to the target project.** It cleans up through the API, but a completed return cannot be deleted through the API: one returned smoke order (with payment/shipment/return rows) and one uploaded 1×1 PNG in the `products` bucket remain. Use a staging project, or delete them in the dashboard afterwards (search `orders.email` for `smoke.%@example.com`). The smoke test prefers a notification with status `skipped` for the resend check; if Resend is configured it may re-send one email to the smoke address. Repair-update emails stay in the outbox after the temporary repair requests are deleted.
 
@@ -202,13 +221,15 @@ TOKEN=$(curl -s -X POST "$BASE/auth/login" -H 'Content-Type: application/json' \
   -d '{"email":"owner@example.com","password":"a-long-password"}' | jq -r .session.access_token)
 ```
 
-**Enable UPI and/or bank transfer** (`GET /admin/settings` first to see the current document):
+**Configure payment methods** (`GET /admin/settings` first to see the current document). COD, UPI, card and Razorpay ship enabled; bank transfer needs account details before it can be turned on:
 
 ```bash
 curl -X PUT "$BASE/settings/payment_methods" \
   -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
   -d '{
-    "upi": { "enabled": true, "payee_name": "Kashmir Emporium", "upi_id": "kashmiremporium@okhdfcbank", "message": "" },
+    "cod": { "enabled": true, "message": "Pay in cash when your order arrives." },
+    "upi": { "enabled": true, "message": "Pay instantly with Google Pay, PhonePe, Paytm or any UPI app." },
+    "card": { "enabled": true, "message": "Pay securely by credit or debit card (Visa, Mastercard, RuPay, Amex)." },
     "bank_transfer": {
       "enabled": true,
       "account_name": "Kashmir Emporium",
@@ -221,7 +242,7 @@ curl -X PUT "$BASE/settings/payment_methods" \
   }'
 ```
 
-Validation rules: UPI needs a valid UPI ID (`name@bank`) before it can be enabled; bank transfer needs account name, account number (6+ digits), IFSC (`ABCD0123456` style) and bank name. `{"cod":{"enabled":true}}` is rejected with `400 cod_not_supported`. Enabling `razorpay` requires `RAZORPAY_KEY_ID` + `RAZORPAY_KEY_SECRET` (or `MOCK_PAYMENTS=true`).
+Validation rules: `cod` just needs `enabled` (and an optional message). `upi` and `card` are processed through Razorpay, so enabling either newly requires `RAZORPAY_KEY_ID` + `RAZORPAY_KEY_SECRET` (or `MOCK_PAYMENTS=true`) — otherwise `400 razorpay_unavailable`. Bank transfer needs account name, account number (6+ digits), IFSC (`ABCD0123456` style) and bank name. Unknown methods are rejected with `400 invalid_payment_method`.
 
 **Shipping** (`flat` fee applies until `free_from` subtotal; set either to 0 for free shipping):
 
@@ -243,7 +264,7 @@ curl -X PUT "$BASE/settings/store" -H "Authorization: Bearer $TOKEN" -H 'Content
 
 1. Set `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET` as function secrets.
 2. Add a webhook in the Razorpay dashboard: URL `https://<your-project-ref>.supabase.co/functions/v1/api/payments/webhook/razorpay`, events `payment.captured`, `order.paid`, `payment.failed`, `refund.processed` (and `refund.created`).
-3. Flow: `POST /orders` with `payment_method: "razorpay"` (returns `razorpay: { key_id, order_id, amount, currency, name, description, mock }`) → Razorpay Checkout on the client → `POST /orders/:id/payment/verify` with `razorpay_order_id`, `razorpay_payment_id`, `razorpay_signature`. The webhook covers missed callbacks. `MOCK_PAYMENTS=true` without keys uses `mock_order_…` ids and accepts a `razorpay_payment_id` starting with `mock_`.
+3. Flow: `POST /orders` with `payment_method: "upi"`, `"card"` or `"razorpay"` (all return `razorpay: { key_id, order_id, amount, currency, name, description, method, mock }`, where `method` tells the client which screen to open) → Razorpay Checkout on the client → `POST /orders/:id/payment/verify` with `razorpay_order_id`, `razorpay_payment_id`, `razorpay_signature`. The webhook covers missed callbacks. `MOCK_PAYMENTS=true` without keys uses `mock_order_…` ids and accepts a `razorpay_payment_id` starting with `mock_`.
 
 ---
 
@@ -311,6 +332,10 @@ Base URL: `https://<project-ref>.supabase.co/functions/v1/api` (the gateway also
 | `GET /pages` | Published help/policy pages (`shipping`, `care`, `terms`, `privacy`, `credits`, …) — metadata only, no `blocks` |
 | `GET /pages/:slug` | One published page including `blocks` (404 if missing or unpublished) |
 | `GET /credits` | Visible image credits ordered by `sort_order` |
+| `GET /showrooms` | Active showrooms ordered by `sort_order` → `{ showrooms, total }` (seeded with the Chennai store) |
+| `GET /showrooms/:id` | One active showroom by uuid or slug → `{ showroom }` |
+| `GET /stories?limit&offset&tag&featured` | Published journal posts (featured first, then newest) → `{ stories, total, limit, offset }` |
+| `GET /stories/:id` | One published story by uuid or slug → `{ story }` (drafts/archived are 404) |
 | `GET /settings` | `{ store, shipping, payment_methods }` (only enabled methods expose details) |
 | `POST /coupons/validate` | `{ code, subtotal }` → `{ valid, discount, … }` or `{ valid:false, error }` |
 | `GET /products/:id/reviews` | Approved reviews + `{ average, count, distribution }` |
@@ -318,7 +343,7 @@ Base URL: `https://<project-ref>.supabase.co/functions/v1/api` (the gateway also
 | `POST /contact` | `{ name, email?, phone?, subject?, message }` (email or phone required) |
 | `POST /orders` | Checkout — see below |
 | `POST /orders/lookup` | `{ order_no, email }`, `{ order_no, phone }` or `{ order_no, email_or_phone }` → same bundle as order detail; phone matches the last 10 digits |
-| `POST /orders/:id/payment-proof` | UPI/bank proof: `{ utr?, bank_reference?, proof_url?, upi_id?, notes? }` (at least one reference/URL) |
+| `POST /orders/:id/payment-proof` | Bank transfer proof only (online methods are paid through Razorpay, COD in cash): `{ bank_reference?, utr?, proof_url?, upi_id?, notes? }` (at least one reference/URL) |
 | `POST /orders/:id/payment/razorpay` | Start/resume Razorpay checkout (owner or `email`) |
 | `POST /orders/:id/payment/verify` | `{ razorpay_order_id, razorpay_payment_id, razorpay_signature }` |
 | `POST /returns` | `{ order_no, email, reason, details?, order_item_id? }` |
@@ -342,9 +367,9 @@ Base URL: `https://<project-ref>.supabase.co/functions/v1/api` (the gateway also
 
 - `items` → `{ product_id, variant, qty 1–99 }`; variant is required when the product has variants and must be one of them.
 - Prices, names and line totals always come from the database. On-request products (`price: null`) are rejected with `price_on_request`.
-- `payment_method`: `upi` | `bank_transfer` | `razorpay` (must be enabled). `cod` is rejected with `payment_method_unavailable`.
+- `payment_method`: `cod` | `upi` | `card` | `razorpay` | `bank_transfer` (must be enabled). Aliases: `cash`/`cash_on_delivery` → `cod`, `credit_card`/`debit_card`/`atm_card`/`card_payment` → `card`, `online`/`online_payment` → `razorpay`. Anything else is rejected with `invalid_payment_method`; a disabled method with `payment_method_unavailable`.
 - Totals: `subtotal` = Σ price×qty; `discount` from the coupon (percent/fixed with `max_discount`, `min_order`, usage limits, per-user limit); `shipping` = flat fee until `free_from` subtotal; `total = max(subtotal − discount, 0) + shipping`.
-- Success: `201` with `{ order, items, payment, instructions: { method, title, lines, upi_link? }, razorpay, warning? }`. `payment` is the public view (no Razorpay internals). Zero-total orders are auto-paid and confirmed. If Razorpay fails to start, the order is still created (`201` + `warning`, `razorpay: null`).
+- Success: `201` with `{ order, items, payment, instructions: { method, title, lines }, razorpay, warning? }`. `payment` is the public view (no Razorpay internals). Zero-total orders are auto-paid and confirmed. UPI/card/online orders include `razorpay: { key_id, order_id, amount, currency, name, description, method, mock }`; if Razorpay fails to start, the order is still created (`201` + `warning`, `razorpay: null`).
 - Order status starts `placed`, payment status `pending`.
 
 **Catalogue replace + upload routes (admin API clients; the static site has no admin page)**
@@ -355,6 +380,22 @@ Base URL: `https://<project-ref>.supabase.co/functions/v1/api` (the gateway also
 | `PUT /products` | Admin. Full array, replaces catalogue atomically (`{ok, count, deleted}`); IDs are immutable, missing IDs are deleted |
 | `POST /upload` | Admin. `{ name, data: "data:image/png;base64,…" }` → `{ src, path, bytes }` (public URL in bucket `products`) |
 | `POST /products`, `PATCH|PUT /products/:id`, `DELETE /products/:id` | Admin CRUD; `details` accepts `"Label: value"` lines or `[label, value]` pairs; `variants` accepts a comma string or array |
+
+### Carts (guest token or signed in)
+
+The static site keeps its bag in `localStorage`; these server-side carts back the same flow for API clients.
+
+| Method & path | Notes |
+| --- | --- |
+| `GET /cart?token=` | Current cart → `{ cart, token }`; `cart: null` when there is none. Signed-in callers use their active cart (the query token is ignored) |
+| `POST /cart/items` | `{ product_id, variant?, qty? 1–99, token? }` → `201`/`200 { cart, item, token? }`; the line accumulates (capped at 99). Guests receive a `token` (`cart_…`, 8–80 chars) to resend as `token` / `x-cart-token` / `body.token` |
+| `PATCH /cart/items/:id` | `{ qty 1–99, token? }` → `{ cart }` |
+| `DELETE /cart/items/:id?token=` | Remove a line → `{ cart }` |
+| `DELETE /cart?token=` | Empty the bag (row and token survive) → `{ ok, cart }` |
+
+- Ownership: signed-in carts match `user_id`; guest carts match the token — anything else gets `404` (existence is never leaked).
+- Validation mirrors checkout: variant required/valid when the product has variants, `404 product_not_found`, `409 price_on_request` for on-request pieces. Prices, line totals, `item_count` and `subtotal` are computed from the database on every response (`unit_price`/`line_total` are `null` only for on-request rows, which cannot be added anyway).
+- Lifecycle: `active → converted` automatically when that cart is checked out (`POST /orders` retires the caller's active cart and/or the `cart_token` in the body), `active → abandoned` via the admin PATCH; one `active` cart per signed-in user (partial unique index), guests get one cart per token.
 
 ### Accounts
 
@@ -381,6 +422,15 @@ Base URL: `https://<project-ref>.supabase.co/functions/v1/api` (the gateway also
 | `GET /returns`, `GET /returns/:id` | Own returns |
 | `GET /repair-requests`, `GET /repair-requests/:id` | Own repair requests (matched by `user_id` or account email); strangers get `404` |
 | `GET /reviews/mine` | Own reviews (any status) |
+| `GET /addresses` | Saved delivery addresses (default first) → `{ addresses, total }` |
+| `POST /addresses` | `{ label?, name, phone, door?, address, city, state, pincode 6 digits, is_default? }` → `201 { address }`; the first address becomes the default automatically |
+| `PUT\|PATCH /addresses/:id` | Partial update; switching `is_default` keeps exactly one default (clearing the only one keeps it default); strangers get `404` |
+| `DELETE /addresses/:id` | Removes it; if it was the default, the newest remaining address is promoted (`promoted` in the response) |
+| `GET /wishlist` | Saved pieces → `{ items: [{ id, product_id, created_at, product }], total }` (storefront compat product shape) |
+| `POST /wishlist` | `{ product_id }` → `201 { item }`, or `200 { item, already: true }` when already saved |
+| `DELETE /wishlist/:productId` | → `{ ok, deleted }`; `404` when not saved |
+
+Signed-in customers who complete a checkout get their delivery address saved automatically (best effort — a lookup by address/door/pincode avoids duplicates).
 
 Order detail bundle (`GET /orders/:id`, lookup): `{ order, items, payment (public), shipment, returns, instructions }`.
 
@@ -389,7 +439,7 @@ Order detail bundle (`GET /orders/:id`, lookup): `{ order, items, payment (publi
 | Area | Routes |
 | --- | --- |
 | Catalog | `GET /admin/categories`; `POST /categories`; `PUT|PATCH|DELETE /categories/:slug`; `GET /admin/collections`; `POST /collections`; `PUT|PATCH|DELETE /collections/:slug`; `PUT /collections/:slug/products`; `GET /admin/faqs`; `POST /faqs`; `PUT|PATCH /faqs/:id`; `DELETE /faqs/:id` |
-| Products | `POST /products`; `PATCH|PUT /products/:id`; `DELETE /products/:id`; `PUT /products`; `POST /upload` |
+| Products | `POST /products`; `PATCH\|PUT /products/:id`; `DELETE /products/:id`; `PUT /products`; `POST /upload` — `product_images` / `product_variants` update automatically through the `sync_product_children` trigger (no separate routes) |
 | Coupons | `GET /coupons` (`?is_active&q`); `GET /coupons/:id`; `POST /coupons`; `PUT|PATCH /coupons/:id` (code immutable); `DELETE /coupons/:id` |
 | Orders | `GET /orders` (`?status&payment_status&payment_method&email&q&from&to`); `PATCH /orders/:id` `{notes}`; `PATCH /orders/:id/status` `{status, note?}`; `POST /orders/:id/cancel`; `DELETE /orders/:id` (cancelled orders only) |
 | Payments | `GET /payments` (`?status&provider&order_id`); `GET /payments/:id`; `POST /payments/:id/verify` `{note?}`; `POST /payments/:id/fail` `{note?}`; `POST /payments/:id/refund` `{amount?, reference?, note?}` |
@@ -405,6 +455,12 @@ Order detail bundle (`GET /orders/:id`, lookup): `{ order, items, payment (publi
 | Reports | `GET /reports/overview`; `GET /reports/sales?group=day|week|month`; `GET /reports/top-products?limit=10`; `GET /reports/low-stock?threshold=` — all accept `from` / `to` (ISO date or date-time) |
 | Settings | `GET /admin/settings`; `PUT|PATCH /settings/payment_methods`, `/settings/shipping`, `/settings/store` |
 | Users | `GET /admin/users` (`?role&is_active&q`); `GET /admin/users/:id` (includes order count) |
+| Carts | `GET /admin/carts` (`?status&user_id&q&limit&offset`, line/item counts); `GET /admin/carts/:id` (full cart with product details and totals); `PATCH /admin/carts/:id` (`status: active\|converted\|abandoned`, `notes`); `DELETE /admin/carts/:id` |
+| Refunds | `GET /refunds` (`?status&provider&order_id&payment_id&return_id&q&limit&offset`); `GET /refunds/:id` — read-only ledger; rows are written automatically by `POST /payments/:id/refund`, return refund transitions (`PATCH /returns/:id → refunded`) and the Razorpay webhook, numbered `RF-YYMMDD-NNNN` |
+| Wishlists | `GET /admin/wishlists` — how many customers saved each piece (`{ products: [{ product_id, name, count }], total }`) |
+| Showrooms | `GET /admin/showrooms` (includes hidden); `POST /showrooms` `{name, address, slug?, tagline?, city?, state?, pincode?, phone?, whatsapp?, email?, hours?, map_url?, image?, is_active?, sort_order?}`; `PUT\|PATCH /showrooms/:id`; `DELETE /showrooms/:id` — slug auto-derived from the name, kebab-case, unique |
+| Stories | `GET /admin/stories` (`?status&q&limit&offset`); `GET /admin/stories/:id`; `POST /stories` `{title, slug?, excerpt?, body?, cover_image?, author?, tags?, status?, is_featured?, published_at?, sort_order?}`; `PUT\|PATCH /stories/:id` (slug immutable); `DELETE /stories/:id` — `status: draft\|published\|archived`, default `published` (auto-stamps `published_at`) |
+| System | `GET /admin/system` — API management snapshot: which integrations are configured (Supabase, Razorpay mode live/mock/disabled + webhook secret, Resend email), allowed origins, site URL and the webhook path — never the secret values |
 
 ### Superadmin only
 
@@ -419,7 +475,7 @@ Order detail bundle (`GET /orders/:id`, lookup): `{ order, items, payment (publi
 **Order lifecycle** — `placed → confirmed → packed → shipped → delivered`, plus `cancelled` (from placed/confirmed/packed) and `returned` (from shipped/delivered only).
 
 - Verify/capture payment moves `placed → confirmed` and sets `payment_status = paid`.
-- Creating a shipment requires `payment_status = paid` (COD is unavailable), sets shipment `in_transit` and order `shipped`; marking the shipment `delivered` sets order `delivered` and `delivered_at`.
+- Creating a shipment requires `payment_status = paid`, except cash on delivery orders that are still due (`payment_status = pending`); sets shipment `in_transit` and order `shipped`; marking the shipment `delivered` sets order `delivered` and `delivered_at`, and a delivered COD order with cash still pending is marked paid with its payment row captured ("Cash collected on delivery").
 - Cancelling restocks tracked inventory, cancels pending payments, decrements coupon usage, and sets `payment_status = cancelled` when it was pending/pending_verification/failed.
 - Only cancelled orders can be deleted (`DELETE /orders/:id`).
 
@@ -429,11 +485,17 @@ Order detail bundle (`GET /orders/:id`, lookup): `{ order, items, payment (publi
 - Flags follow the overview report: `low_stock` = stock above 0 but at/below `low_stock_threshold`; `out_of_stock` = stock 0. `GET /admin/inventory` supports `product_id`, `q` (id/variant/product name) and those two flags; flag and `q` filtering is applied in memory over the tracked rows returned by PostgREST (1,000-row default cap), then paged.
 - `GET /reports/low-stock` lists tracked rows at/below the threshold (including zero) for replenishment.
 
+**Product media** — `products.image` / `gallery` / `variants` stay the source of truth the site bundle writes to; the `sync_product_children` trigger mirrors them into `product_images` (`src`, `alt`, compact `sort_order`, exactly one `is_primary` — the main image) and `product_variants` on insert and on any change of those columns (duplicates dropped, empty `src` skipped), and migration `000009` backfills the catalogue. The child tables cascade-delete with the product.
+
 **Payments**
 
-- UPI / bank transfer: order + payment start `pending`; customer submits proof → payment `pending_verification` + order `payment_status = pending_verification`; admin `POST /payments/:id/verify` → payment `verified`, order `paid` (and `confirmed` if `placed`). Idempotent. `POST /payments/:id/fail` marks failed; `POST /payments/:id/refund` marks `refunded`/`partially_refunded` and mirrors on the order.
-- Razorpay: statuses `created → captured` (verify or webhook); webhook handles `payment.captured`, `order.paid`, `payment.failed`, `refund.processed`, `refund.created`, validates signature, ignores amount mismatches/cancelled orders.
-- Checkout never accepts `cod`/`cash`/`cash_on_delivery`.
+- Bank transfer (manual): order + payment start `pending`; customer submits proof → payment `pending_verification` + order `payment_status = pending_verification`; admin `POST /payments/:id/verify` → payment `verified`, order `paid` (and `confirmed` if `placed`). Idempotent. `POST /payments/:id/fail` marks failed; `POST /payments/:id/refund` marks `refunded`/`partially_refunded` and mirrors on the order. Proof submission is rejected for Razorpay-paid and COD orders.
+- Cash on delivery: order + payment start `pending` with provider `cod`; the order can ship while the cash is still due; delivering it marks the payment `captured`, the order `paid`, and stamps `verified_at` with a "Cash collected on delivery" note.
+- Razorpay (`upi` / `card` / `razorpay`): statuses `created → captured` (verify or webhook); webhook handles `payment.captured`, `order.paid`, `payment.failed`, `refund.processed`, `refund.created`, validates signature, ignores amount mismatches/cancelled orders. Checkout sends a `method` hint so the client opens the matching screen.
+
+**Carts** — server-side bags identified by a signed-in `user_id` or a guest `token` (8–80 chars). One `active` cart per signed-in user (partial unique index `carts_one_active_per_user`); `cart_items` are unique per `(cart_id, product_id, variant)` with `qty` 1–99. Adding validates the product/variant exactly like checkout and rejects on-request pieces. Checkout retires the bag: the caller's active cart and the body's `cart_token` are flipped to `converted` (best effort, never fails the order). Admins move carts to `abandoned` or delete them.
+
+**Refund ledger** — every refund writes a `refunds` row (`RF-YYMMDD-NNNN` via `next_refund_no()`, sequence `refund_no_seq`) with `amount > 0`, `provider` matching the payment (`razorpay`/`upi`/`bank_transfer`/`manual`/`cod`), the linked `payment_id`/`return_id` and who created it. Sources: `POST /payments/:id/refund`, a return moving to `refunded`, and Razorpay's `refund.created`/`refund.processed` webhook (same payment + reference is deduped, `pending` is promoted to `processed`). `GET /refunds` is the admin view; ledger failures are logged and never break the refund itself.
 
 **Returns** — only shipped/delivered orders; 7-day window after `delivered_at`; one open request per order/item at a time; return numbers `RET-YYMMDD-NNNN` (sequence `return_no_seq`).
 
@@ -442,6 +504,8 @@ Order detail bundle (`GET /orders/:id`, lookup): `{ order, items, payment (publi
 - A full-order return can be requested again only while the order is not `returned`; once refunded as a whole order the status blocks new requests.
 
 **Reviews** — rating 1–5; one review per product per signed-in customer (`409 review_exists`); anonymous reviews need `author_name`. New reviews are `pending` unless `REVIEWS_AUTO_APPROVE=true`; only `approved` ones appear publicly. Public summary averages all approved reviews.
+
+**Customer data** — `addresses` belong to one `profiles` row (`user_id` → `auth.users`, cascades), pincode must be 6 digits, and a partial unique index keeps a single `is_default` per customer; checkout best-effort saves the delivery address (dedupe by address/door/pincode, first one becomes default). `wishlists` are unique per `(user_id, product_id)` and cascade with the user/product. Both tables are RLS-enabled with no policies — only the gateway (service role) reads them, scoped to the caller's `requireUser` id.
 
 **Coupons** — codes are upper-case; `percent` (≤100) or `fixed`; `min_order`, `max_discount`, `starts_at`/`expires_at`, `usage_limit`, `per_user_limit` (counts non-cancelled orders by user id or email). Applied atomically in `create_order`; `used_count` increments on use and decrements on cancellation. `POST /coupons/validate` only previews.
 
@@ -498,7 +562,7 @@ npm run seed:rebuild  # both
 | Smoke test stops at admin login (401) | Run `npm run create-admin` first; make sure `SMOKE_ADMIN_*` or `ADMIN_*` match that account and are exported/loaded from `.env`. |
 | Admin route returns `403` even for the owner | The profile role must be `admin` or `superadmin` (or the email must be in `ADMIN_EMAILS`), and the profile must be active (`is_active`). Re-run `create-admin`, or check `GET /auth/me` for `is_admin`. |
 | `POST /upload` returns `502 upload_failed` | The `products` bucket was not created — re-run migrations (`supabase db push`) or create a public bucket named `products` (6 MB limit, image MIME types). |
-| Checkout says payment method unavailable | Enable UPI/bank in settings (`PUT /settings/payment_methods`) and provide valid details. Razorpay needs keys (or `MOCK_PAYMENTS=true`). COD always returns `payment_method_unavailable`. |
+| Checkout says payment method unavailable | Enable the method in settings (`PUT /settings/payment_methods`). UPI/card/online need Razorpay keys (or `MOCK_PAYMENTS=true`); bank transfer needs valid account details. COD is enabled by default. |
 | Every notification has status `skipped` | `RESEND_API_KEY` / `EMAIL_FROM` are not set — the outbox still records every email, and admins can resend after configuring Resend. |
 | Registration returns `201` but `session` is null | Supabase Auth email confirmation is required on the project. Disable "Confirm email" in Authentication → Providers → Email, or sign in after confirming. The API's own registration does not require confirmation. |
 | Password reset link is rejected by Supabase | Add `RESET_PASSWORD_URL` (or `SITE_URL/#reset-password`) to Authentication → URL Configuration → Redirect URLs. |

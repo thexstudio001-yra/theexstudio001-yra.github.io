@@ -5,6 +5,7 @@ import type { SupabaseClient } from 'jsr:@supabase/supabase-js@2';
 import { sendReturnRequestedAdminEmail, sendReturnUpdateEmail } from './email.ts';
 import { badRequest, conflict, json, notFound, translateDbError } from './http.ts';
 import { fetchOrder, fetchOrderItems, publicOrder } from './order-common.ts';
+import { recordRefund } from './refunds.ts';
 import { requireAdmin, requireUser } from './supabase.ts';
 import type { OrderItemRow, OrderRow, PaymentRow, ReturnRow } from './types.ts';
 import {
@@ -217,7 +218,7 @@ async function getReturn(c: Ctx): Promise<Response> {
 // PATCH /returns/:id — admin moves the return through its lifecycle
 // ---------------------------------------------------------------------------
 async function updateReturn(c: Ctx): Promise<Response> {
-  await requireAdmin(await c.auth());
+  const admin = requireAdmin(await c.auth());
   const ret = await loadReturn(c.sb, c.params.id);
   const order = await fetchOrder(c.sb, ret.order_id);
   const body = await c.body();
@@ -266,6 +267,7 @@ async function updateReturn(c: Ctx): Promise<Response> {
     }
   }
 
+  let refundPlan: { amount: number; paymentId: string | null; provider: string | null; reference: string } | null = null;
   if (newStatus === 'refunded') {
     if (!['paid', 'partially_refunded'].includes(order.payment_status)) {
       throw conflict('This order has no captured payment to refund.', 'no_payment_to_refund');
@@ -325,7 +327,8 @@ async function updateReturn(c: Ctx): Promise<Response> {
       .eq('order_id', order.id)
       .in('status', ['captured', 'verified']);
     if (payError) throw translateDbError(payError);
-    for (const payment of (payments ?? []) as PaymentRow[]) {
+    const paymentRows = (payments ?? []) as PaymentRow[];
+    for (const payment of paymentRows) {
       const fullPayment = refundAmount >= Number(payment.amount) - 0.001;
       const { error: updError } = await c.sb
         .from('payments')
@@ -333,6 +336,12 @@ async function updateReturn(c: Ctx): Promise<Response> {
         .eq('id', payment.id);
       if (updError) throw translateDbError(updError);
     }
+    refundPlan = {
+      amount: refundAmount,
+      paymentId: paymentRows[0]?.id ?? null,
+      provider: paymentRows[0]?.provider ?? null,
+      reference: String(patch.refund_reference ?? ret.refund_reference ?? ''),
+    };
   }
 
   if (Object.keys(patch).length === 0) {
@@ -352,7 +361,21 @@ async function updateReturn(c: Ctx): Promise<Response> {
     const orderForEmail = updatedOrder ?? order;
     await sendReturnUpdateEmail(c.sb, fresh, orderForEmail);
   }
+  let refundRow: Record<string, unknown> | null = null;
+  if (refundPlan) {
+    refundRow = await recordRefund(c.sb, {
+      orderId: order.id,
+      paymentId: refundPlan.paymentId,
+      returnId: fresh.id,
+      amount: refundPlan.amount,
+      provider: refundPlan.provider,
+      reference: refundPlan.reference,
+      notes: `Return ${fresh.return_no} marked refunded.`,
+      createdBy: admin.id,
+    });
+  }
   const payload: Record<string, unknown> = { ok: true, changed: newStatus !== null, return: returnOut(fresh) };
   if (updatedOrder) payload.order = updatedOrder;
+  if (refundRow) payload.refund = refundRow;
   return json(payload, 200, c.req);
 }

@@ -21,7 +21,7 @@ export interface OrderRow {
   total: number;
   currency: string;
   coupon_code: string | null;
-  payment_method: 'upi' | 'bank_transfer' | 'razorpay';
+  payment_method: 'cod' | 'upi' | 'card' | 'bank_transfer' | 'razorpay';
   payment_status: string;
   status: string;
   notes: string;
@@ -114,7 +114,7 @@ export interface ContactMessageRow {
 export interface PaymentRow {
   id: string;
   order_id: string;
-  provider: 'razorpay' | 'upi' | 'bank_transfer' | 'manual';
+  provider: 'razorpay' | 'upi' | 'bank_transfer' | 'manual' | 'cod';
   amount: number;
   status: string;
   razorpay_order_id: string | null;
