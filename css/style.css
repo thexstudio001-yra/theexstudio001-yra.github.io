@@ -273,12 +273,19 @@ ol {
 
 .brand-logo {
   display: block;
-  height: 64px;
+  height: 46px;
   width: auto;
 }
 
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
 @media (max-width: 720px) {
-  .brand-logo { height: 46px; }
+  .brand-logo { height: 38px; }
 }
 
 .primary-nav {

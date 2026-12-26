@@ -47,5 +47,70 @@
 </head>
 <body>
   <div id="root"></div>
+  <script>
+    (function () {
+      var BASE = '/theexstudio001-yra.github.io';
+      var HOME = 'Kashmir Emporium | Pashmina, carpets and craft in Chennai';
+      var SUFFIX = ' | Kashmir Emporium';
+      var FALLBACK = {
+        '/about': 'About | Kashmir Emporium, Chennai',
+        '/contact': 'Contact | Kashmir Emporium',
+        '/journal': 'Stories from the counter | Kashmir Emporium',
+        '/journal/pashmina': 'From Srinagar to Spencer Plaza | Kashmir Emporium',
+        '/journal/carpets': 'What we keep from Kashmir | Kashmir Emporium',
+        '/faq': 'Frequently Asked Questions | Kashmir Emporium',
+        '/care': 'Care & Repair | Kashmir Emporium',
+        '/shipping': 'Shipping & Returns | Kashmir Emporium',
+        '/terms': 'Terms & Conditions | Kashmir Emporium',
+        '/privacy': 'Privacy Policy | Kashmir Emporium',
+        '/order': 'Track Your Order | Kashmir Emporium',
+        '/process': 'How We Work | Kashmir Emporium',
+        '/credits': 'Image credits | Kashmir Emporium',
+        '/wishlist': 'Your wishlist' + SUFFIX,
+        '/checkout': 'Checkout' + SUFFIX
+      };
+      function path() {
+        var p = location.pathname;
+        if (p.indexOf(BASE) === 0) p = p.slice(BASE.length) || '/';
+        return p;
+      }
+      function titleFor() {
+        var p = path();
+        if (p === '/' || p === '/index.html') return HOME;
+        if (FALLBACK[p]) return FALLBACK[p];
+        var h = document.querySelector('#root h1, main h1, h1');
+        var t = h && h.textContent ? h.textContent.replace(/\s+/g, ' ').trim() : '';
+        if (p === '/collection') return t ? t + SUFFIX : 'Collection' + SUFFIX;
+        if (p === '/product') return t ? t + SUFFIX : 'Piece' + SUFFIX;
+        if (t) return t + SUFFIX;
+        return document.title || HOME;
+      }
+      function apply() {
+        try {
+          var t = titleFor();
+          if (t && document.title !== t) document.title = t;
+        } catch (e) {}
+      }
+      var pending = false;
+      function schedule() {
+        if (pending) return;
+        pending = true;
+        var run = function () { pending = false; apply(); };
+        if (window.requestAnimationFrame) window.requestAnimationFrame(run);
+        else setTimeout(run, 50);
+      }
+      var push = history.pushState, replace = history.replaceState;
+      history.pushState = function () { var r = push.apply(this, arguments); schedule(); return r; };
+      history.replaceState = function () { var r = replace.apply(this, arguments); schedule(); return r; };
+      window.addEventListener('popstate', schedule);
+      window.addEventListener('ke:catalog', schedule);
+      window.addEventListener('DOMContentLoaded', schedule);
+      window.addEventListener('load', schedule);
+      if (window.MutationObserver) {
+        new MutationObserver(schedule).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+      }
+      apply();
+    })();
+  </script>
 </body>
 </html>
