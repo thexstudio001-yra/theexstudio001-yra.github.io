@@ -788,7 +788,8 @@
     } else {
       html += '<p class="checkout-status is-error" role="status">Online ordering is not available right now. Call or WhatsApp ' + esc(CONTACT.phone) + ' and we will take your order at the counter.</p>';
     }
-    html += '<p class="checkout-note ke-co-pay-note">Online payments are processed securely by Razorpay. Card, UPI and netbanking details are entered in Razorpay\u2019s secure checkout, never on this site.</p>';
+    var hasOnline = methods.some(function (method) { return !method.disabled && ONLINE_PAYMENT_METHODS.indexOf(method.key) !== -1; });
+    if (hasOnline) html += '<p class="checkout-note ke-co-pay-note">Online payments are processed securely by Razorpay. Card, UPI and netbanking details are entered in Razorpay\u2019s secure checkout, never on this site.</p>';
     var shipping = state.settings.shipping;
     if (shipping && Number(shipping.flat) > 0) {
       var note = 'Shipping: ' + money(Number(shipping.flat));
