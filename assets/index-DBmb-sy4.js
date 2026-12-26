@@ -1158,53 +1158,53 @@ Length: 210 cm`})]}),l.jsxs("div",{children:[l.jsx("label",{children:"Variants (
             <div class="product-grid">
         <article class="product-card reveal">
           <div class="product-media-wrap">
-            <a class="product-media" href="/theexstudio001-yra.github.io/product?piece=kani-indigo" aria-label="View Kani Pashmina Shawl, Indigo Boteh">
-              <img src="/theexstudio001-yra.github.io/assets/opt/shawl.webp" alt="" loading="lazy">
-              <span class="product-badge">Kani</span>
+            <a class="product-media" href="/theexstudio001-yra.github.io/product?piece=pash-pashmina-jali-red" aria-label="View Pashmina Jali Work Shawl">
+              <img src="/theexstudio001-yra.github.io/assets/opt/pashmina-jali-red-1.jpeg" alt="" loading="lazy">
+              <span class="product-badge">Jali Work</span>
             </a>
-            <button class="wishlist-button" type="button" data-wishlist-toggle="kani-indigo" aria-label="Save Kani Pashmina Shawl, Indigo Boteh to wishlist" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button>
+            <button class="wishlist-button" type="button" data-wishlist-toggle="pash-pashmina-jali-red" aria-label="Save Pashmina Jali Work Shawl to wishlist" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button>
           </div>
           <div class="product-info">
-            <p class="product-meta">Kashmir, Kani weave</p>
-            <h3 class="product-name"><a href="/theexstudio001-yra.github.io/product?piece=kani-indigo">Kani Pashmina Shawl, Indigo Boteh</a></h3>
-            <p class="product-price">₹57,000</p>
+            <p class="product-meta">Kashmir, jali work embroidery</p>
+            <h3 class="product-name"><a href="/theexstudio001-yra.github.io/product?piece=pash-pashmina-jali-red">Pashmina Jali Work Shawl</a></h3>
+            <p class="product-price">₹34,500</p>
             <p class="product-ship">Ships from Chennai</p>
-            <button class="card-add" type="button" data-card-add="kani-indigo" data-variant="Indigo">Add to bag</button>
+            <button class="card-add" type="button" data-card-add="pash-pashmina-jali-red" data-variant="Red">Add to bag</button>
           </div>
         </article>
         <article class="product-card reveal">
           <div class="product-media-wrap">
-            <a class="product-media" href="/theexstudio001-yra.github.io/product?piece=handwoven-natural" aria-label="View Handwoven Pashmina Wrap, Natural">
-              <img src="/theexstudio001-yra.github.io/assets/opt/handwoven-pashmina.webp" alt="" loading="lazy">
-              <span class="product-badge">Handloom</span>
+            <a class="product-media" href="/theexstudio001-yra.github.io/product?piece=pash-pure-pashmina-border-shawl" aria-label="View Pure Pashmina Border Shawl">
+              <img src="/theexstudio001-yra.github.io/assets/opt/pure-pashmina-border-shawl-1.jpeg" alt="" loading="lazy">
+              <span class="product-badge">Embroidery</span>
             </a>
-            <button class="wishlist-button" type="button" data-wishlist-toggle="handwoven-natural" aria-label="Save Handwoven Pashmina Wrap, Natural to wishlist" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button>
+            <button class="wishlist-button" type="button" data-wishlist-toggle="pash-pure-pashmina-border-shawl" aria-label="Save Pure Pashmina Border Shawl to wishlist" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button>
           </div>
           <div class="product-info">
-            <p class="product-meta">Kashmir, handloom weave</p>
-            <h3 class="product-name"><a href="/theexstudio001-yra.github.io/product?piece=handwoven-natural">Handwoven Pashmina Wrap, Natural</a></h3>
-            <p class="product-price">₹18,900</p>
+            <p class="product-meta">Kashmir, hand embroidery</p>
+            <h3 class="product-name"><a href="/theexstudio001-yra.github.io/product?piece=pash-pure-pashmina-border-shawl">Pure Pashmina Border Shawl</a></h3>
+            <p class="product-price">₹24,500</p>
             <p class="product-ship">Ships from Chennai</p>
-            <button class="card-add" type="button" data-card-add="handwoven-natural" data-variant="Natural">Add to bag</button>
+            <button class="card-add" type="button" data-card-add="pash-pure-pashmina-border-shawl" data-variant="Mustard Border">Add to bag</button>
           </div>
         </article>
         <article class="product-card reveal">
           <div class="product-media-wrap">
-            <a class="product-media" href="/theexstudio001-yra.github.io/product?piece=embroidered-ivory" aria-label="View Embroidered Pashmina Shawl, Ivory Vine">
-              <img src="/theexstudio001-yra.github.io/assets/opt/embroidered-pashmina.webp" alt="" loading="lazy">
+            <a class="product-media" href="/theexstudio001-yra.github.io/product?piece=pash-soozni-work-pure-pashmina" aria-label="View Soozni Work Pure Pashmina">
+              <img src="/theexstudio001-yra.github.io/assets/opt/soozni-work-pure-pashmina-1.jpeg" alt="" loading="lazy">
               <span class="product-badge">Sozni</span>
             </a>
-            <button class="wishlist-button" type="button" data-wishlist-toggle="embroidered-ivory" aria-label="Save Embroidered Pashmina Shawl, Ivory Vine to wishlist" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button>
+            <button class="wishlist-button" type="button" data-wishlist-toggle="pash-soozni-work-pure-pashmina" aria-label="Save Soozni Work Pure Pashmina to wishlist" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button>
           </div>
           <div class="product-info">
-            <p class="product-meta">Kashmir, Sozni embroidery</p>
-            <h3 class="product-name"><a href="/theexstudio001-yra.github.io/product?piece=embroidered-ivory">Embroidered Pashmina Shawl, Ivory Vine</a></h3>
-            <p class="product-price">₹28,500</p>
+            <p class="product-meta">Kashmir, sozni hand embroidery</p>
+            <h3 class="product-name"><a href="/theexstudio001-yra.github.io/product?piece=pash-soozni-work-pure-pashmina">Soozni Work Pure Pashmina</a></h3>
+            <p class="product-price">₹24,500</p>
             <p class="product-ship">Ships from Chennai</p>
-            <button class="card-add" type="button" data-card-add="embroidered-ivory" data-variant="Ivory">Add to bag</button>
+            <button class="card-add" type="button" data-card-add="pash-soozni-work-pure-pashmina" data-variant="Mustard">Add to bag</button>
           </div>
         </article>
-            </div>
+      </div>
           </div>
 
           <div class="article-next">
@@ -1484,60 +1484,60 @@ Length: 210 cm`})]}),l.jsxs("div",{children:[l.jsx("label",{children:"Variants (
           <p>Every piece leaves the shop with a craft passport. Ready pieces carry a 7-day return window, payments by UPI are accepted, and we ship worldwide from Chennai. If you are choosing for a particular room, bring the measurements and a photo of the light — it is easier than guessing. We also offer online calls for product viewing and approval.</p>
           <p>Prices run from under ₹25,000 for smaller pieces to heritage carpets and shawls on request. Call or WhatsApp <a href="tel:+919840168196">+91 98401 68196</a> and we will confirm price and availability from the counter.</p>
 
-          <a class="text-link" href="/theexstudio001-yra.github.io/collection?craft=carpets">See the carpets in the collection</a>
+          <a class="text-link" href="/theexstudio001-yra.github.io/collection">See the pieces in the collection</a>
 
           <div class="article-shop">
             <h2>Shop the story</h2>
             <div class="product-grid">
         <article class="product-card reveal">
           <div class="product-media-wrap">
-            <a class="product-media" href="/theexstudio001-yra.github.io/product?piece=carpet-millefleur" aria-label="View Hand-Knotted Silk Carpet, Millefleur">
-              <img src="/theexstudio001-yra.github.io/assets/opt/millefleur-carpet.webp" alt="" loading="lazy">
-              <span class="product-badge">Silk</span>
+            <a class="product-media" href="/theexstudio001-yra.github.io/product?piece=pash-moon-light-stole" aria-label="View Moon Light Stole">
+              <img src="/theexstudio001-yra.github.io/assets/opt/moon-light-stole-1.jpeg" alt="" loading="lazy">
+              <span class="product-badge">Moon Light</span>
             </a>
-            <button class="wishlist-button" type="button" data-wishlist-toggle="carpet-millefleur" aria-label="Save Hand-Knotted Silk Carpet, Millefleur to wishlist" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button>
+            <button class="wishlist-button" type="button" data-wishlist-toggle="pash-moon-light-stole" aria-label="Save Moon Light Stole to wishlist" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button>
           </div>
           <div class="product-info">
-            <p class="product-meta">Kashmir, hand-knotted</p>
-            <h3 class="product-name"><a href="/theexstudio001-yra.github.io/product?piece=carpet-millefleur">Hand-Knotted Silk Carpet, Millefleur</a></h3>
-            <p class="product-price">Price on request</p>
+            <p class="product-meta">Kashmir, hand embroidery</p>
+            <h3 class="product-name"><a href="/theexstudio001-yra.github.io/product?piece=pash-moon-light-stole">Moon Light Stole</a></h3>
+            <p class="product-price">₹34,500</p>
             <p class="product-ship">Ships from Chennai</p>
-            <a class="card-add card-add--ghost" href="/theexstudio001-yra.github.io/product?piece=carpet-millefleur">Enquire</a>
+            <button class="card-add" type="button" data-card-add="pash-moon-light-stole" data-variant="Ivory">Add to bag</button>
           </div>
         </article>
         <article class="product-card reveal">
           <div class="product-media-wrap">
-            <a class="product-media" href="/theexstudio001-yra.github.io/product?piece=kani-indigo" aria-label="View Kani Pashmina Shawl, Indigo Boteh">
-              <img src="/theexstudio001-yra.github.io/assets/opt/shawl.webp" alt="" loading="lazy">
+            <a class="product-media" href="/theexstudio001-yra.github.io/product?piece=pash-kani-ivory-paisley" aria-label="View Kani Pashmina Shawl, Ivory Paisley">
+              <img src="/theexstudio001-yra.github.io/assets/opt/kani-ivory-paisley-1.jpeg" alt="" loading="lazy">
               <span class="product-badge">Kani</span>
             </a>
-            <button class="wishlist-button" type="button" data-wishlist-toggle="kani-indigo" aria-label="Save Kani Pashmina Shawl, Indigo Boteh to wishlist" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button>
+            <button class="wishlist-button" type="button" data-wishlist-toggle="pash-kani-ivory-paisley" aria-label="Save Kani Pashmina Shawl, Ivory Paisley to wishlist" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button>
           </div>
           <div class="product-info">
             <p class="product-meta">Kashmir, Kani weave</p>
-            <h3 class="product-name"><a href="/theexstudio001-yra.github.io/product?piece=kani-indigo">Kani Pashmina Shawl, Indigo Boteh</a></h3>
-            <p class="product-price">₹57,000</p>
+            <h3 class="product-name"><a href="/theexstudio001-yra.github.io/product?piece=pash-kani-ivory-paisley">Kani Pashmina Shawl, Ivory Paisley</a></h3>
+            <p class="product-price">₹6,850</p>
             <p class="product-ship">Ships from Chennai</p>
-            <button class="card-add" type="button" data-card-add="kani-indigo" data-variant="Indigo">Add to bag</button>
+            <button class="card-add" type="button" data-card-add="pash-kani-ivory-paisley" data-variant="Ivory">Add to bag</button>
           </div>
         </article>
         <article class="product-card reveal">
           <div class="product-media-wrap">
-            <a class="product-media" href="/theexstudio001-yra.github.io/product?piece=walnut-chinar" aria-label="View Walnut Wood Carving, Chinar Leaf">
-              <img src="/theexstudio001-yra.github.io/assets/opt/woodcarving.webp" alt="" loading="lazy">
-              <span class="product-badge">Walnut</span>
+            <a class="product-media" href="/theexstudio001-yra.github.io/product?piece=scarf-mens-neck" aria-label="View Men's Neck Scarf">
+              <img src="/theexstudio001-yra.github.io/assets/opt/mens-neck-scarf-1.jpeg" alt="" loading="lazy">
+              <span class="product-badge">Men's Scarf</span>
             </a>
-            <button class="wishlist-button" type="button" data-wishlist-toggle="walnut-chinar" aria-label="Save Walnut Wood Carving, Chinar Leaf to wishlist" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button>
+            <button class="wishlist-button" type="button" data-wishlist-toggle="scarf-mens-neck" aria-label="Save Men's Neck Scarf to wishlist" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button>
           </div>
           <div class="product-info">
-            <p class="product-meta">Kashmir, hand-carved</p>
-            <h3 class="product-name"><a href="/theexstudio001-yra.github.io/product?piece=walnut-chinar">Walnut Wood Carving, Chinar Leaf</a></h3>
-            <p class="product-price">₹5,600</p>
+            <p class="product-meta">Kashmir, pure wool</p>
+            <h3 class="product-name"><a href="/theexstudio001-yra.github.io/product?piece=scarf-mens-neck">Men's Neck Scarf</a></h3>
+            <p class="product-price">₹2,850</p>
             <p class="product-ship">Ships from Chennai</p>
-            <button class="card-add" type="button" data-card-add="walnut-chinar" data-variant="Natural">Add to bag</button>
+            <button class="card-add" type="button" data-card-add="scarf-mens-neck" data-variant="Ivory Gold">Add to bag</button>
           </div>
         </article>
-            </div>
+      </div>
           </div>
 
           <div class="article-next">
