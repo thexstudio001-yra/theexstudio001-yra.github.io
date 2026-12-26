@@ -5026,8 +5026,9 @@ body:has(.menu-drawer.is-open) .ke-tubelight {
 }
 .ke-review-card figcaption {
   margin-top: auto;
-  font-size: 10.5px;
-  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
 }
 @media (max-width: 900px) {
   .ke-reviews-grid {
