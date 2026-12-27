@@ -26,8 +26,8 @@
   --surface: #fffdf9;
   --surface-2: #f4efe7;
   --surface-3: #ece2d3;
-  /* typography */
-  --display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  /* typography — high-contrast fashion serif (Sage-style) + clean sans */
+  --display: "Playfair Display", Georgia, "Times New Roman", serif;
   --body: "Jost", "Segoe UI", system-ui, sans-serif;
 }
 
@@ -83,25 +83,45 @@ nav.mobile-nav,
 .mobile-nav {
   display: none !important;
 }
-
-/* ---------- announcement + header: luxury animated ---------- */
-.announcement {
-  background: var(--accent) !important;
-  color: #f4efe7 !important;
-  overflow: hidden;
+/* mobile-nav used to reserve space at the bottom — reclaim it */
+@media (max-width: 760px) {
+  body { padding-bottom: 0 !important; }
 }
-.announcement a { color: var(--sand); }
-.announcement-note { color: #e8dcc8 !important; }
+
+/* ---------- announcement: chocolate bar, slow gold sheen ---------- */
+.announcement {
+  background: linear-gradient(90deg, #3a281f, #4a3428 38%, #5e4534 50%, #4a3428 62%, #3a281f) !important;
+  background-size: 220% 100% !important;
+  color: #e9dcc3 !important;
+  overflow: hidden;
+  animation: luxeSheen 9s ease-in-out infinite;
+}
+@keyframes luxeSheen {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+.announcement a { color: #d8c5a5; transition: color 0.3s var(--ease); }
+.announcement a:hover { color: #f4efe7; }
+.announcement-note { color: #d8c5a5 !important; letter-spacing: 0.2em; }
+.announcement-dot {
+  background: #a68b5b !important;
+  animation: luxePulse 2.2s ease-in-out infinite;
+}
+@keyframes luxePulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.5); opacity: 0.55; }
+}
 .announcement-inner {
   animation: luxeSlideDown 0.8s var(--ease) both;
 }
 
+/* ---------- header: ivory, centered logo, luxury motion ---------- */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 70;
-  background: rgba(246, 241, 231, 0.94);
-  border-bottom: 1px solid var(--line);
+  background: rgba(244, 239, 231, 0.95);
+  border-bottom: 1px solid #d8c5a5;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   transition: box-shadow 0.4s var(--ease), background 0.4s var(--ease);
@@ -113,16 +133,45 @@ nav.mobile-nav,
   right: 0;
   bottom: -1px;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(166, 139, 91, 0.65), transparent);
+  background: linear-gradient(90deg, transparent, #a68b5b, transparent);
   opacity: 0;
   transition: opacity 0.4s var(--ease);
   pointer-events: none;
 }
 .site-header.is-scrolled {
-  background: rgba(246, 241, 231, 0.985);
-  box-shadow: 0 14px 40px -24px rgba(74, 52, 40, 0.45);
+  background: rgba(244, 239, 231, 0.99);
+  box-shadow: 0 16px 44px -26px rgba(74, 52, 40, 0.5);
 }
 .site-header.is-scrolled::after { opacity: 1; }
+
+/* desktop: search left · logo centered · actions right */
+@media (min-width: 901px) {
+  .site-header .header-main {
+    grid-template-columns: 1fr auto 1fr;
+    padding-block: 10px;
+  }
+  .site-header .brand {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
+  }
+  .site-header .search {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+    width: min(100%, 340px);
+  }
+  .site-header .header-actions {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+  }
+  .site-header .menu-toggle {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+  }
+}
 
 /* staggered entrance */
 @keyframes luxeIn {
@@ -146,40 +195,40 @@ nav.mobile-nav,
 
 /* brand */
 .brand { transition: transform 0.35s var(--ease); }
-.brand:hover { transform: translateY(-1px); }
+.brand:hover { transform: translateY(-2px); }
 .brand-logo {
   transition: transform 0.45s var(--ease), filter 0.45s var(--ease);
 }
 .brand:hover .brand-logo {
-  transform: scale(1.04);
-  filter: drop-shadow(0 6px 14px rgba(74, 52, 40, 0.25));
+  transform: scale(1.05);
+  filter: drop-shadow(0 8px 16px rgba(74, 52, 40, 0.28));
 }
 
-/* search: champagne border, gold glow, chocolate button */
+/* search: champagne pill, gold focus, chocolate button */
 .search {
-  border: 1px solid var(--line-strong);
+  border: 1px solid #d8c5a5;
   border-radius: 999px;
-  background: var(--surface);
+  background: #fffdf9;
   height: 42px;
   transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
 }
 .search:focus-within {
-  border-color: var(--saffron);
+  border-color: #a68b5b;
   box-shadow: 0 0 0 4px rgba(166, 139, 91, 0.22);
 }
 .search-input { font-size: 13.5px; letter-spacing: 0.02em; }
 .search-button {
   width: 48px;
-  background: var(--accent);
+  background: #4a3428;
   color: #f4efe7;
   transition: background 0.3s var(--ease), transform 0.3s var(--ease);
 }
 .search-button:hover {
-  background: var(--saffron);
-  transform: scale(1.04);
+  background: #7e675a;
+  transform: scale(1.05);
 }
 .search-button svg { transition: transform 0.35s var(--ease); }
-.search-button:hover svg { transform: rotate(-12deg) scale(1.08); }
+.search-button:hover svg { transform: rotate(-12deg) scale(1.1); }
 
 /* action icons */
 .header-action {
@@ -187,58 +236,66 @@ nav.mobile-nav,
   padding-inline: 12px;
   font-weight: 500;
   letter-spacing: 0.06em;
+  color: #4a3428;
   transition: background 0.3s var(--ease), color 0.3s var(--ease), transform 0.3s var(--ease);
 }
 .header-action:hover {
-  background: var(--sand);
-  color: var(--accent);
+  background: #d8c5a5;
+  color: #4a3428;
   transform: translateY(-2px);
 }
 .header-action svg { transition: transform 0.35s var(--ease); }
-.header-action:hover svg { transform: scale(1.12); }
+.header-action:hover svg { transform: scale(1.14); }
 .header-action-count {
-  background: var(--accent);
+  background: #4a3428;
   color: #f4efe7;
 }
 
 .menu-toggle {
   border-radius: 999px;
-  border-color: var(--line-strong);
-  letter-spacing: 0.1em;
+  border-color: #d8c5a5;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   font-weight: 500;
+  background: #fffdf9;
   transition: background 0.3s var(--ease), border-color 0.3s var(--ease);
 }
 .menu-toggle:hover {
-  background: var(--sand);
-  border-color: var(--saffron);
+  background: #d8c5a5;
+  border-color: #a68b5b;
 }
 
-/* category nav: uppercase tracking, gold underline sweep */
+/* category nav: centered, tracked caps, gold underline sweep */
 .category-nav {
-  border-top: 1px solid var(--line);
-  background: transparent;
+  border-top: 1px solid #e5dacb;
+  background: rgba(216, 197, 165, 0.14);
 }
-.category-nav-inner { gap: clamp(20px, 2.6vw, 40px); min-height: 40px; }
+.category-nav-inner {
+  justify-content: center;
+  gap: clamp(22px, 3vw, 46px);
+  min-height: 44px;
+}
 .category-nav a {
-  color: var(--ink-2);
-  font-size: 11.5px;
+  color: #7e675a;
+  font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
-  padding: 10px 0;
+  padding: 11px 0;
   transition: color 0.3s var(--ease), letter-spacing 0.35s var(--ease);
 }
 .category-nav a:hover {
-  color: var(--accent);
-  letter-spacing: 0.24em;
+  color: #4a3428;
+  letter-spacing: 0.3em;
 }
 .category-nav a::after {
+  left: 0;
+  right: 0;
   height: 2px;
-  background: linear-gradient(90deg, var(--saffron), var(--accent));
+  background: linear-gradient(90deg, #a68b5b, #d8c5a5);
   transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.4s var(--ease);
+  transform-origin: center;
+  transition: transform 0.45s var(--ease);
   border-radius: 2px;
 }
 .category-nav a:hover::after,
@@ -248,7 +305,11 @@ nav.mobile-nav,
 }
 .category-nav a.is-active,
 .category-nav a[aria-current="page"] {
-  color: var(--accent);
+  color: #4a3428;
+}
+/* per-link stagger (delay injected by luxe-footer.js) */
+.luxe-nav-item {
+  animation: luxeIn 0.6s var(--ease) both;
 }
 
 /* ============================================================

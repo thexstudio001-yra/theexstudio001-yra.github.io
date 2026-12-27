@@ -68,4 +68,21 @@
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
   }
+
+  /* category-nav: staggered entrance per link */
+  function staggerNav() {
+    var links = document.querySelectorAll(".category-nav-inner a:not(.luxe-nav-item)");
+    for (var i = 0; i < links.length; i++) {
+      links[i].classList.add("luxe-nav-item");
+      links[i].style.animationDelay = 0.45 + i * 0.05 + "s";
+    }
+  }
+  staggerNav();
+  window.addEventListener("load", staggerNav);
+  if (window.MutationObserver) {
+    new MutationObserver(staggerNav).observe(document.documentElement, {
+      childList: true,
+      subtree: true
+    });
+  }
 })();
