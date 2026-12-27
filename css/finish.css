@@ -449,6 +449,12 @@ input:focus-visible {
   visibility: hidden !important;
   pointer-events: none !important;
 }
+/* no reserved space for the removed bottom bar */
+@media (max-width: 760px) {
+  body {
+    padding-bottom: 0 !important;
+  }
+}
 
 /* ---------- responsive ---------- */
 @media (max-width: 860px) {
