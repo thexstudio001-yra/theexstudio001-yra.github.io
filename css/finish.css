@@ -527,7 +527,7 @@ input:focus-visible {
   overflow: hidden;
 }
 .product-media,
-.product-media-wrap { aspect-ratio: 4 / 5 !important; }
+.product-media-wrap { aspect-ratio: 3 / 4 !important; }
 .category-media { aspect-ratio: 1 !important; }
 .journal-media,
 .story-card-media,
