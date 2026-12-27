@@ -1,0 +1,40 @@
+/* Quiet-luxury palette — Champagne / Ivory / Taupe / Mocha / Chocolate / Gold.
+   Loaded last: overrides style.css + market.css variables on every page. */
+
+:root {
+  /* style.css set */
+  --bone: #f4efe7;
+  --paper: #f4efe7;
+  --sand: #d8c5a5;
+  --ink: #4a3428;
+  --ink-2: #7e675a;
+  --muted: #a99482;
+  --accent: #7e675a;
+  --accent-2: #4a3428;
+  --line: #e5dacb;
+  --line-light: rgba(216, 197, 165, 0.45);
+  --error: #8a4a32;
+
+  /* market.css set */
+  --surface: #fffdf9;
+  --surface-2: #f4efe7;
+  --surface-3: #ece2d3;
+  --line-strong: #d8c5a5;
+  --accent-soft: #f7efe4;
+  --saffron: #a68b5b;
+  --crimson: #7e675a;
+}
+
+/* hardcoded maroon accents elsewhere in the CSS */
+.order-warning,
+.order-status-banner,
+.checkout-status.is-error {
+  color: #7e675a;
+  background: #f7efe4;
+}
+.visit-map-box-head {
+  background: #4a3428;
+  color: #f4efe7;
+}
+.visit-map-box-pin { color: #7e675a; }
+.visit-map-box { border-color: rgba(126, 103, 90, 0.25); }
