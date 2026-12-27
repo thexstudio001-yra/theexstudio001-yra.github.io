@@ -778,10 +778,14 @@
     "craft": "Handloom",
     "price": 3850,
     "image": {
-      "src": "/theexstudio001-yra.github.io/assets/opt/semi-pashmina-ivory-3.jpeg",
+      "src": "/theexstudio001-yra.github.io/assets/opt/semi-pashmina-ivory-1.jpeg",
       "alt": ""
     },
     "gallery": [
+      {
+        "src": "/theexstudio001-yra.github.io/assets/opt/semi-pashmina-ivory-1.jpeg",
+        "alt": ""
+      },
       {
         "src": "/theexstudio001-yra.github.io/assets/opt/semi-pashmina-ivory-3.jpeg",
         "alt": ""
@@ -792,10 +796,6 @@
       },
       {
         "src": "/theexstudio001-yra.github.io/assets/opt/semi-pashmina-ivory-2.jpeg",
-        "alt": ""
-      },
-      {
-        "src": "/theexstudio001-yra.github.io/assets/opt/semi-pashmina-ivory-1.jpeg",
         "alt": ""
       }
     ],
