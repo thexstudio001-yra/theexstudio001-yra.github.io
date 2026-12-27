@@ -3,26 +3,33 @@
 
 :root {
   /* style.css set */
-  --bone: #f4efe7;
-  --paper: #f4efe7;
-  --sand: #d8c5a5;
-  --ink: #4a3428;
-  --ink-2: #7e675a;
-  --muted: #a99482;
-  --accent: #7e675a;
-  --accent-2: #4a3428;
-  --line: #e5dacb;
-  --line-light: rgba(216, 197, 165, 0.45);
-  --error: #8a4a32;
+  --bone: #f4efe7 !important;
+  --paper: #f4efe7 !important;
+  --sand: #d8c5a5 !important;
+  --ink: #4a3428 !important;
+  --ink-2: #7e675a !important;
+  --muted: #a99482 !important;
+  --accent: #7e675a !important;
+  --accent-2: #4a3428 !important;
+  --line: #e5dacb !important;
+  --line-light: rgba(216, 197, 165, 0.45) !important;
+  --error: #8a4a32 !important;
 
   /* market.css set */
-  --surface: #fffdf9;
-  --surface-2: #f4efe7;
-  --surface-3: #ece2d3;
-  --line-strong: #d8c5a5;
-  --accent-soft: #f7efe4;
-  --saffron: #a68b5b;
-  --crimson: #7e675a;
+  --surface: #fffdf9 !important;
+  --surface-2: #f4efe7 !important;
+  --surface-3: #ece2d3 !important;
+  --line-strong: #d8c5a5 !important;
+  --accent-soft: #f7efe4 !important;
+  --saffron: #a68b5b !important;
+  --crimson: #7e675a !important;
+}
+
+/* direct light-theme base so the page never falls back to old maroon/beige */
+html,
+body {
+  background: #f4efe7 !important;
+  color: #4a3428 !important;
 }
 
 /* hardcoded maroon accents elsewhere in the CSS */

@@ -1315,7 +1315,7 @@
         order_id: rzp.order_id,
         prefill: { name: contact.name || '', email: contact.email || '', contact: contact.phone || '' },
         notes: { order_no: order.order_no || '' },
-        theme: { color: '#6e2b26' },
+        theme: { color: '#4A3428' },
         handler: function (resp) {
           verifyPayment(order.id, {
             razorpay_order_id: (resp && resp.razorpay_order_id) || rzp.order_id,

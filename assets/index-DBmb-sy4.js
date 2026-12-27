@@ -182,7 +182,7 @@ Length: 210 cm`})]}),l.jsxs("div",{children:[l.jsx("label",{children:"Variants (
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About | Kashmir Emporium, Chennai</title>
   <meta name="description" content="A family counter at Spencer Plaza, Chennai, buying pashmina, carpets, papier-mâché and walnut from Kashmir and explaining what it sells.">
-  <meta name="theme-color" content="#6e2b26">
+  <meta name="theme-color" content="#4A3428">
   <meta property="og:title" content="About | Kashmir Emporium, Chennai">
   <meta property="og:description" content="A family counter at Spencer Plaza, Chennai, buying pashmina, carpets, papier-mâché and walnut from Kashmir and explaining what it sells.">
   <meta property="og:type" content="website">
@@ -485,7 +485,7 @@ Length: 210 cm`})]}),l.jsxs("div",{children:[l.jsx("label",{children:"Variants (
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contact | Kashmir Emporium</title>
   <meta name="description" content="Call, message or visit the Kashmir Emporium counter at Spencer Plaza, Chennai.">
-  <meta name="theme-color" content="#6e2b26">
+  <meta name="theme-color" content="#4A3428">
   <meta property="og:title" content="Contact | Kashmir Emporium">
   <meta property="og:description" content="Call, message or visit the Kashmir Emporium counter at Spencer Plaza, Chennai.">
   <meta property="og:type" content="website">
@@ -762,7 +762,7 @@ Length: 210 cm`})]}),l.jsxs("div",{children:[l.jsx("label",{children:"Variants (
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Stories from the counter | Kashmir Emporium</title>
   <meta name="description" content="Real stories from Kashmir Emporium at Spencer Plaza, Chennai: our family craft business since 2009 and how pashmina, carpets and crafts are chosen for the counter.">
-  <meta name="theme-color" content="#6e2b26">
+  <meta name="theme-color" content="#4A3428">
   <meta property="og:title" content="Stories from the counter | Kashmir Emporium">
   <meta property="og:description" content="Real stories from Kashmir Emporium at Spencer Plaza, Chennai: our family craft business since 2009 and how pashmina, carpets and crafts are chosen for the counter.">
   <meta property="og:type" content="website">
@@ -1036,7 +1036,7 @@ Length: 210 cm`})]}),l.jsxs("div",{children:[l.jsx("label",{children:"Variants (
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>From Srinagar to Spencer Plaza | Kashmir Emporium</title>
   <meta name="description" content="The real story of Kashmir Emporium: Mr. Irfan A. Khan, M/s Shabnam Arts, and a family arts and crafts business at Spencer Plaza, Chennai since 2009.">
-  <meta name="theme-color" content="#6e2b26">
+  <meta name="theme-color" content="#4A3428">
   <meta property="og:title" content="From Srinagar to Spencer Plaza | Kashmir Emporium">
   <meta property="og:description" content="The real story of Kashmir Emporium: Mr. Irfan A. Khan, M/s Shabnam Arts, and a family arts and crafts business at Spencer Plaza, Chennai since 2009.">
   <meta property="og:type" content="website">
@@ -1365,7 +1365,7 @@ Length: 210 cm`})]}),l.jsxs("div",{children:[l.jsx("label",{children:"Variants (
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>What we keep from Kashmir | Kashmir Emporium</title>
   <meta name="description" content="How Kashmir Emporium chooses pashmina, carpets, papier-mâché and walnut at Spencer Plaza, Chennai — craft passport, shipping and returns.">
-  <meta name="theme-color" content="#6e2b26">
+  <meta name="theme-color" content="#4A3428">
   <meta property="og:title" content="What we keep from Kashmir | Kashmir Emporium">
   <meta property="og:description" content="How Kashmir Emporium chooses pashmina, carpets, papier-mâché and walnut at Spencer Plaza, Chennai — craft passport, shipping and returns.">
   <meta property="og:type" content="website">
@@ -1698,7 +1698,7 @@ Length: 210 cm`})]}),l.jsxs("div",{children:[l.jsx("label",{children:"Variants (
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Frequently Asked Questions | Kashmir Emporium</title>
   <meta name="description" content="Answers to frequently asked questions about Kashmir Emporium products, authenticity, orders, payments, shipping, returns, refunds, care and customer support.">
-  <meta name="theme-color" content="#6e2b26">
+  <meta name="theme-color" content="#4A3428">
   <meta property="og:title" content="Frequently Asked Questions | Kashmir Emporium">
   <meta property="og:description" content="Answers to frequently asked questions about Kashmir Emporium products, authenticity, orders, payments, shipping, returns, refunds, care and customer support.">
   <meta property="og:type" content="website">
@@ -2056,7 +2056,7 @@ Length: 210 cm`})]}),l.jsxs("div",{children:[l.jsx("label",{children:"Variants (
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Care & Repair | Kashmir Emporium</title>
   <meta name="description" content="Care and repair guide for Kashmir Emporium shawls: cleaning, drying, storage, embroidery care, repair services and how to request a repair.">
-  <meta name="theme-color" content="#6e2b26">
+  <meta name="theme-color" content="#4A3428">
   <meta property="og:title" content="Care & Repair | Kashmir Emporium">
   <meta property="og:description" content="Care and repair guide for Kashmir Emporium shawls: cleaning, drying, storage, embroidery care, repair services and how to request a repair.">
   <meta property="og:type" content="website">
@@ -2375,7 +2375,7 @@ Length: 210 cm`})]}),l.jsxs("div",{children:[l.jsx("label",{children:"Variants (
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Shipping & Returns | Kashmir Emporium</title>
   <meta name="description" content="Shipping and returns policy for Kashmir Emporium: dispatch times, delivery windows, packaging, returns, exchanges, refunds and customer support.">
-  <meta name="theme-color" content="#6e2b26">
+  <meta name="theme-color" content="#4A3428">
   <meta property="og:title" content="Shipping & Returns | Kashmir Emporium">
   <meta property="og:description" content="Shipping and returns policy for Kashmir Emporium: dispatch times, delivery windows, packaging, returns, exchanges, refunds and customer support.">
   <meta property="og:type" content="website">
@@ -2787,7 +2787,7 @@ Length: 210 cm`})]}),l.jsxs("div",{children:[l.jsx("label",{children:"Variants (
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Terms & Conditions | Kashmir Emporium</title>
   <meta name="description" content="Terms and conditions for Kashmir Emporium: website usage, products, pricing, payments, orders, shipping, returns, intellectual property, privacy and contact information.">
-  <meta name="theme-color" content="#6e2b26">
+  <meta name="theme-color" content="#4A3428">
   <meta property="og:title" content="Terms & Conditions | Kashmir Emporium">
   <meta property="og:description" content="Terms and conditions for Kashmir Emporium: website usage, products, pricing, payments, orders, shipping, returns, intellectual property, privacy and contact information.">
   <meta property="og:type" content="website">
@@ -3116,7 +3116,7 @@ Length: 210 cm`})]}),l.jsxs("div",{children:[l.jsx("label",{children:"Variants (
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy Policy | Kashmir Emporium</title>
   <meta name="description" content="Kashmir Emporium Privacy Policy: information we collect, how we use it, payment security, cookies, sharing, data protection, your privacy rights and contact details.">
-  <meta name="theme-color" content="#6e2b26">
+  <meta name="theme-color" content="#4A3428">
   <meta property="og:title" content="Privacy Policy | Kashmir Emporium">
   <meta property="og:description" content="Kashmir Emporium Privacy Policy: information we collect, how we use it, payment security, cookies, sharing, data protection, your privacy rights and contact details.">
   <meta property="og:type" content="website">
@@ -3443,7 +3443,7 @@ Length: 210 cm`})]}),l.jsxs("div",{children:[l.jsx("label",{children:"Variants (
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Track Your Order | Kashmir Emporium</title>
   <meta name="description" content="Track a Kashmir Emporium order: enter your Order ID and registered email address to check the status of your order.">
-  <meta name="theme-color" content="#6e2b26">
+  <meta name="theme-color" content="#4A3428">
   <meta property="og:title" content="Track Your Order | Kashmir Emporium">
   <meta property="og:description" content="Track a Kashmir Emporium order: enter your Order ID and registered email address to check the status of your order.">
   <meta property="og:type" content="website">
@@ -3698,7 +3698,7 @@ Length: 210 cm`})]}),l.jsxs("div",{children:[l.jsx("label",{children:"Variants (
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How We Work | Kashmir Emporium</title>
   <meta name="description" content="How Kashmir Emporium works: selecting materials, traditional Kashmiri craftsmanship, skilled artisans, quality inspection, careful packaging and delivery to your doorstep.">
-  <meta name="theme-color" content="#6e2b26">
+  <meta name="theme-color" content="#4A3428">
   <meta property="og:title" content="How We Work | Kashmir Emporium">
   <meta property="og:description" content="How Kashmir Emporium works: selecting materials, traditional Kashmiri craftsmanship, skilled artisans, quality inspection, careful packaging and delivery to your doorstep.">
   <meta property="og:type" content="website">
@@ -3945,7 +3945,7 @@ Length: 210 cm`})]}),l.jsxs("div",{children:[l.jsx("label",{children:"Variants (
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Image credits | Kashmir Emporium</title>
   <meta name="description" content="Image credits for the Kashmir Emporium design prototype.">
-  <meta name="theme-color" content="#6e2b26">
+  <meta name="theme-color" content="#4A3428">
   <meta property="og:title" content="Image credits | Kashmir Emporium">
   <meta property="og:description" content="Image credits for the Kashmir Emporium design prototype.">
   <meta property="og:type" content="website">
