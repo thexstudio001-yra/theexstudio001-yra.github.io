@@ -445,6 +445,7 @@ input:focus-visible {
 
 /* hide bottom mobile nav + side help/contact widgets */
 .mobile-nav,
+.ke-tubelight,
 .ke-care-launchers,
 .ke-care-scrim,
 .ke-care-panel {
