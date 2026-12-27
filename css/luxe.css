@@ -1,0 +1,764 @@
+/* ============================================================
+   LuxeBloom-inspired restyle — Kashmir Emporium homepage.
+   Design-only: every existing section, word and image stays.
+   Scoped to the homepage via body:has(.hero--editorial)
+   except header/footer, which match sitewide.
+   ============================================================ */
+
+/* ---------- palette (LuxeBloom: cream, wine, gold, blush) ---------- */
+body:has(.hero--editorial) {
+  --luxe-cream: #fdf9f4;
+  --luxe-cream-2: #faf2e9;
+  --luxe-blush: #f6e7e2;
+  --luxe-blush-2: #f3ddd6;
+  --luxe-wine: #6e2b26;
+  --luxe-wine-deep: #4a1520;
+  --luxe-wine-ink: #3c1018;
+  --luxe-gold: #b98a3e;
+  --luxe-gold-soft: #cda766;
+  background: var(--luxe-cream);
+  color: var(--luxe-wine-ink);
+}
+
+body:has(.hero--editorial) main#main {
+  background: var(--luxe-cream);
+}
+
+/* ---------- announcement bar + header ---------- */
+.announcement {
+  background: var(--luxe-wine-deep) !important;
+  color: #f7ebe4;
+}
+.announcement a { color: var(--luxe-gold-soft); }
+.announcement-note { color: #e8d5cb !important; }
+
+.site-header {
+  background: rgba(253, 249, 244, 0.96);
+  border-bottom-color: rgba(110, 43, 38, 0.14);
+  backdrop-filter: blur(8px);
+}
+.category-nav a { color: var(--luxe-wine-ink); }
+.category-nav a:hover { color: var(--luxe-wine); }
+
+/* ============================================================
+   HERO — text left, large image right, arch backdrop
+   ============================================================ */
+body:has(.hero--editorial) .hero--editorial {
+  background:
+    radial-gradient(1100px 640px at 82% 18%, rgba(246, 231, 226, 0.9), transparent 62%),
+    radial-gradient(900px 520px at 12% 90%, rgba(250, 242, 233, 0.9), transparent 60%),
+    var(--luxe-cream);
+  border-bottom: none;
+  padding-top: clamp(22px, 3vw, 40px);
+  position: relative;
+  overflow: hidden;
+}
+
+/* soft arch behind the hero plate */
+body:has(.hero--editorial) .hero--editorial::before {
+  content: "";
+  position: absolute;
+  right: clamp(4%, 8vw, 14%);
+  top: clamp(70px, 9vw, 130px);
+  width: clamp(280px, 40vw, 560px);
+  height: clamp(340px, 48vw, 680px);
+  background: linear-gradient(180deg, var(--luxe-blush) 0%, var(--luxe-blush-2) 100%);
+  border-radius: 50% 50% 12px 12px / 34% 34% 12px 12px;
+  z-index: 0;
+  pointer-events: none;
+}
+body:has(.hero--editorial) .hero--editorial .wrap {
+  position: relative;
+  z-index: 1;
+}
+
+/* topline: script kicker left (like "Step into Elegance"), meta right */
+body:has(.hero--editorial) .hero-topline {
+  border-bottom: none;
+  align-items: baseline;
+  color: var(--luxe-wine);
+}
+body:has(.hero--editorial) .hero-topline p:first-child {
+  font-family: "Great Vibes", cursive;
+  font-size: clamp(24px, 3.2vw, 40px);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: var(--luxe-wine);
+}
+body:has(.hero--editorial) .hero-topline-meta {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: var(--luxe-gold);
+}
+
+/* big serif headline */
+body:has(.hero--editorial) .hero-display {
+  max-width: 15ch;
+  font-size: clamp(42px, 6.4vw, 92px);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  color: var(--luxe-wine-ink);
+}
+body:has(.hero--editorial) .hero-display em {
+  color: var(--luxe-wine);
+}
+
+/* two-column lower: text | image, index as full-width strip below */
+body:has(.hero--editorial) .hero-lower {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  grid-template-areas:
+    "intro plate"
+    "index index";
+  align-items: center;
+  gap: clamp(28px, 4vw, 64px);
+}
+body:has(.hero--editorial) .hero-intro { grid-area: intro; padding-top: 0; }
+body:has(.hero--editorial) .hero-plate { grid-area: plate; }
+body:has(.hero--editorial) .hero-index { grid-area: index; }
+
+body:has(.hero--editorial) .hero-intro .hero-lede {
+  font-size: clamp(15px, 1.2vw, 17px);
+  line-height: 1.7;
+  color: #5d4a40;
+  max-width: 44ch;
+}
+
+/* CTA pills */
+body:has(.hero--editorial) .hero-actions .btn--primary {
+  background: var(--luxe-wine);
+  border-color: var(--luxe-wine);
+  border-radius: 999px;
+  padding-inline: 30px;
+}
+body:has(.hero--editorial) .hero-actions .btn--primary:hover {
+  background: var(--luxe-wine-deep);
+}
+body:has(.hero--editorial) .hero-actions .btn--light {
+  border-radius: 999px;
+  border-color: rgba(110, 43, 38, 0.4);
+  color: var(--luxe-wine);
+}
+
+/* hero image plate: tall, rounded top like an arch window */
+body:has(.hero--editorial) .hero-plate {
+  background: #fff;
+  border: 1px solid rgba(110, 43, 38, 0.12);
+  border-radius: 220px 220px 16px 16px;
+  padding: clamp(10px, 1.2vw, 16px);
+  box-shadow: 0 30px 70px -40px rgba(74, 21, 32, 0.45);
+}
+body:has(.hero--editorial) .hero-plate img {
+  border-radius: 210px 210px 10px 10px;
+}
+body:has(.hero--editorial) .hero-plate-meta {
+  border-top: none;
+  padding-top: 10px;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--luxe-gold);
+}
+body:has(.hero--editorial) .hero-plate-meta a { color: var(--luxe-wine); }
+
+/* horizontal numbered index strip (category-nav feel) */
+body:has(.hero--editorial) .hero-index {
+  border-top: 1px solid rgba(110, 43, 38, 0.16);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: clamp(16px, 3vw, 40px);
+  align-items: center;
+  padding-top: 18px;
+}
+body:has(.hero--editorial) .hero-index-label {
+  border-bottom: none;
+  padding: 0;
+  color: var(--luxe-gold);
+  white-space: nowrap;
+}
+body:has(.hero--editorial) .hero-index nav,
+body:has(.hero--editorial) .hero-index .hero-index-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px clamp(18px, 3vw, 44px);
+}
+body:has(.hero--editorial) .hero-index a {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 4px 0;
+  border-bottom: none;
+}
+body:has(.hero--editorial) .hero-index a span {
+  color: var(--luxe-gold);
+  font-size: 10px;
+}
+body:has(.hero--editorial) .hero-index strong {
+  font-family: var(--display);
+  font-size: 14.5px;
+  letter-spacing: 0.01em;
+}
+body:has(.hero--editorial) .hero-index em {
+  margin-top: 0;
+  font-size: 11px;
+  color: #8a7568;
+}
+body:has(.hero--editorial) .hero-index a:hover strong { color: var(--luxe-wine); }
+
+/* wine ticker bar (LuxeBloom's maroon strip) */
+body:has(.hero--editorial) .hero-ticker {
+  margin-top: clamp(24px, 3.5vw, 40px);
+  padding: 14px clamp(18px, 3vw, 34px);
+  border-top: none;
+  background: linear-gradient(90deg, var(--luxe-wine-deep), var(--luxe-wine) 55%, var(--luxe-wine-deep));
+  color: #f7ebe4;
+  border-radius: 10px;
+  gap: 10px 34px;
+  font-size: 9.5px;
+  letter-spacing: 0.2em;
+}
+body:has(.hero--editorial) .hero-ticker span {
+  display: inline-flex;
+  align-items: center;
+  gap: 34px;
+}
+body:has(.hero--editorial) .hero-ticker span::after {
+  content: "◆";
+  color: var(--luxe-gold-soft);
+  font-size: 8px;
+}
+
+/* ============================================================
+   SECTION HEADS — centered with ornamental rules
+   ============================================================ */
+body:has(.hero--editorial) .section-head {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+}
+body:has(.hero--editorial) .section-head h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 2.4vw, 28px);
+  width: 100%;
+  max-width: 780px;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(28px, 3.6vw, 44px);
+  letter-spacing: -0.02em;
+  color: var(--luxe-wine-ink);
+}
+body:has(.hero--editorial) .section-head h2::before,
+body:has(.hero--editorial) .section-head h2::after {
+  content: "";
+  flex: 1;
+  min-width: 40px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(185, 138, 62, 0.75));
+}
+body:has(.hero--editorial) .section-head h2::after {
+  background: linear-gradient(90deg, rgba(185, 138, 62, 0.75), transparent);
+}
+body:has(.hero--editorial) .section-head p {
+  color: #7a6659;
+  font-size: 14.5px;
+  max-width: 56ch;
+}
+body:has(.hero--editorial) .section-link {
+  color: var(--luxe-wine);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 700;
+}
+body:has(.hero--editorial) .section-link:hover { color: var(--luxe-gold); }
+
+/* ============================================================
+   SECTION BACKGROUNDS — alternating cream / white / blush
+   ============================================================ */
+body:has(.hero--editorial) main#main > .section--white {
+  background: #fff;
+}
+body:has(.hero--editorial) main#main > .section:not(.section--white):not(.ke-reviews) {
+  background: var(--luxe-cream);
+}
+body:has(.hero--editorial) .section {
+  padding-block: clamp(64px, 8vw, 120px);
+}
+
+/* ============================================================
+   CATEGORIES — circular thumbnails
+   ============================================================ */
+body:has(.hero--editorial) .category-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 44px);
+}
+body:has(.hero--editorial) .category-card {
+  text-align: center;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+body:has(.hero--editorial) .category-media {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid var(--luxe-blush-2);
+  box-shadow: 0 18px 40px -28px rgba(74, 21, 32, 0.5);
+  transition: transform 0.35s var(--ease), border-color 0.35s;
+}
+body:has(.hero--editorial) .category-card:hover .category-media {
+  transform: translateY(-6px);
+  border-color: var(--luxe-gold-soft);
+}
+body:has(.hero--editorial) .category-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+body:has(.hero--editorial) .category-info {
+  padding-top: 16px;
+}
+body:has(.hero--editorial) .category-kicker {
+  color: var(--luxe-gold);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+body:has(.hero--editorial) .category-name {
+  font-family: var(--display);
+  font-size: clamp(17px, 1.5vw, 21px);
+  color: var(--luxe-wine-ink);
+  margin-top: 4px;
+}
+body:has(.hero--editorial) .category-desc {
+  font-size: 12.5px;
+  color: #8a7568;
+  margin-top: 6px;
+  line-height: 1.55;
+}
+
+/* ============================================================
+   QUOTE BAND — soft blush
+   ============================================================ */
+body:has(.hero--editorial) .quote-band {
+  background: var(--luxe-blush);
+  border: none;
+  padding-block: clamp(56px, 7vw, 96px);
+  text-align: center;
+}
+body:has(.hero--editorial) .quote-band blockquote {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: clamp(22px, 3vw, 34px);
+  line-height: 1.4;
+  color: var(--luxe-wine);
+  max-width: 26ch;
+  margin-inline: auto;
+}
+body:has(.hero--editorial) .quote-band-foot {
+  color: var(--luxe-gold);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  justify-content: center;
+}
+
+/* ============================================================
+   PRODUCT CARDS — Best-Sellers look
+   ============================================================ */
+body:has(.hero--editorial) .product-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(18px, 2.4vw, 32px);
+}
+body:has(.hero--editorial) .product-card {
+  background: #fff;
+  border: 1px solid rgba(110, 43, 38, 0.1);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.35s var(--ease), box-shadow 0.35s;
+  position: relative;
+}
+body:has(.hero--editorial) .product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 26px 50px -32px rgba(74, 21, 32, 0.5);
+}
+body:has(.hero--editorial) .product-media,
+body:has(.hero--editorial) .product-media-wrap {
+  border-radius: 0;
+  background: var(--luxe-cream-2);
+}
+body:has(.hero--editorial) .product-info {
+  padding: 16px 18px 20px;
+}
+body:has(.hero--editorial) .product-name,
+body:has(.hero--editorial) .product-title {
+  font-family: var(--display);
+  font-size: 16px;
+  color: var(--luxe-wine-ink);
+}
+body:has(.hero--editorial) .product-price {
+  color: var(--luxe-wine);
+  font-weight: 700;
+}
+body:has(.hero--editorial) .product-craft {
+  color: var(--luxe-gold);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+body:has(.hero--editorial) .product-wishlist {
+  border-color: rgba(110, 43, 38, 0.25);
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+}
+body:has(.hero--editorial) .product-badge,
+body:has(.hero--editorial) .product-badge-row span {
+  background: var(--luxe-wine);
+  color: #fff;
+  border-radius: 999px;
+}
+
+/* ============================================================
+   EDIT BAND — "Special Offer" wine banner
+   ============================================================ */
+body:has(.hero--editorial) .edit-band {
+  background:
+    radial-gradient(700px 300px at 85% 20%, rgba(185, 138, 62, 0.28), transparent 60%),
+    linear-gradient(115deg, var(--luxe-wine-deep) 0%, var(--luxe-wine) 58%, #5a1f2a 100%);
+  color: #fdf6ef;
+  border: none;
+  border-radius: 18px;
+  padding: clamp(40px, 5vw, 72px) clamp(28px, 4vw, 64px);
+  position: relative;
+  overflow: hidden;
+}
+body:has(.hero--editorial) .edit-band::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(205, 167, 102, 0.45);
+  border-radius: 12px;
+  pointer-events: none;
+}
+body:has(.hero--editorial) .edit-band-inner {
+  position: relative;
+  z-index: 1;
+  align-items: center;
+  gap: clamp(24px, 4vw, 48px);
+}
+body:has(.hero--editorial) .edit-band h2 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(30px, 4vw, 52px);
+  color: #fff;
+  letter-spacing: -0.02em;
+}
+body:has(.hero--editorial) .edit-band p {
+  color: #f0dcc9;
+  max-width: 52ch;
+}
+body:has(.hero--editorial) .edit-band .btn--light,
+body:has(.hero--editorial) .edit-band .btn {
+  background: var(--luxe-gold-soft);
+  border-color: var(--luxe-gold-soft);
+  color: var(--luxe-wine-ink);
+  border-radius: 999px;
+  font-weight: 700;
+}
+body:has(.hero--editorial) .edit-band .btn:hover {
+  background: #dfc088;
+  border-color: #dfc088;
+}
+
+/* ============================================================
+   TRUST BAND — blush strip with dividers
+   ============================================================ */
+body:has(.hero--editorial) .trust-band {
+  background: var(--luxe-blush);
+  border: none;
+  padding-block: clamp(40px, 5vw, 64px);
+}
+body:has(.hero--editorial) .trust-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+body:has(.hero--editorial) .trust-card {
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-right: 1px solid rgba(110, 43, 38, 0.18);
+  padding: 6px clamp(14px, 2vw, 28px);
+}
+body:has(.hero--editorial) .trust-card:last-child { border-right: none; }
+body:has(.hero--editorial) .trust-icon {
+  width: 46px;
+  height: 46px;
+  min-width: 46px;
+  border-radius: 50%;
+  border: 1.5px solid var(--luxe-wine);
+  background: #fff;
+  color: var(--luxe-wine);
+  display: grid;
+  place-items: center;
+}
+body:has(.hero--editorial) .trust-card h3 {
+  font-family: var(--display);
+  font-size: 15.5px;
+  color: var(--luxe-wine-ink);
+  margin: 0 0 2px;
+}
+body:has(.hero--editorial) .trust-card p {
+  font-size: 12.5px;
+  color: #8a7568;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ============================================================
+   PASSPORT — cream card
+   ============================================================ */
+body:has(.hero--editorial) .passport-grid {
+  background: #fff;
+  border: 1px solid rgba(110, 43, 38, 0.1);
+  border-radius: 18px;
+  overflow: hidden;
+}
+body:has(.hero--editorial) .passport-media {
+  border-radius: 0;
+}
+body:has(.hero--editorial) .passport-copy h2,
+body:has(.hero--editorial) .passport-copy h3 {
+  color: var(--luxe-wine-ink);
+}
+body:has(.hero--editorial) .passport-row {
+  border-color: rgba(110, 43, 38, 0.12);
+}
+
+/* ============================================================
+   JOURNAL — polaroid lookbook
+   ============================================================ */
+body:has(.hero--editorial) .journal-grid {
+  gap: clamp(22px, 3vw, 40px);
+}
+body:has(.hero--editorial) .journal-card {
+  background: #fff;
+  padding: 12px 12px 20px;
+  border: none;
+  border-radius: 6px;
+  box-shadow: 0 24px 50px -34px rgba(74, 21, 32, 0.55);
+  transition: transform 0.35s var(--ease);
+}
+body:has(.hero--editorial) .journal-card:nth-child(odd) { transform: rotate(-1.6deg); }
+body:has(.hero--editorial) .journal-card:nth-child(even) { transform: rotate(1.4deg); }
+body:has(.hero--editorial) .journal-card:hover { transform: rotate(0) translateY(-6px); }
+body:has(.hero--editorial) .journal-media {
+  border-radius: 3px;
+  overflow: hidden;
+}
+body:has(.hero--editorial) .journal-card h3,
+body:has(.hero--editorial) .journal-card .journal-meta {
+  color: var(--luxe-wine-ink);
+}
+body:has(.hero--editorial) .journal-card .journal-meta {
+  color: var(--luxe-gold);
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   REVIEWS — testimonial cards with quote ornament
+   ============================================================ */
+body:has(.hero--editorial) .ke-reviews {
+  background: var(--luxe-blush);
+}
+body:has(.hero--editorial) .ke-reviews-rating {
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: clamp(28px, 4vw, 44px);
+}
+body:has(.hero--editorial) .ke-reviews-score {
+  font-family: var(--display);
+  font-size: clamp(44px, 5vw, 64px);
+  color: var(--luxe-wine);
+  line-height: 1;
+}
+body:has(.hero--editorial) .ke-reviews-stars {
+  color: var(--luxe-gold);
+  font-size: 20px;
+  letter-spacing: 4px;
+}
+body:has(.hero--editorial) .ke-reviews-count {
+  color: #8a7568;
+  font-size: 13px;
+}
+body:has(.hero--editorial) .ke-reviews-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2.4vw, 32px);
+}
+body:has(.hero--editorial) .ke-review-card {
+  background: #fff;
+  border: 1px solid rgba(110, 43, 38, 0.08);
+  border-radius: 16px;
+  padding: clamp(22px, 2.5vw, 32px);
+  margin: 0;
+  position: relative;
+  box-shadow: 0 22px 46px -38px rgba(74, 21, 32, 0.5);
+}
+body:has(.hero--editorial) .ke-review-card::before {
+  content: "“";
+  position: absolute;
+  top: 6px;
+  right: 18px;
+  font-family: var(--display);
+  font-size: 72px;
+  line-height: 1;
+  color: rgba(185, 138, 62, 0.3);
+  pointer-events: none;
+}
+body:has(.hero--editorial) .ke-review-stars {
+  color: var(--luxe-gold);
+  letter-spacing: 3px;
+  font-size: 14px;
+}
+body:has(.hero--editorial) .ke-review-card blockquote {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--luxe-wine-ink);
+  margin: 12px 0 16px;
+}
+body:has(.hero--editorial) .ke-review-card figcaption {
+  color: var(--luxe-gold);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   VISIT — consistent cream
+   ============================================================ */
+body:has(.hero--editorial) .visit {
+  background: var(--luxe-cream);
+}
+body:has(.hero--editorial) .visit-map-band {
+  background: var(--luxe-cream-2);
+  border-color: rgba(110, 43, 38, 0.12);
+}
+
+/* ============================================================
+   FOOTER — deep wine LuxeBloom footer
+   ============================================================ */
+.site-footer {
+  background: var(--luxe-wine-deep, #4a1520) !important;
+  color: #f5e9e2 !important;
+  border-top: none;
+}
+.footer-shell {
+  border-color: rgba(205, 167, 102, 0.3) !important;
+}
+.footer-kicker,
+.footer-statement,
+.footer-contact,
+.footer-contact a,
+.footer-col a,
+.footer-cta p,
+.footer-service-item,
+.footer-bottom p,
+.footer-legal a {
+  color: #e9d7cc !important;
+}
+.footer-col h3,
+.footer-cta-link,
+.footer-service-item strong {
+  color: var(--luxe-gold-soft) !important;
+}
+.footer-col a:hover,
+.footer-legal a:hover,
+.footer-cta-link:hover {
+  color: #fff !important;
+}
+.footer-mega {
+  color: transparent !important;
+  -webkit-text-stroke: 1.5px rgba(205, 167, 102, 0.55);
+}
+.footer-mega:hover {
+  color: rgba(205, 167, 102, 0.2) !important;
+}
+.footer-bottom {
+  border-color: rgba(205, 167, 102, 0.25) !important;
+}
+.footer-cta-arrow {
+  background: var(--luxe-gold-soft) !important;
+  color: var(--luxe-wine-ink) !important;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1100px) {
+  body:has(.hero--editorial) .product-grid,
+  body:has(.hero--editorial) .category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  body:has(.hero--editorial) .ke-reviews-grid {
+    grid-template-columns: 1fr;
+  }
+  body:has(.hero--editorial) .trust-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 0;
+  }
+  body:has(.hero--editorial) .trust-card:nth-child(2) { border-right: none; }
+}
+
+@media (max-width: 860px) {
+  body:has(.hero--editorial) .hero--editorial::before { display: none; }
+  body:has(.hero--editorial) .hero-lower {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "intro"
+      "plate"
+      "index";
+  }
+  body:has(.hero--editorial) .hero-index {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  body:has(.hero--editorial) .hero-plate {
+    border-radius: 180px 180px 14px 14px;
+    max-width: 480px;
+  }
+  body:has(.hero--editorial) .section-head h2::before,
+  body:has(.hero--editorial) .section-head h2::after {
+    min-width: 20px;
+  }
+  body:has(.hero--editorial) .trust-grid {
+    grid-template-columns: 1fr;
+  }
+  body:has(.hero--editorial) .trust-card {
+    border-right: none;
+    border-bottom: 1px solid rgba(110, 43, 38, 0.14);
+    padding-block: 14px;
+  }
+  body:has(.hero--editorial) .trust-card:last-child { border-bottom: none; }
+}
+
+@media (max-width: 560px) {
+  body:has(.hero--editorial) .product-grid,
+  body:has(.hero--editorial) .category-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  body:has(.hero--editorial) .hero-topline {
+    flex-direction: column;
+    gap: 6px;
+  }
+  body:has(.hero--editorial) .hero-topline-meta { text-align: left; }
+}
