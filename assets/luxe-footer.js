@@ -52,4 +52,20 @@
       subtree: true
     });
   }
+
+  /* luxury sticky header: shadow + gold hairline on scroll */
+  var header = document.querySelector(".site-header");
+  if (header) {
+    var tick = false;
+    var onScroll = function () {
+      if (tick) return;
+      tick = true;
+      window.requestAnimationFrame(function () {
+        header.classList.toggle("is-scrolled", window.scrollY > 8);
+        tick = false;
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
 })();
