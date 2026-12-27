@@ -550,3 +550,34 @@ input:focus-visible {
 .category-card {
   height: 100%;
 }
+
+/* product detail — full frame, no zoom, same as grid photos */
+.product-main {
+  aspect-ratio: 3 / 4 !important;
+  min-height: 0 !important;
+  border-radius: 4px;
+}
+.product-main img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  transform: none !important;
+  transition: none !important;
+  zoom: 1 !important;
+}
+.product-thumb {
+  aspect-ratio: 3 / 4 !important;
+  border-radius: 2px;
+}
+.product-thumb img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  transform: none !important;
+  zoom: 1 !important;
+}
+.product-thumbs {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
