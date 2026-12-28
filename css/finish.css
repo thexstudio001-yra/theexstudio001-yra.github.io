@@ -764,3 +764,170 @@ input:focus-visible {
     aspect-ratio: 1 !important;
   }
 }
+
+/* ---------- 7. compact spacing (no airy gaps) ---------- */
+:root {
+  --section: clamp(22px, 3vw, 36px) !important;
+  --grid-gap: clamp(10px, 1.2vw, 16px) !important;
+  --space: 12px !important;
+}
+.wrap {
+  padding-inline: clamp(14px, 3vw, 28px) !important;
+  max-width: 1240px !important;
+}
+main,
+#main {
+  padding-top: 0 !important;
+}
+.section,
+.section--tight,
+.section--white {
+  padding-block: clamp(22px, 3vw, 36px) !important;
+}
+.section-head {
+  margin-bottom: clamp(10px, 1.5vw, 16px) !important;
+  gap: 4px !important;
+}
+.hero,
+.hero-grid,
+.hero--editorial {
+  padding-block: clamp(12px, 2vw, 22px) !important;
+}
+.hero-grid {
+  gap: clamp(14px, 2.5vw, 28px) !important;
+}
+.hero-display,
+.hero-copy h1 {
+  margin-bottom: clamp(8px, 1.2vw, 14px) !important;
+}
+.hero-ticker {
+  margin-top: clamp(8px, 1.2vw, 14px) !important;
+  padding: 8px 14px !important;
+}
+.product-grid {
+  gap: clamp(8px, 1.2vw, 14px) !important;
+}
+.product-card {
+  margin: 0 !important;
+}
+.product-media-wrap,
+.product-media {
+  margin: 0 !important;
+}
+.product-card-body,
+.product-card-info,
+.category-info {
+  padding: 8px 10px 10px !important;
+  gap: 2px !important;
+}
+.quote-band {
+  padding-block: clamp(22px, 3vw, 36px) !important;
+  margin-top: clamp(16px, 2vw, 28px) !important;
+}
+.trust-band {
+  padding-block: clamp(16px, 2.5vw, 28px) !important;
+}
+.edit-band {
+  padding: clamp(16px, 2.5vw, 28px) !important;
+}
+.site-footer {
+  margin-top: clamp(16px, 2vw, 28px) !important;
+  padding-block: clamp(24px, 3vw, 36px) 16px !important;
+}
+.footer-top,
+.footer-bottom {
+  gap: clamp(12px, 2vw, 20px) !important;
+}
+.filters,
+.collection-head,
+.collection-toolbar {
+  margin-bottom: clamp(8px, 1.2vw, 14px) !important;
+  gap: 8px !important;
+  padding-block: 8px !important;
+}
+.site-header,
+.header-main,
+.header {
+  padding-block: 6px !important;
+  min-height: 0 !important;
+}
+.announcement {
+  padding-block: 6px !important;
+}
+.category-grid,
+.shop-craft,
+.categories {
+  gap: clamp(8px, 1.2vw, 14px) !important;
+}
+.category-card {
+  margin: 0 !important;
+}
+.product-detail,
+.product-main,
+.product-info {
+  gap: clamp(12px, 2vw, 20px) !important;
+}
+.related,
+.recommendations {
+  padding-top: clamp(16px, 2vw, 28px) !important;
+}
+.blog-grid,
+.article-grid,
+.journal-grid {
+  gap: clamp(10px, 1.5vw, 18px) !important;
+}
+.stack,
+.stack-lg,
+.stack-xl {
+  gap: clamp(8px, 1.2vw, 14px) !important;
+}
+.block,
+.panel,
+.card {
+  margin-block: clamp(10px, 1.5vw, 18px) !important;
+}
+form .field,
+.form-row,
+.input-row {
+  margin-bottom: 10px !important;
+  gap: 8px !important;
+}
+main > * + * {
+  margin-top: clamp(12px, 2vw, 20px) !important;
+}
+.collection-grid,
+.catalog-grid {
+  gap: clamp(8px, 1.2vw, 14px) !important;
+}
+.page-head,
+.page-hero,
+.collection-title {
+  margin-bottom: clamp(8px, 1.2vw, 16px) !important;
+  padding-block: clamp(8px, 1.5vw, 16px) !important;
+}
+.shop-by-craft,
+.craft-section {
+  padding-block: clamp(16px, 2.5vw, 28px) !important;
+}
+.cta-band,
+.newsletter,
+.promo {
+  padding-block: clamp(16px, 2.5vw, 28px) !important;
+  margin-top: clamp(12px, 2vw, 20px) !important;
+}
+@media (max-width: 860px) {
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  .section,
+  .section--tight {
+    padding-block: 18px !important;
+  }
+  .hero {
+    padding-block: 10px !important;
+  }
+  .site-footer {
+    padding-block: 20px 12px !important;
+  }
+}
