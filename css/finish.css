@@ -488,7 +488,6 @@ input:focus-visible {
 .detail-thumb img,
 .passport-media img,
 .visit-media img,
-.hero-plate img,
 .article-hero img,
 .about-wide img,
 .contact-wide img,
@@ -583,4 +582,82 @@ input:focus-visible {
 }
 .product-thumbs {
   grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* ---------- hero: words left, full animated image right ---------- */
+.hero--editorial .hero-lower {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  grid-template-rows: auto auto;
+  gap: clamp(20px, 3vw, 40px) clamp(28px, 4vw, 56px);
+  align-items: start;
+  margin-top: clamp(18px, 3vw, 32px);
+}
+.hero--editorial .hero-intro {
+  grid-column: 1;
+  grid-row: 1;
+  padding-top: 0;
+}
+.hero--editorial .hero-index {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: start;
+}
+.hero--editorial .hero-plate {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: stretch;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface-2);
+  box-shadow: none;
+  aspect-ratio: auto;
+  min-height: 420px;
+}
+.hero--editorial .hero-plate img {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 420px;
+  max-height: min(72vh, 680px);
+  aspect-ratio: auto !important;
+  object-fit: cover !important;
+  object-position: center top;
+  border-radius: 0;
+  display: block;
+  zoom: 1 !important;
+  animation: hero-ken 14s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.hero--editorial .hero-plate-meta,
+.hero--editorial .hero-plate figcaption {
+  display: none !important;
+}
+@keyframes hero-ken {
+  from { transform: scale(1) translate3d(0, 0, 0); }
+  to { transform: scale(1.07) translate3d(0, -1.5%, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero--editorial .hero-plate img { animation: none; }
+}
+@media (max-width: 860px) {
+  .hero--editorial .hero-lower {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+  .hero--editorial .hero-intro,
+  .hero--editorial .hero-index,
+  .hero--editorial .hero-plate {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .hero--editorial .hero-plate {
+    min-height: 320px;
+    order: -1;
+  }
+  .hero--editorial .hero-plate img {
+    min-height: 320px;
+    max-height: 55vh;
+  }
 }
