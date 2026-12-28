@@ -1109,3 +1109,55 @@ ol {
     margin-top: 8px !important;
   }
 }
+
+/* ---------- 9. about / story / journal: zoom out, show full frame ---------- */
+.about-wide img,
+.about-counter-media img,
+.story-card-media img,
+.passport-media img,
+.journal-media img,
+.journal-feature-media img,
+.contact-wide img,
+.article-hero img,
+.about-team-card img {
+  object-fit: contain !important;
+  object-position: center center !important;
+  transform: none !important;
+  zoom: 1 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: none !important;
+  background: #f4e1d2;
+  padding: clamp(6px, 1vw, 14px);
+  box-sizing: border-box;
+}
+.about-wide {
+  overflow: hidden;
+  background: #f4e1d2;
+  border-radius: 4px;
+}
+.about-wide img {
+  aspect-ratio: 16 / 9 !important;
+  min-height: 0 !important;
+}
+.about-counter-media,
+.story-card-media,
+.passport-media,
+.journal-media,
+.journal-feature-media {
+  background: #f4e1d2;
+}
+.about-counter-media img,
+.story-card-media img {
+  aspect-ratio: 4 / 3 !important;
+}
+.about-wide:hover img,
+.about-counter-media:hover img,
+.story-card:hover .story-card-media img {
+  transform: none !important;
+}
+@media (max-width: 860px) {
+  .about-wide img {
+    aspect-ratio: 4 / 3 !important;
+  }
+}
