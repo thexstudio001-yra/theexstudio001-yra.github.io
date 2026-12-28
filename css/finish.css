@@ -1166,3 +1166,133 @@ main .about-section img {
     max-height: 40vh !important;
   }
 }
+
+/* ---------- 10. trust icons: creative + animated ---------- */
+.trust-icon {
+  width: 48px !important;
+  height: 48px !important;
+  border-radius: 50% !important;
+  background: linear-gradient(145deg, #f4e1d2, #ffffff) !important;
+  border: 1.5px solid rgba(199, 116, 135, 0.45) !important;
+  color: #c77486 !important;
+  box-shadow: 0 8px 20px -14px rgba(94, 58, 77, 0.45);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.trust-icon svg {
+  width: 26px !important;
+  height: 26px !important;
+  overflow: visible;
+}
+.trust-card:hover .trust-icon {
+  transform: translateY(-4px) scale(1.08);
+  box-shadow: 0 14px 28px -14px rgba(94, 58, 77, 0.5);
+  color: #5e3a4d !important;
+}
+.trust-card:hover .trust-icon {
+  animation: trust-pop 0.55s ease;
+}
+@keyframes trust-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.16) rotate(-6deg); }
+  100% { transform: scale(1.06); }
+}
+
+/* globe: slow spin + orbiting dot */
+.trust-icon .ti-ring {
+  stroke-dasharray: 52;
+  animation: ti-draw 2.4s ease infinite alternate;
+}
+.trust-icon .ti-meridian {
+  transform-origin: 12px 12px;
+  animation: ti-spin 6s linear infinite;
+}
+.trust-icon .ti-equator {
+  stroke-dasharray: 16;
+  animation: ti-dash 2.8s ease-in-out infinite;
+}
+.trust-icon .ti-orbit-dot {
+  transform-origin: 12px 12px;
+  animation: ti-orbit 3.2s linear infinite;
+  fill: #c77486;
+  stroke: none;
+}
+
+/* coin bounce + hand lift */
+.trust-icon .ti-coin {
+  animation: ti-bounce 1.6s ease-in-out infinite;
+  transform-origin: 12px 9px;
+}
+.trust-icon .ti-coin-mark {
+  animation: ti-blink 1.6s ease-in-out infinite;
+}
+.trust-icon .ti-hand {
+  animation: ti-wave 2s ease-in-out infinite;
+}
+
+/* return arrows: opposite spin */
+.trust-icon .ti-spin-a {
+  transform-origin: 12px 12px;
+  animation: ti-rotate-cw 3.5s linear infinite;
+}
+.trust-icon .ti-spin-b {
+  transform-origin: 12px 12px;
+  animation: ti-rotate-ccw 3.5s linear infinite;
+}
+
+/* passport: book breathe + stamp punch */
+.trust-icon .ti-book {
+  transform-origin: 12px 12px;
+  animation: ti-breathe 2.8s ease-in-out infinite;
+}
+.trust-icon .ti-stamp {
+  transform-origin: 16px 15px;
+  animation: ti-stamp 2.4s ease-in-out infinite;
+}
+
+@keyframes ti-draw {
+  from { stroke-dashoffset: 52; opacity: 0.5; }
+  to { stroke-dashoffset: 0; opacity: 1; }
+}
+@keyframes ti-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes ti-rotate-cw {
+  to { transform: rotate(360deg); }
+}
+@keyframes ti-rotate-ccw {
+  to { transform: rotate(-360deg); }
+}
+@keyframes ti-dash {
+  0%, 100% { stroke-dashoffset: 0; opacity: 1; }
+  50% { stroke-dashoffset: 8; opacity: 0.55; }
+}
+@keyframes ti-orbit {
+  to { transform: rotate(360deg); }
+}
+@keyframes ti-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+@keyframes ti-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+@keyframes ti-wave {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+@keyframes ti-breathe {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(1.08); }
+}
+@keyframes ti-stamp {
+  0%, 70%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  35% { transform: scale(1.35) rotate(-12deg); opacity: 0.7; }
+  55% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trust-icon *,
+  .trust-icon {
+    animation: none !important;
+  }
+}
