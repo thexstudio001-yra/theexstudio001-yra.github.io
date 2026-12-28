@@ -350,7 +350,7 @@
           if (row.gallery[gi] && row.gallery[gi].src) row.gallery[gi].src = fixSrc(row.gallery[gi].src);
         }
       }
-      if (row.id === 'pash-pure-pashmina-lux') {
+      if (row.id === 'pash-pure-pashmina-lux' || row.id === 'pash-semi-ivory-paisley') {
         var neck =
           '/theexstudio001-yra.github.io/assets/opt/semi-pashmina-ivory-1.jpeg';
         var neckAlt =
