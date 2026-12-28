@@ -335,6 +335,22 @@
       finishHydrate();
       return;
     }
+    function fixProductImages(row) {
+      if (!row) return;
+      function fixSrc(src) {
+        if (typeof src !== 'string' || !src) return src;
+        if (src.indexOf('/assets/img/') === -1) return src;
+        return src
+          .replace('/assets/img/', '/assets/opt/')
+          .replace(/-\d+\.webp$/i, '.jpeg');
+      }
+      if (row.image && row.image.src) row.image.src = fixSrc(row.image.src);
+      if (Array.isArray(row.gallery)) {
+        for (var gi = 0; gi < row.gallery.length; gi++) {
+          if (row.gallery[gi] && row.gallery[gi].src) row.gallery[gi].src = fixSrc(row.gallery[gi].src);
+        }
+      }
+    }
     var jobs = {
       products: request('/products'),
       categories: request('/categories'),
@@ -359,8 +375,12 @@
 
     var catalogChanged = false;
     if (byKey.products.ok && Array.isArray(byKey.products.value) && byKey.products.value.length) {
-      window.KE_PIECES = byKey.products.value;
-      state.products = byKey.products.value;
+      var list = byKey.products.value;
+      for (var pi = 0; pi < list.length; pi++) {
+        fixProductImages(list[pi]);
+      }
+      window.KE_PIECES = list;
+      state.products = list;
       catalogChanged = true;
     }
     if (byKey.categories.ok && Array.isArray(byKey.categories.value) && byKey.categories.value.length) {
