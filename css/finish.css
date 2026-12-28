@@ -584,6 +584,46 @@ input:focus-visible {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
+/* ---------- collection grid images: reliable, neck visible ---------- */
+.product-media-wrap {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4 !important;
+  overflow: hidden;
+  background: var(--surface-2);
+  border-radius: 0;
+}
+.product-media {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto !important;
+  overflow: hidden;
+}
+.product-media img,
+.product-card .product-media img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+  object-fit: cover !important;
+  object-position: center top !important;
+  transform: none !important;
+  zoom: 1 !important;
+}
+.product-card:hover .product-media img {
+  transform: none !important;
+}
+.product-badge {
+  z-index: 2;
+}
+
 /* ---------- hero: words left, full animated image right ---------- */
 .hero--editorial .hero-lower {
   display: grid;
