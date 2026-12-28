@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/theexstudio001-yra.github.io/css/finish.css?v=32">
+  <link rel="stylesheet" href="/theexstudio001-yra.github.io/css/finish.css?v=33">
   <script>
     (function () {
       var BASE = '/theexstudio001-yra.github.io';
@@ -51,6 +51,47 @@
 </head>
 <body>
   <div id="root"></div>
+  <div id="ke-intro" class="ke-intro" aria-hidden="true">
+    <div class="ke-intro-silk ke-intro-silk--l"></div>
+    <div class="ke-intro-silk ke-intro-silk--r"></div>
+    <div class="ke-intro-silk ke-intro-silk--b"></div>
+    <img class="ke-intro-shawl" src="/theexstudio001-yra.github.io/assets/opt/jamawar-stole-red-1.jpeg" alt="" width="1200" height="1600">
+    <div class="ke-intro-petal"></div>
+    <div class="ke-intro-petal ke-intro-petal--2"></div>
+    <div class="ke-intro-petal ke-intro-petal--3"></div>
+    <div class="ke-intro-copy">
+      <p class="ke-intro-kicker">Kashmir Emporium</p>
+      <h1 class="ke-intro-title"><em>Crafts</em> from the Valley</h1>
+      <p class="ke-intro-sub">Pashmina · Carpets · Walnut &amp; Papier-mâché</p>
+      <div class="ke-intro-rule"></div>
+      <p class="ke-intro-place">Chosen at the counter · Spencer Plaza, Chennai</p>
+    </div>
+    <button type="button" class="ke-intro-skip" id="ke-intro-skip">Enter</button>
+  </div>
+  <script>
+    (function () {
+      var el = document.getElementById('ke-intro');
+      if (!el) return;
+      var done = false;
+      function hide() {
+        if (done) return;
+        done = true;
+        el.classList.add('ke-intro--out');
+        setTimeout(function () {
+          if (el.parentNode) el.parentNode.removeChild(el);
+          document.documentElement.classList.remove('ke-intro-lock');
+        }, 900);
+      }
+      document.documentElement.classList.add('ke-intro-lock');
+      var skip = document.getElementById('ke-intro-skip');
+      if (skip) skip.addEventListener('click', hide);
+      el.addEventListener('click', hide);
+      setTimeout(hide, 4200);
+      window.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') hide();
+      });
+    })();
+  </script>
   <script>
     (function () {
       var BASE = '/theexstudio001-yra.github.io';
