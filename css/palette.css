@@ -1,47 +1,49 @@
-/* Quiet-luxury palette — Champagne / Ivory / Taupe / Mocha / Chocolate / Gold.
-   Loaded last: overrides style.css + market.css variables on every page. */
+/* Plum Velvet / Rosewood / Vanilla Cream / Sage Leaf / Lavender Sky.
+   Loaded after style.css + market.css; finish.css still wins where both set vars. */
 
 :root {
-  /* style.css set */
-  --bone: #f4efe7 !important;
-  --paper: #f4efe7 !important;
-  --sand: #d8c5a5 !important;
-  --ink: #4a3428 !important;
-  --ink-2: #7e675a !important;
-  --muted: #a99482 !important;
-  --accent: #7e675a !important;
-  --accent-2: #4a3428 !important;
-  --line: #e5dacb !important;
-  --line-light: rgba(216, 197, 165, 0.45) !important;
-  --error: #8a4a32 !important;
+  --bone: #f4e1d2 !important;
+  --paper: #f4e1d2 !important;
+  --sand: #a7b0d6 !important;
+  --ink: #5e3a4d !important;
+  --ink-2: #5e3a4d !important;
+  --muted: #c77486 !important;
+  --accent: #c77486 !important;
+  --accent-2: #a8b89a !important;
+  --accent-3: #a7b0d6 !important;
+  --line: rgba(94, 58, 77, 0.18) !important;
+  --line-light: rgba(167, 176, 214, 0.45) !important;
+  --error: #5e3a4d !important;
 
-  /* market.css set */
-  --surface: #fffdf9 !important;
-  --surface-2: #f4efe7 !important;
-  --surface-3: #ece2d3 !important;
-  --line-strong: #d8c5a5 !important;
-  --accent-soft: #f7efe4 !important;
-  --saffron: #a68b5b !important;
-  --crimson: #7e675a !important;
+  --surface: #f4e1d2 !important;
+  --surface-2: #f4e1d2 !important;
+  --surface-3: #a7b0d6 !important;
+  --line-strong: #c77486 !important;
+  --accent-soft: #f4e1d2 !important;
+  --saffron: #a7b0d6 !important;
+  --crimson: #c77486 !important;
+  --plum: #5e3a4d !important;
+  --rosewood: #c77486 !important;
+  --vanilla: #f4e1d2 !important;
+  --sage: #a8b89a !important;
+  --lavender: #a7b0d6 !important;
 }
 
-/* direct light-theme base so the page never falls back to old maroon/beige */
 html,
 body {
-  background: #f4efe7 !important;
-  color: #4a3428 !important;
+  background: #f4e1d2 !important;
+  color: #5e3a4d !important;
 }
 
-/* hardcoded maroon accents elsewhere in the CSS */
 .order-warning,
 .order-status-banner,
 .checkout-status.is-error {
-  color: #7e675a;
-  background: #f7efe4;
+  color: #5e3a4d;
+  background: #f4e1d2;
 }
 .visit-map-box-head {
-  background: #4a3428;
-  color: #f4efe7;
+  background: #5e3a4d;
+  color: #f4e1d2;
 }
-.visit-map-box-pin { color: #7e675a; }
-.visit-map-box { border-color: rgba(126, 103, 90, 0.25); }
+.visit-map-box-pin { color: #c77486; }
+.visit-map-box { border-color: rgba(94, 58, 77, 0.25); }
