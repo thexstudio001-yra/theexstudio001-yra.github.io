@@ -719,7 +719,7 @@ input:focus-visible {
   border: 1px dashed rgba(167, 176, 214, 0.5);
   pointer-events: none;
 }
-.hero--editorial .hero-plate img {
+.hero--editorial .hero-plate > img {
   width: 100% !important;
   height: 100% !important;
   min-height: 0;
@@ -745,7 +745,7 @@ input:focus-visible {
   to { transform: scale(1.04); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero--editorial .hero-plate img { animation: none; }
+  .hero--editorial .hero-plate > img { animation: none; }
 }
 @media (max-width: 860px) {
   .hero--editorial .hero-lower {
@@ -764,7 +764,7 @@ input:focus-visible {
     margin: 4px auto 8px;
     order: -1;
   }
-  .hero--editorial .hero-plate img {
+  .hero--editorial .hero-plate > img {
     min-height: 0;
     max-height: none;
     aspect-ratio: 1 !important;
@@ -1457,17 +1457,17 @@ main .passport-grid {
   zoom: 1 !important;
   display: block;
 }
-.hero-stack-card:nth-child(1) { animation-delay: 0s !important; z-index: 4; }
+.hero-stack-card:nth-child(1) { animation-delay: 0s !important; z-index: 4; opacity: 1; }
 .hero-stack-card:nth-child(2) { animation-delay: -12s !important; z-index: 3; }
 .hero-stack-card:nth-child(3) { animation-delay: -8s !important; z-index: 2; }
 .hero-stack-card:nth-child(4) { animation-delay: -4s !important; z-index: 1; }
 
 @keyframes hero-card-swipe {
   0% {
-    opacity: 0;
-    transform: translate3d(115%, -4%, 0) rotate(12deg) scale(0.94);
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
   }
-  4% {
+  22% {
     opacity: 1;
     transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
   }
