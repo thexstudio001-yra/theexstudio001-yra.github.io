@@ -1110,54 +1110,59 @@ ol {
   }
 }
 
-/* ---------- 9. about / story / journal: zoom out, show full frame ---------- */
+/* ---------- 9. about page only: zoom out, full frame ---------- */
 .about-wide img,
 .about-counter-media img,
-.story-card-media img,
-.passport-media img,
-.journal-media img,
-.journal-feature-media img,
-.contact-wide img,
-.article-hero img,
-.about-team-card img {
+.about-team-card img,
+.about-intro img,
+.about-values img,
+main .about-hero img,
+main .about-section img {
   object-fit: contain !important;
   object-position: center center !important;
   transform: none !important;
+  transition: none !important;
   zoom: 1 !important;
   width: 100% !important;
   height: 100% !important;
   max-height: none !important;
+  min-height: 0 !important;
   background: #f4e1d2;
-  padding: clamp(6px, 1vw, 14px);
+  padding: clamp(8px, 1.2vw, 18px);
   box-sizing: border-box;
 }
-.about-wide {
-  overflow: hidden;
+.about-wide,
+.about-counter-media,
+.about-team-media,
+main .about-hero,
+main .about-section figure,
+main .about-section .media,
+main .about-section [class*="media"] {
   background: #f4e1d2;
+  overflow: hidden;
   border-radius: 4px;
 }
 .about-wide img {
-  aspect-ratio: 16 / 9 !important;
-  min-height: 0 !important;
+  aspect-ratio: 16 / 10 !important;
 }
-.about-counter-media,
-.story-card-media,
-.passport-media,
-.journal-media,
-.journal-feature-media {
-  background: #f4e1d2;
-}
-.about-counter-media img,
-.story-card-media img {
+.about-counter-media img {
   aspect-ratio: 4 / 3 !important;
 }
 .about-wide:hover img,
-.about-counter-media:hover img,
-.story-card:hover .story-card-media img {
+.about-counter-media:hover img {
   transform: none !important;
+}
+main .about-hero img,
+main .about-section img {
+  aspect-ratio: auto !important;
+  max-height: min(52vh, 480px) !important;
 }
 @media (max-width: 860px) {
   .about-wide img {
     aspect-ratio: 4 / 3 !important;
+  }
+  main .about-hero img,
+  main .about-section img {
+    max-height: 40vh !important;
   }
 }
