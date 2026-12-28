@@ -225,6 +225,37 @@ h1, h2, h3, h4 {
 .section-head { gap: 6px; margin-bottom: clamp(22px, 3vw, 36px); }
 .section-head h2 { font-size: clamp(26px, 3vw, 38px); }
 .quote-band { padding-block: clamp(36px, 5vw, 64px); }
+.quote-band {
+  background: #171717 !important;
+  color: #ffffff !important;
+  border: none;
+}
+.quote-band blockquote {
+  color: #ffffff !important;
+  text-shadow: none;
+}
+.quote-band blockquote::before {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 3px;
+  margin-bottom: 18px;
+  background: linear-gradient(90deg, #e99487, #85ced1);
+  border-radius: 2px;
+}
+.quote-band-foot {
+  border-top-color: rgba(133, 206, 209, 0.35) !important;
+}
+.quote-band-foot span {
+  color: #85ced1 !important;
+  font-weight: 600;
+}
+.quote-band .text-link {
+  color: #e99487 !important;
+}
+.quote-band .text-link:hover {
+  color: #ffffff !important;
+}
 .trust-band { padding-block: clamp(28px, 4vw, 44px); }
 .edit-band { padding: clamp(28px, 4vw, 48px) clamp(22px, 3.5vw, 48px); }
 .site-footer { margin-top: clamp(32px, 5vw, 56px); }
@@ -343,7 +374,7 @@ h1, h2, h3, h4 {
   border-radius: 50%;
   transition: border-color 0.3s var(--ease);
 }
-.quote-band blockquote { color: var(--ink-2); }
+.quote-band blockquote { color: #ffffff !important; }
 .edit-band {
   background: linear-gradient(120deg, #85ced1 0%, #a8dcd9 40%, #e99487 100%);
   border-radius: 4px;
