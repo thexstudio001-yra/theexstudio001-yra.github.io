@@ -350,6 +350,19 @@
           if (row.gallery[gi] && row.gallery[gi].src) row.gallery[gi].src = fixSrc(row.gallery[gi].src);
         }
       }
+      if (row.id === 'pash-pure-pashmina-lux') {
+        var neck =
+          '/theexstudio001-yra.github.io/assets/opt/semi-pashmina-ivory-1.jpeg';
+        var neckAlt =
+          'Ivory paisley shawl full view on mannequin, neck and shoulders visible.';
+        row.image = { src: neck, alt: neckAlt };
+        if (!Array.isArray(row.gallery)) row.gallery = [];
+        row.gallery = [{ src: neck, alt: neckAlt }].concat(
+          row.gallery.filter(function (g) {
+            return g && g.src && g.src !== neck;
+          })
+        );
+      }
     }
     var jobs = {
       products: request('/products'),
