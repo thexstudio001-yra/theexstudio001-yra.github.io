@@ -1,5 +1,5 @@
 /* ============================================================
-   LUXURY FINISH â€” header, spacing, photo alignment, simple
+   LUXURY FINISH Ã¢â‚¬â€ header, spacing, photo alignment, simple
    buttons/icons, refined palette + typography. Loaded last.
    ============================================================ */
 
@@ -590,7 +590,7 @@ input:focus-visible {
   height: 100%;
 }
 
-/* product detail â€” full frame, no zoom, same as grid photos */
+/* product detail Ã¢â‚¬â€ full frame, no zoom, same as grid photos */
 .product-main {
   aspect-ratio: 3 / 4 !important;
   min-height: 0 !important;
@@ -1297,3 +1297,64 @@ main .about-section img {
   }
 }
 
+
+/* ---------- 12. trust strip: always horizontal ---------- */
+.trust-grid,
+main .trust-grid {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: stretch !important;
+  gap: 0 !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #c77486 #f4e1d2;
+}
+.trust-grid::-webkit-scrollbar {
+  height: 5px;
+}
+.trust-grid::-webkit-scrollbar-thumb {
+  background: #c77486;
+  border-radius: 4px;
+}
+.trust-card,
+main .trust-card {
+  flex: 1 1 0 !important;
+  min-width: clamp(180px, 22vw, 240px) !important;
+  max-width: none !important;
+  border-right: 1px solid var(--line) !important;
+  border-top: none !important;
+  padding: 14px 16px !important;
+  margin: 0 !important;
+}
+.trust-card:last-child {
+  border-right: 0 !important;
+}
+.trust-card:not(:first-child) {
+  padding-left: 16px !important;
+}
+.trust-card:nth-child(n) {
+  border-top: none !important;
+  padding-top: 14px !important;
+}
+.trust-icon {
+  width: 44px !important;
+  height: 44px !important;
+}
+.trust-card h3 {
+  font-size: 12.5px !important;
+}
+.trust-card p {
+  font-size: 11px !important;
+  margin-top: 2px !important;
+}
+@media (max-width: 860px) {
+  .trust-card,
+  main .trust-card {
+    flex: 0 0 auto !important;
+    min-width: min(78vw, 260px) !important;
+    border-right: 1px solid var(--line) !important;
+    border-top: none !important;
+  }
+}
