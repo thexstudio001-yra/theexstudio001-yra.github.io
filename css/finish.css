@@ -244,7 +244,7 @@ h1, h2, h3, h4 {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: center top;
 }
 .product-card {
   display: flex;
@@ -266,7 +266,7 @@ h1, h2, h3, h4 {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: center top;
 }
 .journal-media {
   aspect-ratio: 4 / 3;
@@ -277,7 +277,7 @@ h1, h2, h3, h4 {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: center top;
 }
 .journal-card {
   display: flex;
@@ -291,7 +291,7 @@ h1, h2, h3, h4 {
 .review-media img,
 .visit-map-box img {
   object-fit: cover;
-  object-position: center;
+  object-position: center top;
 }
 .hero-plate {
   background: var(--surface);
@@ -501,7 +501,7 @@ input:focus-visible {
   transition: none !important;
   zoom: 1 !important;
   object-fit: cover !important;
-  object-position: center !important;
+  object-position: center top !important;
   display: block;
   width: 100%;
   height: 100%;
@@ -563,7 +563,7 @@ input:focus-visible {
   width: 100% !important;
   height: 100% !important;
   object-fit: cover !important;
-  object-position: center !important;
+  object-position: center top !important;
   transform: none !important;
   transition: none !important;
   zoom: 1 !important;
@@ -576,7 +576,7 @@ input:focus-visible {
   width: 100% !important;
   height: 100% !important;
   object-fit: cover !important;
-  object-position: center !important;
+  object-position: center top !important;
   transform: none !important;
   zoom: 1 !important;
 }
