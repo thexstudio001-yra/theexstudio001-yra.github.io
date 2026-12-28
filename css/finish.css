@@ -3,22 +3,22 @@
    buttons/icons, refined palette + typography. Loaded last.
    ============================================================ */
 
-/* ---------- 5. palette + typography (Plum / Rosewood / Vanilla / Sage / Lavender) ---------- */
+/* ---------- 5. palette + typography (soft luxury: plum ink, rosewood CTAs) ---------- */
 :root {
-  --bone: #f4e1d2 !important;
-  --paper: #f4e1d2 !important;
-  --sand: #a7b0d6 !important;
+  --bone: #ffffff !important;
+  --paper: #fbf8f5 !important;
+  --sand: #f4e1d2 !important;
   --ink: #5e3a4d !important;
   --ink-2: #5e3a4d !important;
-  --muted: #c77486 !important;
+  --muted: #8a6a78 !important;
   --accent: #c77486 !important;
   --accent-2: #a8b89a !important;
   --accent-3: #a7b0d6 !important;
   --accent-soft: #f4e1d2 !important;
-  --line: rgba(94, 58, 77, 0.18) !important;
-  --line-light: rgba(167, 176, 214, 0.45) !important;
-  --line-strong: #c77486 !important;
-  --error: #5e3a4d !important;
+  --line: rgba(94, 58, 77, 0.14) !important;
+  --line-light: rgba(167, 176, 214, 0.4) !important;
+  --line-strong: rgba(94, 58, 77, 0.28) !important;
+  --error: #c77486 !important;
   --saffron: #a7b0d6 !important;
   --crimson: #c77486 !important;
   --plum: #5e3a4d !important;
@@ -26,9 +26,9 @@
   --vanilla: #f4e1d2 !important;
   --sage: #a8b89a !important;
   --lavender: #a7b0d6 !important;
-  --surface: #f4e1d2 !important;
-  --surface-2: #f4e1d2 !important;
-  --surface-3: #a7b0d6 !important;
+  --surface: #ffffff !important;
+  --surface-2: #fbf8f5 !important;
+  --surface-3: #f4e1d2 !important;
   --display: "Playfair Display", Georgia, "Times New Roman", serif !important;
   --body: "Outfit", "Segoe UI", system-ui, sans-serif !important;
 }
@@ -36,7 +36,7 @@
 html { scroll-behavior: smooth; }
 html,
 body {
-  background: #f4e1d2 !important;
+  background: #fbf8f5 !important;
   color: #5e3a4d !important;
 }
 body {
@@ -382,7 +382,7 @@ h1, h2, h3, h4 {
 }
 .quote-band blockquote { color: #ffffff !important; }
 .edit-band {
-  background: linear-gradient(120deg, #a7b0d6 0%, #a8b89a 45%, #c77486 100%);
+  background: linear-gradient(120deg, #f4e1d2 0%, #a8b89a 50%, #a7b0d6 100%);
   border-radius: 4px;
 }
 .edit-band::before { border-radius: 2px; border-color: rgba(94, 58, 77, 0.15); }

@@ -1,24 +1,23 @@
-/* Plum Velvet / Rosewood / Vanilla Cream / Sage Leaf / Lavender Sky.
-   Loaded after style.css + market.css; finish.css still wins where both set vars. */
+/* Soft luxury: near-white bg, plum ink, rosewood CTAs, sage/lavender accents only. */
 
 :root {
-  --bone: #f4e1d2 !important;
-  --paper: #f4e1d2 !important;
-  --sand: #a7b0d6 !important;
+  --bone: #ffffff !important;
+  --paper: #fbf8f5 !important;
+  --sand: #f4e1d2 !important;
   --ink: #5e3a4d !important;
   --ink-2: #5e3a4d !important;
-  --muted: #c77486 !important;
+  --muted: #8a6a78 !important;
   --accent: #c77486 !important;
   --accent-2: #a8b89a !important;
   --accent-3: #a7b0d6 !important;
-  --line: rgba(94, 58, 77, 0.18) !important;
-  --line-light: rgba(167, 176, 214, 0.45) !important;
-  --error: #5e3a4d !important;
+  --line: rgba(94, 58, 77, 0.14) !important;
+  --line-light: rgba(167, 176, 214, 0.4) !important;
+  --error: #c77486 !important;
 
-  --surface: #f4e1d2 !important;
-  --surface-2: #f4e1d2 !important;
-  --surface-3: #a7b0d6 !important;
-  --line-strong: #c77486 !important;
+  --surface: #ffffff !important;
+  --surface-2: #fbf8f5 !important;
+  --surface-3: #f4e1d2 !important;
+  --line-strong: rgba(94, 58, 77, 0.28) !important;
   --accent-soft: #f4e1d2 !important;
   --saffron: #a7b0d6 !important;
   --crimson: #c77486 !important;
@@ -31,7 +30,7 @@
 
 html,
 body {
-  background: #f4e1d2 !important;
+  background: #fbf8f5 !important;
   color: #5e3a4d !important;
 }
 
