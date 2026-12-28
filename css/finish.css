@@ -1420,93 +1420,84 @@ main .passport-grid {
     order: 2 !important;
   }
 }
-/* ---------- 14. hero: swipe card stack (pin-style) ---------- */
+/* ---------- 14. hero: 4 full images, fast stack swipe ---------- */
 .hero-plate {
   overflow: visible !important;
 }
 .hero-stack {
   position: relative;
-  width: 100%;
-  height: 100%;
-  min-height: 420px;
-  aspect-ratio: 1;
-  border-radius: 50%;
+  width: min(100%, 520px);
+  height: auto;
+  aspect-ratio: 3 / 4;
+  border-radius: 16px;
   overflow: hidden;
   background: #f4e1d2;
   isolation: isolate;
+  margin: 0 auto;
 }
 .hero-stack-card,
 .hero--editorial .hero-plate .hero-stack-card {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 86% !important;
-  height: 86% !important;
-  max-height: none !important;
+  inset: 0 !important;
+  left: 0 !important;
+  top: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
   min-height: 0 !important;
-  aspect-ratio: auto !important;
-  object-fit: cover !important;
-  object-position: center top !important;
-  border-radius: 18px !important;
-  border: 3px solid #fff !important;
-  box-shadow: 0 16px 40px -22px rgba(94, 58, 77, 0.55) !important;
-  padding: 0 !important;
-  background: #f4e1d2;
-  transform-origin: center center;
-  animation: hero-card-swipe 8s cubic-bezier(0.45, 0, 0.25, 1) infinite !important;
-  will-change: transform, opacity;
+  margin: 0 !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  border-radius: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 8px !important;
+  box-sizing: border-box !important;
+  background: #f4e1d2 !important;
+  transform: none !important;
+  opacity: 1;
+  animation: hero-full-swipe 6s linear infinite !important;
   zoom: 1 !important;
   display: block;
-  opacity: 1;
+  z-index: 1;
 }
-/* stack order: card1 front, others peek behind */
-.hero-stack-card:nth-child(1) {
-  animation-delay: 0s !important;
-  z-index: 40;
-  transform: translate(-50%, -50%) scale(1) rotate(0deg);
-}
-.hero-stack-card:nth-child(2) {
-  animation-delay: -6s !important;
-  z-index: 30;
-  transform: translate(-50%, -48%) scale(0.94) rotate(3deg);
-}
-.hero-stack-card:nth-child(3) {
-  animation-delay: -4s !important;
-  z-index: 20;
-  transform: translate(-50%, -46%) scale(0.88) rotate(-3deg);
-}
-.hero-stack-card:nth-child(4) {
-  animation-delay: -2s !important;
-  z-index: 10;
-  transform: translate(-50%, -44%) scale(0.82) rotate(4deg);
-}
+.hero-stack-card:nth-child(1) { animation-delay: 0s !important; z-index: 4; }
+.hero-stack-card:nth-child(2) { animation-delay: -4.5s !important; z-index: 3; }
+.hero-stack-card:nth-child(3) { animation-delay: -3s !important; z-index: 2; }
+.hero-stack-card:nth-child(4) { animation-delay: -1.5s !important; z-index: 1; }
 
-/* 8s cycle, fast swipe; 4 cards staggered 2s */
-@keyframes hero-card-swipe {
+/* 6s cycle: full image 0-22%, swipe out 22-30%, hidden till loop */
+@keyframes hero-full-swipe {
   0% {
     opacity: 1;
-    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+    transform: translateX(0) scale(1);
   }
-  18% {
+  22% {
     opacity: 1;
-    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+    transform: translateX(0) scale(1);
   }
-  28% {
+  30% {
     opacity: 0;
-    transform: translate(-160%, -40%) scale(0.9) rotate(-22deg);
+    transform: translateX(-110%) scale(0.96);
   }
-  28.1% {
+  30.01% {
     opacity: 0;
-    transform: translate(-50%, -44%) scale(0.82) rotate(4deg);
+    transform: translateX(110%) scale(0.96);
   }
-  36% {
+  38% {
     opacity: 1;
-    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+    transform: translateX(0) scale(1);
   }
   100% {
     opacity: 1;
-    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+    transform: translateX(0) scale(1);
   }
+}
+
+/* ensure at least one always fully visible */
+.hero-stack-card:nth-child(1) {
+  opacity: 1;
 }
 
 .hero--editorial .hero-plate::before,
@@ -1514,24 +1505,24 @@ main .passport-grid {
   z-index: 50;
   pointer-events: none;
 }
+.hero--editorial .hero-plate > img {
+  display: none !important;
+}
 
 @media (prefers-reduced-motion: reduce) {
   .hero-stack-card {
     animation: none !important;
-  }
-  .hero-stack-card:nth-child(n+2) {
     opacity: 0 !important;
+    transform: none !important;
+  }
+  .hero-stack-card:first-child {
+    opacity: 1 !important;
   }
 }
 
 @media (max-width: 860px) {
   .hero-stack {
-    min-height: 0;
-    width: 100%;
-    aspect-ratio: 1;
-  }
-  .hero-stack-card {
-    width: 90% !important;
-    height: 90% !important;
+    width: min(88vw, 360px);
+    aspect-ratio: 3 / 4;
   }
 }
