@@ -771,14 +771,14 @@ input:focus-visible {
   }
 }
 
-/* ---------- 7. spacing: comfortable gaps (not zero, not airy) ---------- */
+/* ---------- 7. compact spacing (no airy gaps) ---------- */
 :root {
-  --section: clamp(32px, 4vw, 52px) !important;
-  --grid-gap: clamp(14px, 1.8vw, 24px) !important;
-  --space: 16px !important;
+  --section: clamp(22px, 3vw, 36px) !important;
+  --grid-gap: clamp(10px, 1.2vw, 16px) !important;
+  --space: 12px !important;
 }
 .wrap {
-  padding-inline: clamp(16px, 3vw, 32px) !important;
+  padding-inline: clamp(14px, 3vw, 28px) !important;
   max-width: 1240px !important;
 }
 main,
@@ -788,11 +788,11 @@ main,
 .section,
 .section--tight,
 .section--white {
-  padding-block: clamp(32px, 4vw, 52px) !important;
+  padding-block: clamp(22px, 3vw, 36px) !important;
 }
 .section-head {
-  margin-bottom: clamp(16px, 2vw, 28px) !important;
-  gap: 6px !important;
+  margin-bottom: clamp(10px, 1.5vw, 16px) !important;
+  gap: 4px !important;
 }
 .hero,
 .hero-grid,
@@ -811,7 +811,7 @@ main,
   padding: 8px 14px !important;
 }
 .product-grid {
-  gap: clamp(12px, 1.6vw, 22px) !important;
+  gap: clamp(8px, 1.2vw, 14px) !important;
 }
 .product-card {
   margin: 0 !important;
@@ -823,33 +823,33 @@ main,
 .product-card-body,
 .product-card-info,
 .category-info {
-  padding: 10px 12px 12px !important;
-  gap: 4px !important;
+  padding: 8px 10px 10px !important;
+  gap: 2px !important;
 }
 .quote-band {
-  padding-block: clamp(32px, 4vw, 48px) !important;
-  margin-top: clamp(24px, 3vw, 40px) !important;
+  padding-block: clamp(22px, 3vw, 36px) !important;
+  margin-top: clamp(16px, 2vw, 28px) !important;
 }
 .trust-band {
-  padding-block: clamp(24px, 3vw, 40px) !important;
+  padding-block: clamp(16px, 2.5vw, 28px) !important;
 }
 .edit-band {
-  padding: clamp(24px, 3vw, 40px) !important;
+  padding: clamp(16px, 2.5vw, 28px) !important;
 }
 .site-footer {
-  margin-top: clamp(24px, 3vw, 40px) !important;
-  padding-block: clamp(32px, 4vw, 48px) 20px !important;
+  margin-top: clamp(16px, 2vw, 28px) !important;
+  padding-block: clamp(24px, 3vw, 36px) 16px !important;
 }
 .footer-top,
 .footer-bottom {
-  gap: clamp(16px, 2vw, 28px) !important;
+  gap: clamp(12px, 2vw, 20px) !important;
 }
 .filters,
 .collection-head,
 .collection-toolbar {
-  margin-bottom: clamp(14px, 2vw, 22px) !important;
-  gap: 10px !important;
-  padding-block: 10px !important;
+  margin-bottom: clamp(8px, 1.2vw, 14px) !important;
+  gap: 8px !important;
+  padding-block: 8px !important;
 }
 .site-header,
 .header-main,
@@ -938,7 +938,7 @@ main > * + * {
   }
 }
 
-/* ---------- 8. page rhythm: keep gaps on every page ---------- */
+/* ---------- 8. kill remaining scroll gaps on every page ---------- */
 main,
 #main,
 .app-root,
@@ -985,23 +985,21 @@ main .page-hero,
 main .page-head {
   margin-top: 0 !important;
   margin-bottom: 0 !important;
-  padding-top: clamp(28px, 3.5vw, 48px) !important;
-  padding-bottom: clamp(28px, 3.5vw, 48px) !important;
+  padding-top: clamp(14px, 2vw, 22px) !important;
+  padding-bottom: clamp(14px, 2vw, 22px) !important;
 }
 main section + section,
 main .section + .section,
-main .band + .band {
-  margin-top: clamp(8px, 1.2vw, 16px) !important;
-}
+main .band + .band,
 main .wrap > * + * {
-  margin-top: clamp(12px, 1.6vw, 22px) !important;
+  margin-top: 0 !important;
 }
 main h1,
 main h2,
 main h3,
 main h4 {
   margin-top: 0 !important;
-  margin-bottom: 10px !important;
+  margin-bottom: 8px !important;
 }
 main h1 + *,
 main h2 + *,
@@ -1010,14 +1008,14 @@ main .section-head + * {
 }
 main p {
   margin-top: 0 !important;
-  margin-bottom: 10px !important;
+  margin-bottom: 8px !important;
 }
 main .section-head,
 main .page-head,
 main .collection-toolbar,
 main .filters {
-  margin-bottom: 16px !important;
-  padding-bottom: 8px !important;
+  margin-bottom: 8px !important;
+  padding-bottom: 6px !important;
 }
 main .hero-display,
 main .hero-lede,
@@ -1034,31 +1032,32 @@ main .values-grid,
 main .journal-grid,
 main .blog-grid,
 main .related .product-grid {
-  gap: clamp(14px, 1.8vw, 24px) !important;
+  gap: clamp(8px, 1.2vw, 14px) !important;
 }
 main footer,
 main .site-footer {
-  margin-top: clamp(20px, 3vw, 36px) !important;
-  padding-top: clamp(28px, 3.5vw, 44px) !important;
-  padding-bottom: 18px !important;
+  margin-top: 12px !important;
+  padding-top: clamp(18px, 2.5vw, 28px) !important;
+  padding-bottom: 12px !important;
 }
 main .footer-top {
-  gap: clamp(16px, 2vw, 28px) !important;
-  margin-bottom: 18px !important;
+  gap: clamp(10px, 1.5vw, 18px) !important;
+  margin-bottom: 12px !important;
 }
 main .footer-bottom {
-  margin-top: 14px !important;
-  padding-top: 14px !important;
+  margin-top: 8px !important;
+  padding-top: 10px !important;
 }
+/* stack children: collapse dead space between blocks */
 main .stack > * + *,
 main .flow > * + *,
 main [class*="stack"] > * + * {
-  margin-top: 12px !important;
+  margin-top: 8px !important;
 }
 main .wrap {
   display: flex;
   flex-direction: column;
-  gap: clamp(14px, 1.8vw, 24px) !important;
+  gap: 10px !important;
 }
 main .wrap > section,
 main .wrap > .section,
@@ -1075,14 +1074,16 @@ main .wrap > .journal-grid {
   margin-top: 0 !important;
   margin-bottom: 0 !important;
 }
+/* header + top bars */
 .site-header,
 .header-main,
 .header,
 .announcement,
 .category-nav {
-  padding-block: 6px !important;
+  padding-block: 4px !important;
   margin: 0 !important;
 }
+/* images / cards already tight */
 img {
   margin: 0;
 }
@@ -1091,83 +1092,44 @@ figure {
 }
 ul,
 ol {
-  margin-top: 6px !important;
-  margin-bottom: 6px !important;
+  margin-top: 4px !important;
+  margin-bottom: 4px !important;
 }
 @media (max-width: 860px) {
   main .wrap {
-    gap: 14px !important;
+    gap: 8px !important;
   }
   main section,
   main .section {
-    padding-top: 22px !important;
-    padding-bottom: 22px !important;
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
   }
   main footer,
   main .site-footer {
-    margin-top: 16px !important;
+    margin-top: 8px !important;
   }
 }
 
-/* ---------- 9. all images: zoom out, full frame visible ---------- */
-.product-media img,
-.product-media-wrap img,
-.product-card img,
-.product-main img,
-.product-thumb img,
-.category-media img,
-.category-card img,
-.journal-media img,
-.journal-card img,
-.journal-feature-media img,
-.story-card-media img,
-.about-counter-media img,
+/* ---------- 9. about / story / journal: zoom out, show full frame ---------- */
 .about-wide img,
+.about-counter-media img,
+.story-card-media img,
 .passport-media img,
-.visit-media img,
+.journal-media img,
+.journal-feature-media img,
 .contact-wide img,
 .article-hero img,
-.article figure img,
-.about-team-card img,
-.detail-thumb img,
-.summary-item img,
-.cart-item img,
-.review-media img {
+.about-team-card img {
   object-fit: contain !important;
   object-position: center center !important;
   transform: none !important;
-  transition: none !important;
   zoom: 1 !important;
   width: 100% !important;
   height: 100% !important;
   max-height: none !important;
   background: #f4e1d2;
-  padding: clamp(6px, 1vw, 16px);
+  padding: clamp(6px, 1vw, 14px);
   box-sizing: border-box;
-}
-.product-media,
-.product-media-wrap,
-.product-card .product-media,
-.category-media,
-.journal-media,
-.story-card-media,
-.journal-feature-media,
-.about-counter-media,
-.passport-media,
-.visit-media,
-.article-hero,
-.product-main,
-.detail-thumb {
-  background: #f4e1d2;
-  overflow: hidden;
-}
-.product-media img:hover,
-.category-media img:hover,
-.journal-media img:hover,
-.story-card-media img:hover,
-.about-counter-media:hover img,
-.product-card:hover .product-media img {
-  transform: none !important;
 }
 .about-wide {
   overflow: hidden;
@@ -1177,6 +1139,22 @@ ol {
 .about-wide img {
   aspect-ratio: 16 / 9 !important;
   min-height: 0 !important;
+}
+.about-counter-media,
+.story-card-media,
+.passport-media,
+.journal-media,
+.journal-feature-media {
+  background: #f4e1d2;
+}
+.about-counter-media img,
+.story-card-media img {
+  aspect-ratio: 4 / 3 !important;
+}
+.about-wide:hover img,
+.about-counter-media:hover img,
+.story-card:hover .story-card-media img {
+  transform: none !important;
 }
 @media (max-width: 860px) {
   .about-wide img {
