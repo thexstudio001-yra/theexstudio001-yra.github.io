@@ -931,3 +931,175 @@ main > * + * {
     padding-block: 20px 12px !important;
   }
 }
+
+/* ---------- 8. kill remaining scroll gaps on every page ---------- */
+main,
+#main,
+.app-root,
+.page {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+main section,
+main .section,
+main .section--tight,
+main .section--white,
+main .band,
+main .hero,
+main .hero--editorial,
+main .quote-band,
+main .trust-band,
+main .edit-band,
+main .cta-band,
+main .newsletter,
+main .promo,
+main .shop-by-craft,
+main .craft-section,
+main .featured,
+main .new-in,
+main .bestsellers,
+main .category-section,
+main .story,
+main .values,
+main .visit,
+main .contact,
+main .about-hero,
+main .about-section,
+main .journal,
+main .journal-feature,
+main .collection-main,
+main .collection-head,
+main .product-page,
+main .product-detail,
+main .cart-page,
+main .wishlist-page,
+main .search-page,
+main .account-page,
+main .page-hero,
+main .page-head {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  padding-top: clamp(14px, 2vw, 22px) !important;
+  padding-bottom: clamp(14px, 2vw, 22px) !important;
+}
+main section + section,
+main .section + .section,
+main .band + .band,
+main .wrap > * + * {
+  margin-top: 0 !important;
+}
+main h1,
+main h2,
+main h3,
+main h4 {
+  margin-top: 0 !important;
+  margin-bottom: 8px !important;
+}
+main h1 + *,
+main h2 + *,
+main .section-head + * {
+  margin-top: 0 !important;
+}
+main p {
+  margin-top: 0 !important;
+  margin-bottom: 8px !important;
+}
+main .section-head,
+main .page-head,
+main .collection-toolbar,
+main .filters {
+  margin-bottom: 8px !important;
+  padding-bottom: 6px !important;
+}
+main .hero-display,
+main .hero-lede,
+main .hero-intro,
+main .hero-index,
+main .hero-copy {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+main .category-grid,
+main .craft-grid,
+main .story-grid,
+main .values-grid,
+main .journal-grid,
+main .blog-grid,
+main .related .product-grid {
+  gap: clamp(8px, 1.2vw, 14px) !important;
+}
+main footer,
+main .site-footer {
+  margin-top: 12px !important;
+  padding-top: clamp(18px, 2.5vw, 28px) !important;
+  padding-bottom: 12px !important;
+}
+main .footer-top {
+  gap: clamp(10px, 1.5vw, 18px) !important;
+  margin-bottom: 12px !important;
+}
+main .footer-bottom {
+  margin-top: 8px !important;
+  padding-top: 10px !important;
+}
+/* stack children: collapse dead space between blocks */
+main .stack > * + *,
+main .flow > * + *,
+main [class*="stack"] > * + * {
+  margin-top: 8px !important;
+}
+main .wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px !important;
+}
+main .wrap > section,
+main .wrap > .section,
+main .wrap > .band,
+main .wrap > .hero,
+main .wrap > header,
+main .wrap > .section-head,
+main .wrap > .page-head,
+main .wrap > .collection-toolbar,
+main .wrap > .filters,
+main .wrap > .product-grid,
+main .wrap > .category-grid,
+main .wrap > .journal-grid {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+/* header + top bars */
+.site-header,
+.header-main,
+.header,
+.announcement,
+.category-nav {
+  padding-block: 4px !important;
+  margin: 0 !important;
+}
+/* images / cards already tight */
+img {
+  margin: 0;
+}
+figure {
+  margin: 0;
+}
+ul,
+ol {
+  margin-top: 4px !important;
+  margin-bottom: 4px !important;
+}
+@media (max-width: 860px) {
+  main .wrap {
+    gap: 8px !important;
+  }
+  main section,
+  main .section {
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+  }
+  main footer,
+  main .site-footer {
+    margin-top: 8px !important;
+  }
+}
