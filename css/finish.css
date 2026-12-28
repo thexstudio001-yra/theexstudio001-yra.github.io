@@ -1,5 +1,5 @@
 /* ============================================================
-   LUXURY FINISH — header, spacing, photo alignment, simple
+   LUXURY FINISH â€” header, spacing, photo alignment, simple
    buttons/icons, refined palette + typography. Loaded last.
    ============================================================ */
 
@@ -590,7 +590,7 @@ input:focus-visible {
   height: 100%;
 }
 
-/* product detail — full frame, no zoom, same as grid photos */
+/* product detail â€” full frame, no zoom, same as grid photos */
 .product-main {
   aspect-ratio: 3 / 4 !important;
   min-height: 0 !important;
@@ -1297,110 +1297,3 @@ main .about-section img {
   }
 }
 
-/* ---------- 11. category row: horizontal scroll ---------- */
-.category-grid,
-main .category-grid {
-  display: flex !important;
-  flex-direction: row !important;
-  flex-wrap: nowrap !important;
-  align-items: stretch !important;
-  overflow-x: auto !important;
-  overflow-y: hidden !important;
-  scroll-snap-type: x mandatory;
-  -webkit-overflow-scrolling: touch;
-  gap: clamp(10px, 1.4vw, 16px) !important;
-  padding-bottom: 10px !important;
-  margin-left: 0 !important;
-  margin-right: 0 !important;
-  scrollbar-width: thin;
-  scrollbar-color: #c77486 #f4e1d2;
-}
-.category-grid::-webkit-scrollbar,
-main .category-grid::-webkit-scrollbar {
-  height: 6px;
-}
-.category-grid::-webkit-scrollbar-thumb,
-main .category-grid::-webkit-scrollbar-thumb {
-  background: #c77486;
-  border-radius: 4px;
-}
-.category-grid::-webkit-scrollbar-track,
-main .category-grid::-webkit-scrollbar-track {
-  background: #f4e1d2;
-}
-.category-grid > *,
-main .category-grid > * {
-  flex: 0 0 clamp(200px, 28vw, 280px) !important;
-  width: clamp(200px, 28vw, 280px) !important;
-  min-width: clamp(200px, 28vw, 280px) !important;
-  max-width: clamp(200px, 28vw, 280px) !important;
-  height: auto !important;
-  scroll-snap-align: start;
-  margin-top: 0 !important;
-  margin-bottom: 0 !important;
-}
-.category-card {
-  margin: 0 !important;
-}
-.category-media {
-  aspect-ratio: 4 / 3 !important;
-}
-.category-info {
-  padding: 10px 12px 12px !important;
-}
-
-/* craft cards also horizontal strip */
-.craft-grid,
-main .craft-grid {
-  display: flex !important;
-  flex-direction: row !important;
-  flex-wrap: nowrap !important;
-  overflow-x: auto !important;
-  scroll-snap-type: x mandatory;
-  -webkit-overflow-scrolling: touch;
-  gap: clamp(10px, 1.4vw, 16px) !important;
-  padding-bottom: 10px !important;
-  scrollbar-width: thin;
-  scrollbar-color: #c77486 #f4e1d2;
-}
-.craft-grid::-webkit-scrollbar {
-  height: 6px;
-}
-.craft-grid::-webkit-scrollbar-thumb {
-  background: #c77486;
-  border-radius: 4px;
-}
-.craft-grid > * {
-  flex: 0 0 clamp(220px, 32vw, 340px) !important;
-  width: clamp(220px, 32vw, 340px) !important;
-  min-width: clamp(220px, 32vw, 340px) !important;
-  max-width: clamp(220px, 32vw, 340px) !important;
-  height: auto !important;
-  scroll-snap-align: start;
-  margin-top: 0 !important;
-  margin-bottom: 0 !important;
-  grid-column: auto !important;
-}
-.craft-card:nth-child(n) {
-  grid-column: auto !important;
-  margin-top: 0 !important;
-}
-.craft-media {
-  aspect-ratio: 4 / 3 !important;
-}
-
-@media (max-width: 860px) {
-  .category-grid > *,
-  main .category-grid > * {
-    flex-basis: min(72vw, 240px) !important;
-    width: min(72vw, 240px) !important;
-    min-width: min(72vw, 240px) !important;
-    max-width: min(72vw, 240px) !important;
-  }
-  .craft-grid > * {
-    flex-basis: min(78vw, 280px) !important;
-    width: min(78vw, 280px) !important;
-    min-width: min(78vw, 280px) !important;
-    max-width: min(78vw, 280px) !important;
-  }
-}
