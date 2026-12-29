@@ -3404,3 +3404,16 @@ html.js .ke-intro img.ke-intro-shawl,
   visibility: visible !important;
   /* deliberately NO transform/opacity !important here */
 }
+
+/* ---------- 35. visible directions CTA on dark visit band ---------- */
+.visit .visit-actions .btn--light {
+  background: #f4e1d2 !important;
+  border-color: #f4e1d2 !important;
+  color: #5e3a4d !important;
+}
+.visit .visit-actions .btn--light:hover,
+.visit .visit-actions .btn--light:focus-visible {
+  background: #ffffff !important;
+  border-color: #ffffff !important;
+  color: #5e3a4d !important;
+}
