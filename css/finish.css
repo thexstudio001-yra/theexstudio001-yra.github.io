@@ -1467,31 +1467,46 @@ main .passport-grid {
 .hero-stack-card:nth-child(3) { animation-delay: -3s !important; z-index: 2; }
 .hero-stack-card:nth-child(4) { animation-delay: -1.5s !important; z-index: 1; }
 
-/* 6s cycle: full image 0-22%, swipe out 22-30%, hidden till loop */
+/* 6s cycle: ken-burns zoom while shown, then swipe out */
 @keyframes hero-full-swipe {
   0% {
     opacity: 1;
     transform: translateX(0) scale(1);
+    filter: saturate(1) brightness(1);
+  }
+  8% {
+    opacity: 1;
+    transform: translateX(0) scale(1.03);
+  }
+  16% {
+    opacity: 1;
+    transform: translateX(-1.5%) scale(1.07);
+    filter: saturate(1.05) brightness(1.02);
   }
   22% {
     opacity: 1;
-    transform: translateX(0) scale(1);
+    transform: translateX(-2.5%) scale(1.11);
+    filter: saturate(1.08) brightness(1.04);
   }
   30% {
     opacity: 0;
-    transform: translateX(-110%) scale(0.96);
+    transform: translateX(-115%) scale(1.05) rotate(-6deg);
+    filter: saturate(1) brightness(1);
   }
   30.01% {
     opacity: 0;
-    transform: translateX(110%) scale(0.96);
+    transform: translateX(115%) scale(1.05) rotate(6deg);
+    filter: saturate(1) brightness(1);
   }
   38% {
     opacity: 1;
     transform: translateX(0) scale(1);
+    filter: saturate(1) brightness(1);
   }
   100% {
     opacity: 1;
     transform: translateX(0) scale(1);
+    filter: saturate(1) brightness(1);
   }
 }
 
@@ -1995,5 +2010,29 @@ main .site-footer,
     opacity: 1 !important;
     transform: none !important;
     -webkit-text-fill-color: #f4e1d2 !important;
+  }
+}
+.hero-stack {
+  animation: hero-float 5s ease-in-out infinite;
+}
+@keyframes hero-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.hero--editorial .hero-plate::before {
+  animation: ring-breathe 5s ease-in-out infinite;
+}
+.hero--editorial .hero-plate::after {
+  animation: ring-breathe 5s ease-in-out 0.4s infinite;
+}
+@keyframes ring-breathe {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.03); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-stack,
+  .hero--editorial .hero-plate::before,
+  .hero--editorial .hero-plate::after {
+    animation: none !important;
   }
 }
