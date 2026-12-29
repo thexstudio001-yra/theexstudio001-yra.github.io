@@ -2934,20 +2934,20 @@ html.js .ke-intro-shawl,
   .ke-intro::before {
     animation: none !important;
     opacity: 1 !important;
-    transform: none !important;
+    transform:none;;
   }
   .ke-intro-shawl {
     top: 50%;
-    transform: translateY(-50%) !important;
+    transform:translateY(-50%);;
     right: 6vw;
   }
   .ke-intro-shawl-2 {
     top: 50%;
     left: 6vw;
-    transform: translateY(-50%) !important;
+    transform:translateY(-50%);;
   }
   .ke-intro-mark {
-    transform: translate(-50%, 0) !important;
+    transform:translate(-50%, 0);;
   }
 }
 /* protect all intro images from section 25 force-visible */
@@ -3215,7 +3215,7 @@ html.js .ke-intro-shawl,
   .ke-intro-shawl {
     animation: none !important;
     opacity: 1 !important;
-    transform: translate(-50%, -50%) rotate(-8deg) !important;
+    transform:translate(-50%, -50%) rotate(-8deg);;
   }
 }
 
@@ -3267,5 +3267,62 @@ html.js .ke-intro-shawl,
     animation: shawl-soar 4.2s cubic-bezier(0.45, 0.05, 0.35, 1) forwards !important;
     opacity: 0;
     transform: translate(-50%, -50%);
+  }
+}
+
+/* ---------- 32. unlock shawl so soar keyframes actually move it ---------- */
+/* IMPORTANT: never put transform/opacity !important on .ke-intro-shawl outside @keyframes —
+   author !important beats CSS animations and freezes the flight. */
+html.js .ke-intro .ke-intro-shawl,
+html.js .ke-intro-shawl,
+.ke-intro .ke-intro-shawl,
+.ke-intro-shawl,
+.ke-intro img.ke-intro-shawl,
+html.js img.ke-intro-shawl {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  animation: shawl-soar 4.2s cubic-bezier(0.45, 0.05, 0.35, 1) forwards !important;
+  transition: none !important;
+  visibility: visible !important;
+  will-change: transform, opacity;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.js .ke-intro .ke-intro-shawl,
+  html.js .ke-intro-shawl,
+  .ke-intro .ke-intro-shawl,
+  .ke-intro-shawl {
+    animation: shawl-soar 4.2s cubic-bezier(0.45, 0.05, 0.35, 1) forwards !important;
+    transition: none !important;
+  }
+}
+@keyframes shawl-soar {
+  0% {
+    opacity: 0;
+    transform: translate(calc(-50% - 55vw), calc(-50% + 45vh)) rotate(-38deg) scale(0.4);
+  }
+  12% {
+    opacity: 1;
+    transform: translate(calc(-50% - 32vw), calc(-50% + 18vh)) rotate(-26deg) scale(0.7);
+  }
+  30% {
+    opacity: 1;
+    transform: translate(calc(-50% - 8vw), calc(-50% - 8vh)) rotate(-8deg) scale(1.05);
+  }
+  48% {
+    opacity: 1;
+    transform: translate(calc(-50% + 8vw), calc(-50% - 32vh)) rotate(10deg) scale(1.2);
+  }
+  68% {
+    opacity: 1;
+    transform: translate(calc(-50% + 35vw), calc(-50% - 55vh)) rotate(32deg) scale(0.95);
+  }
+  86% {
+    opacity: 0.6;
+    transform: translate(calc(-50% + 65vw), calc(-50% - 75vh)) rotate(55deg) scale(0.55);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + 105vw), calc(-50% - 105vh)) rotate(80deg) scale(0.3);
   }
 }
