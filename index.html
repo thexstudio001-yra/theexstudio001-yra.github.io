@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/theexstudio001-yra.github.io/css/finish.css?v=42">
+  <link rel="stylesheet" href="/theexstudio001-yra.github.io/css/finish.css?v=43">
   <script>
     (function () {
       var BASE = '/theexstudio001-yra.github.io';
@@ -188,7 +188,10 @@
       for (var j = 0; j < nodes.length; j++) io.observe(nodes[j]);
     }
     function init() {
-      watch(prep(document));
+      var nodes = prep(document);
+      var plates = document.querySelectorAll(".hero-plate, .hero-stack, .hero-stack-card");
+      for (var p = 0; p < plates.length; p++) plates[p].classList.add("is-visible");
+      watch(nodes);
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
     else init();

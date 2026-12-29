@@ -2326,9 +2326,12 @@ html.js .hero--editorial .hero-copy > *:nth-child(5) { animation-delay: 0.64s; }
   to { opacity: 1; transform: none; }
 }
 /* hero plate enter */
-html.js .hero-plate {
-  opacity: 0;
-  animation: plate-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both !important;
+html.js .hero-plate,
+html.js main .hero-plate,
+html.js main section .hero-plate {
+  opacity: 1 !important;
+  animation: none !important;
+  transform: none !important;
 }
 @keyframes plate-in {
   from { opacity: 0; transform: scale(0.88) rotate(-3deg); }
@@ -2528,4 +2531,80 @@ html.js .back-top:hover {
     opacity: 1 !important;
     transform: none !important;
   }
+}
+/* ---------- 21. restore hero images + calm swipe ---------- */
+html.js .hero-plate,
+html.js main .hero-plate,
+html.js main .hero-plate .hero-stack,
+html.js .hero-stack {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  animation: none !important;
+}
+html.js .hero-stack {
+  animation: hero-float 5s ease-in-out infinite !important;
+}
+html.js .hero-stack-card,
+html.js main .hero-stack-card,
+html.js .hero-plate .hero-stack-card,
+html.js main .hero-plate .hero-stack .hero-stack-card,
+.hero-plate .hero-stack .hero-stack-card,
+.hero--editorial .hero-plate .hero-stack .hero-stack-card {
+  opacity: 1 !important;
+  visibility: visible !important;
+  animation: hero-hold-swipe 10s linear infinite !important;
+}
+.hero-plate .hero-stack .hero-stack-card:nth-child(1),
+html.js .hero-plate .hero-stack .hero-stack-card:nth-child(1) { animation-delay: 0s !important; z-index: 7; }
+.hero-plate .hero-stack .hero-stack-card:nth-child(2),
+html.js .hero-plate .hero-stack .hero-stack-card:nth-child(2) { animation-delay: -1.43s !important; z-index: 6; }
+.hero-plate .hero-stack .hero-stack-card:nth-child(3),
+html.js .hero-plate .hero-stack .hero-stack-card:nth-child(3) { animation-delay: -2.86s !important; z-index: 5; }
+.hero-plate .hero-stack .hero-stack-card:nth-child(4),
+html.js .hero-plate .hero-stack .hero-stack-card:nth-child(4) { animation-delay: -4.29s !important; z-index: 4; }
+.hero-plate .hero-stack .hero-stack-card:nth-child(5),
+html.js .hero-plate .hero-stack .hero-stack-card:nth-child(5) { animation-delay: -5.72s !important; z-index: 3; }
+.hero-plate .hero-stack .hero-stack-card:nth-child(6),
+html.js .hero-plate .hero-stack .hero-stack-card:nth-child(6) { animation-delay: -7.15s !important; z-index: 2; }
+.hero-plate .hero-stack .hero-stack-card:nth-child(7),
+html.js .hero-plate .hero-stack .hero-stack-card:nth-child(7) { animation-delay: -8.58s !important; z-index: 1; }
+
+/* hold each image ~7.5s, quick soft swipe ~2.5s of 10s */
+@keyframes hero-hold-swipe {
+  0% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+    z-index: 1;
+  }
+  72% {
+    opacity: 1;
+    transform: translateX(0) scale(1.03);
+  }
+  82% {
+    opacity: 0;
+    transform: translateX(-125%) scale(0.95) rotate(-5deg);
+  }
+  82.01% {
+    opacity: 0;
+    transform: translateX(125%) scale(0.95) rotate(5deg);
+  }
+  90% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+/* make sure section reveal never hides hero */
+html.js main .hero-plate.reveal,
+html.js .hero-plate.reveal {
+  opacity: 1 !important;
+  transform: none !important;
+}
+html.js main .hero-plate.is-visible {
+  opacity: 1 !important;
 }
