@@ -339,10 +339,14 @@
       if (!row) return;
       function fixSrc(src) {
         if (typeof src !== 'string' || !src) return src;
-        if (src.indexOf('/assets/img/') === -1) return src;
-        return src
+        var PREFIX = '/theexstudio001-yra.github.io';
+        src = String(src)
+          .replace(/^https?:\/\/[^/]+/i, '')
           .replace('/assets/img/', '/assets/opt/')
-          .replace(/-\d+\.webp$/i, '.jpeg');
+          .replace(/-\d+\.(webp|jpg|jpeg|png)$/i, '.jpeg');
+        if (src.charAt(0) !== '/') src = '/' + src;
+        if (src.indexOf(PREFIX) !== 0) src = PREFIX + src;
+        return src;
       }
       if (row.image && row.image.src) row.image.src = fixSrc(row.image.src);
       if (Array.isArray(row.gallery)) {
