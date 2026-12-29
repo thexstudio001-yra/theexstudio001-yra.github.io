@@ -1455,7 +1455,6 @@ main .passport-grid {
   padding: 8px !important;
   box-sizing: border-box !important;
   background: #f4e1d2 !important;
-  transform: none !important;
   opacity: 1;
   animation: hero-full-swipe 6s linear infinite !important;
   zoom: 1 !important;
@@ -2034,5 +2033,165 @@ main .site-footer,
   .hero--editorial .hero-plate::before,
   .hero--editorial .hero-plate::after {
     animation: none !important;
+  }
+}
+/* ---------- 18. site-wide scroll / entrance animations ---------- */
+.js .reveal,
+html.js .reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.js .reveal.is-visible,
+html.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+/* auto targets for IO script */
+html.js main section,
+html.js main .section,
+html.js main .section-head,
+html.js main .page-head,
+html.js main .product-card,
+html.js main .category-card,
+html.js main .journal-card,
+html.js main .trust-card,
+html.js main .story-card,
+html.js main .craft-card,
+html.js main .passport-copy,
+html.js main .passport-media,
+html.js main .product-main,
+html.js main .product-info,
+html.js main .product-grid > *,
+html.js main .category-grid > *,
+html.js main .journal-grid > *,
+html.js main .trust-grid > *,
+html.js main .footer-top > *,
+html.js main .about-wide,
+html.js main .edit-band,
+html.js main .quote-band,
+html.js main .hero-intro,
+html.js main .hero-index,
+html.js main .hero-plate,
+html.js main .footer-bottom,
+html.js main .visit-grid,
+html.js main .values-grid,
+html.js main .related {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html.js main section.is-visible,
+html.js main .section.is-visible,
+html.js main .section-head.is-visible,
+html.js main .page-head.is-visible,
+html.js main .product-card.is-visible,
+html.js main .category-card.is-visible,
+html.js main .journal-card.is-visible,
+html.js main .trust-card.is-visible,
+html.js main .story-card.is-visible,
+html.js main .craft-card.is-visible,
+html.js main .passport-copy.is-visible,
+html.js main .passport-media.is-visible,
+html.js main .product-main.is-visible,
+html.js main .product-info.is-visible,
+html.js main .product-grid > *.is-visible,
+html.js main .category-grid > *.is-visible,
+html.js main .journal-grid > *.is-visible,
+html.js main .trust-grid > *.is-visible,
+html.js main .footer-top > *.is-visible,
+html.js main .about-wide.is-visible,
+html.js main .edit-band.is-visible,
+html.js main .quote-band.is-visible,
+html.js main .hero-intro.is-visible,
+html.js main .hero-index.is-visible,
+html.js main .hero-plate.is-visible,
+html.js main .footer-bottom.is-visible,
+html.js main .visit-grid.is-visible,
+html.js main .values-grid.is-visible,
+html.js main .related.is-visible {
+  opacity: 1;
+  transform: none;
+}
+/* stagger children */
+html.js main .product-grid > *.is-visible:nth-child(1) { transition-delay: 0s; }
+html.js main .product-grid > *.is-visible:nth-child(2) { transition-delay: 0.08s; }
+html.js main .product-grid > *.is-visible:nth-child(3) { transition-delay: 0.16s; }
+html.js main .product-grid > *.is-visible:nth-child(4) { transition-delay: 0.24s; }
+html.js main .product-grid > *.is-visible:nth-child(5) { transition-delay: 0.32s; }
+html.js main .product-grid > *.is-visible:nth-child(6) { transition-delay: 0.4s; }
+html.js main .category-grid > *.is-visible:nth-child(1) { transition-delay: 0s; }
+html.js main .category-grid > *.is-visible:nth-child(2) { transition-delay: 0.08s; }
+html.js main .category-grid > *.is-visible:nth-child(3) { transition-delay: 0.16s; }
+html.js main .category-grid > *.is-visible:nth-child(4) { transition-delay: 0.24s; }
+html.js main .trust-grid > *.is-visible:nth-child(1) { transition-delay: 0s; }
+html.js main .trust-grid > *.is-visible:nth-child(2) { transition-delay: 0.08s; }
+html.js main .trust-grid > *.is-visible:nth-child(3) { transition-delay: 0.16s; }
+html.js main .trust-grid > *.is-visible:nth-child(4) { transition-delay: 0.24s; }
+html.js main .section-head.is-visible { transition-delay: 0.05s; }
+
+/* section heading line grow */
+html.js main .section-head h2 {
+  background-image: linear-gradient(90deg, currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  transition: background-size 0.9s ease 0.15s;
+}
+html.js main .section-head.is-visible h2,
+html.js main .section-head h2.is-visible {
+  background-size: 100% 1px;
+}
+
+/* soft image pop */
+html.js main .product-media img,
+html.js main .category-media img,
+html.js main .journal-media img {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html.js main .product-card.is-visible .product-media img,
+html.js main .category-card.is-visible .category-media img {
+  transform: scale(1);
+}
+html.js main .product-card:not(.is-visible) .product-media img,
+html.js main .category-card:not(.is-visible) .category-media img {
+  transform: scale(1.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js main section,
+  html.js main .section,
+  html.js main .section-head,
+  html.js main .page-head,
+  html.js main .product-card,
+  html.js main .category-card,
+  html.js main .journal-card,
+  html.js main .trust-card,
+  html.js main .story-card,
+  html.js main .craft-card,
+  html.js main .passport-copy,
+  html.js main .passport-media,
+  html.js main .product-main,
+  html.js main .product-info,
+  html.js main .product-grid > *,
+  html.js main .category-grid > *,
+  html.js main .journal-grid > *,
+  html.js main .trust-grid > *,
+  html.js main .footer-top > *,
+  html.js main .about-wide,
+  html.js main .edit-band,
+  html.js main .quote-band,
+  html.js main .hero-intro,
+  html.js main .hero-index,
+  html.js main .hero-plate,
+  html.js main .footer-bottom,
+  html.js main .visit-grid,
+  html.js main .values-grid,
+  html.js main .related,
+  .js .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 }
