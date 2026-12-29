@@ -3218,3 +3218,54 @@ html.js .ke-intro-shawl,
     transform: translate(-50%, -50%) rotate(-8deg) !important;
   }
 }
+
+/* ---------- 31. shawl ALWAYS soars (ignore reduced-motion for intro) ---------- */
+html.js .ke-intro-shawl,
+.ke-intro-shawl,
+.ke-intro img.ke-intro-shawl {
+  animation: shawl-soar 4.2s cubic-bezier(0.45, 0.05, 0.35, 1) forwards !important;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  transition: none !important;
+  visibility: visible !important;
+}
+/* re-declare keyframes last so name always resolves */
+@keyframes shawl-soar {
+  0% {
+    opacity: 0;
+    transform: translate(calc(-50% - 55vw), calc(-50% + 45vh)) rotate(-38deg) scale(0.4);
+  }
+  10% {
+    opacity: 1;
+    transform: translate(calc(-50% - 35vw), calc(-50% + 22vh)) rotate(-28deg) scale(0.65);
+  }
+  28% {
+    opacity: 1;
+    transform: translate(calc(-50% - 12vw), calc(-50% - 5vh)) rotate(-10deg) scale(1.0);
+  }
+  45% {
+    opacity: 1;
+    transform: translate(calc(-50% + 4vw), calc(-50% - 30vh)) rotate(8deg) scale(1.2);
+  }
+  65% {
+    opacity: 1;
+    transform: translate(calc(-50% + 30vw), calc(-50% - 52vh)) rotate(30deg) scale(0.95);
+  }
+  84% {
+    opacity: 0.65;
+    transform: translate(calc(-50% + 60vw), calc(-50% - 72vh)) rotate(52deg) scale(0.6);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + 100vw), calc(-50% - 100vh)) rotate(75deg) scale(0.3);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.js .ke-intro-shawl,
+  .ke-intro-shawl,
+  .ke-intro img.ke-intro-shawl {
+    animation: shawl-soar 4.2s cubic-bezier(0.45, 0.05, 0.35, 1) forwards !important;
+    opacity: 0;
+    transform: translate(-50%, -50%);
+  }
+}
