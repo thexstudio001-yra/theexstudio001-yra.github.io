@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Page not found | Kashmir Emporium</title>
-  <meta name="description" content="The page you were looking for could not be found. Explore the Kashmir Emporium collection of pashmina shawls and neck scarves, or contact our Chennai counter.">
-  <meta name="robots" content="noindex,follow">
+  <title>Kashmir Emporium | Pashmina, carpets and craft in Chennai</title>
+  <meta name="description" content="Pashmina shawls, hand-knotted silk carpets, papier-mache and walnut, chosen at the Kashmir Emporium counter in Spencer Plaza, Chennai.">
   <meta name="theme-color" content="#FBF8F5">
   <link rel="icon" href="/theexstudio001-yra.github.io/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/theexstudio001-yra.github.io/assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/theexstudio001-yra.github.io/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/theexstudio001-yra.github.io/css/style.css">
   <link rel="stylesheet" href="/theexstudio001-yra.github.io/css/market.css">
   <link rel="stylesheet" href="/theexstudio001-yra.github.io/css/editorial.css">
@@ -17,72 +18,146 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/theexstudio001-yra.github.io/css/finish.css?v=58">
-  <style>
-    body { margin: 0; background: #f6f1e8; color: #2b1d18; }
-    .ke-404 { min-height: 78vh; display: grid; place-items: center; padding: 64px 20px; box-sizing: border-box; }
-    .ke-404__inner { max-width: 620px; text-align: center; }
-    .ke-404__logo { display: inline-block; margin-bottom: 30px; }
-    .ke-404__logo img { display: block; width: 170px; height: auto; }
-    .ke-404__eyebrow { margin: 0 0 12px; font: 600 12px/1.4 "Manrope", system-ui, sans-serif; letter-spacing: .18em; text-transform: uppercase; color: #8a5a2b; }
-    .ke-404 h1 { margin: 0 0 14px; font-family: "Fraunces", Georgia, serif; font-size: clamp(34px, 6vw, 52px); font-weight: 500; line-height: 1.05; }
-    .ke-404 p { margin: 0 auto 22px; max-width: 48ch; font: 400 16px/1.65 "Manrope", system-ui, sans-serif; color: #55453d; }
-    .ke-404__actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 26px 0 20px; }
-    .ke-404__btn { display: inline-block; padding: 13px 22px; border: 1px solid #6e2b26; border-radius: 999px; font: 600 13px/1 "Manrope", system-ui, sans-serif; letter-spacing: .04em; text-decoration: none; color: #6e2b26; }
-    .ke-404__btn--dark { background: #6e2b26; color: #fff8ee; }
-    .ke-404__links { font: 500 14px/1.6 "Manrope", system-ui, sans-serif; }
-    .ke-404__links a { color: #6e2b26; }
-  </style>
+  <link rel="stylesheet" href="/theexstudio001-yra.github.io/css/finish.css?v=59">
   <script>
     (function () {
       var BASE = '/theexstudio001-yra.github.io';
       var p = location.pathname;
       if (p.indexOf(BASE) === 0) p = p.slice(BASE.length) || '/';
-      if (p.length > 1) p = p.replace(/\/+$/, '') || '/';
-      var orderMatch = p.match(/^\/orders\/([^/]+)$/);
-      if (orderMatch) {
-        var orderId = orderMatch[1];
-        var orderQuery = 'order=' + orderId;
-        if (location.search && location.search.length > 1) orderQuery += '&' + location.search.slice(1);
-        location.replace(BASE + '/orders/?' + orderQuery + location.hash);
-        return;
-      }
       var map = {
-        '/shop': '/collection/',
-        '/cart': '/checkout/',
-        '/bag': '/checkout/',
-        '/search': '/collection/',
-        '/track-order': '/order/',
-        '/shipping-policy': '/shipping/',
-        '/refund-policy': '/shipping/',
-        '/return-policy': '/shipping/',
-        '/returns': '/shipping/',
-        '/privacy-policy': '/privacy/'
+        '/shop': '/collection',
+        '/cart': '/checkout',
+        '/bag': '/checkout',
+        '/search': '/collection',
+        '/track-order': '/order',
+        '/shipping-policy': '/shipping',
+        '/refund-policy': '/shipping',
+        '/return-policy': '/shipping',
+        '/returns': '/shipping',
+        '/privacy-policy': '/privacy'
       };
       var to = map[p];
-      if (!to) {
-        var routes = ['/about', '/contact', '/journal', '/journal/pashmina', '/journal/carpets', '/faq', '/care', '/shipping', '/terms', '/privacy', '/order', '/process', '/credits', '/collection', '/product', '/wishlist', '/checkout', '/verify-email', '/reset-password', '/login', '/register', '/forgot-password', '/account', '/orders'];
-        if (routes.indexOf(p) >= 0) to = p + '/';
+      if (!to && /^\/product\/[^/]+/.test(p)) {
+        var slug = p.split('/')[2];
+        if (slug) to = '/product?piece=' + encodeURIComponent(slug);
       }
       if (to) location.replace(BASE + to + location.search + location.hash);
     })();
   </script>
+  <script src="/theexstudio001-yra.github.io/assets/ke-config.js"></script>
+  <script src="/theexstudio001-yra.github.io/assets/ke-api.js"></script>
+  <script type="module" crossorigin src="/theexstudio001-yra.github.io/assets/index-DBmb-sy4.js?v=3?v=2"></script>
+  <script src="/theexstudio001-yra.github.io/assets/care-widget.js" defer></script>
 </head>
 <body>
-  <main class="ke-404" id="main">
-    <div class="ke-404__inner">
-      <a class="ke-404__logo" href="/theexstudio001-yra.github.io/" aria-label="Kashmir Emporium home">
-        <img src="/theexstudio001-yra.github.io/assets/img/ke-logo-mark-320.webp" width="320" height="148" alt="Kashmir Emporium">
-      </a>
-      <p class="ke-404__eyebrow">404 — Page not found</p>
-      <h1>This thread ends here.</h1>
-      <p>The page may have moved, or the link may be incomplete. Explore the collection of pashmina shawls and neck scarves, or ask the counter for help.</p>
-      <div class="ke-404__actions">
-        <a class="ke-404__btn ke-404__btn--dark" href="/theexstudio001-yra.github.io/collection/">Browse the collection</a>
-        <a class="ke-404__btn" href="/theexstudio001-yra.github.io/">Return home</a>
-      </div>
-      <p class="ke-404__links"><a href="/theexstudio001-yra.github.io/contact/">Contact Kashmir Emporium</a> · <a href="/theexstudio001-yra.github.io/faq/">Read the FAQ</a> · <a href="/theexstudio001-yra.github.io/order/">Track an order</a></p>
+  <div id="root"></div>
+        <div id="ke-intro" class="ke-intro" aria-hidden="true">
+    <div class="ke-intro-silk ke-intro-silk--l"></div>
+    <div class="ke-intro-silk ke-intro-silk--r"></div>
+    <div class="ke-intro-silk ke-intro-silk--b"></div>
+    <img class="ke-intro-shawl" src="/theexstudio001-yra.github.io/assets/opt/jamawar-stole-red-1.jpeg" alt="" width="1200" height="1600">
+        <div class="ke-intro-petal" style="--pl:8%;--pd:0s;--ps:1.1"></div>
+    <div class="ke-intro-petal ke-intro-petal--2" style="--pl:18%;--pd:0.25s;--ps:0.85"></div>
+    <div class="ke-intro-petal ke-intro-petal--3" style="--pl:28%;--pd:0.55s;--ps:1.25"></div>
+    <div class="ke-intro-petal" style="--pl:36%;--pd:0.15s;--ps:0.95"></div>
+    <div class="ke-intro-petal" style="--pl:44%;--pd:0.7s;--ps:1.15"></div>
+    <div class="ke-intro-petal" style="--pl:52%;--pd:0.35s;--ps:0.8"></div>
+    <div class="ke-intro-petal" style="--pl:60%;--pd:0.9s;--ps:1.3"></div>
+    <div class="ke-intro-petal" style="--pl:68%;--pd:0.2s;--ps:1.05"></div>
+    <div class="ke-intro-petal" style="--pl:76%;--pd:0.6s;--ps:0.9"></div>
+    <div class="ke-intro-petal" style="--pl:84%;--pd:0.4s;--ps:1.2"></div>
+    <div class="ke-intro-petal" style="--pl:92%;--pd:0.8s;--ps:0.88"></div>
+    <div class="ke-intro-petal" style="--pl:12%;--pd:1.1s;--ps:1.08"></div>
+    <div class="ke-intro-petal" style="--pl:48%;--pd:1.35s;--ps:1.18"></div>
+    <div class="ke-intro-petal" style="--pl:72%;--pd:1.55s;--ps:0.92"></div>
+    <div class="ke-intro-petal" style="--pl:22%;--pd:1.8s;--ps:1.12"></div>
+    <div class="ke-intro-petal" style="--pl:88%;--pd:2.05s;--ps:1.0"></div>
+    <div class="ke-intro-copy">
+      <p class="ke-intro-kicker">Kashmir Emporium</p>
+      <h1 class="ke-intro-title"><em>Crafts</em> from the Valley</h1>
+      <p class="ke-intro-sub">Pashmina &middot; Carpets &middot; Walnut &amp; Papier-m&acirc;ch&eacute;</p>
+      <div class="ke-intro-rule"></div>
+      <p class="ke-intro-place">Chosen at the counter &middot; Spencer Plaza, Chennai</p>
     </div>
-  </main>
+    <button type="button" class="ke-intro-skip" id="ke-intro-skip">Enter</button>
+  </div>
+  
+  
+  <script>
+    (function () {
+      var el = document.getElementById('ke-intro');
+      if (!el) return;
+      var done = false;
+      function hide() {
+        if (done) return;
+        done = true;
+        el.classList.add('ke-intro--out');
+        setTimeout(function () {
+          if (el.parentNode) el.parentNode.removeChild(el);
+          document.documentElement.classList.remove('ke-intro-lock');
+        }, 900);
+      }
+      document.documentElement.classList.add('ke-intro-lock');
+      var skip = document.getElementById('ke-intro-skip');
+      if (skip) skip.addEventListener('click', hide);
+      el.addEventListener('click', hide);
+      setTimeout(hide, 4200);
+      window.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') hide();
+      });
+    })();
+  </script>
+<script>
+  (function () {
+    document.documentElement.classList.add('js');
+    var SEL = 'section, .section, .section-head, .page-head, .product-card, .category-card, .journal-card, .trust-card, .story-card, .craft-card, .passport-copy, .passport-media, .product-main, .product-info, .product-grid > *, .category-grid > *, .journal-grid > *, .trust-grid > *, .footer-top > *, .about-wide, .edit-band, .quote-band, .hero-intro, .hero-index, .hero-plate, .footer-bottom, .visit-grid, .values-grid, .related, .reveal';
+    function prep(root) {
+      var nodes = root.querySelectorAll(SEL);
+      for (var i = 0; i < nodes.length; i++) {
+        var el = nodes[i];
+        if (!el.classList.contains('reveal') && !el.dataset.keAnim) {
+          el.classList.add('reveal');
+          el.dataset.keAnim = '1';
+        }
+      }
+      return nodes;
+    }
+    function watch(nodes) {
+      if (!('IntersectionObserver' in window)) {
+        for (var i = 0; i < nodes.length; i++) nodes[i].classList.add('is-visible');
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) {
+            en.target.classList.add('is-visible');
+            io.unobserve(en.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+      for (var j = 0; j < nodes.length; j++) io.observe(nodes[j]);
+    }
+    function init() {
+      var nodes = prep(document);
+      var plates = document.querySelectorAll(".hero-plate, .hero-stack, .hero-stack-card");
+      for (var p = 0; p < plates.length; p++) plates[p].classList.add("is-visible");
+      watch(nodes);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+    setTimeout(init, 400);
+    setTimeout(function () {
+      var all = document.querySelectorAll(SEL);
+      for (var k = 0; k < all.length; k++) all[k].classList.add('is-visible');
+    }, 1200);
+    if (window.MutationObserver) {
+      var mo = new MutationObserver(function () {
+        clearTimeout(mo._t);
+        mo._t = setTimeout(init, 200);
+      });
+      mo.observe(document.body, { childList: true, subtree: true });
+    }
+  })();
+</script>
 </body>
 </html>

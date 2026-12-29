@@ -2720,7 +2720,7 @@ html.js main .passport-media img,
 html.js main .journal-media img,
 html.js .product-card img,
 html.js .category-card img,
-html.js img {
+html.js img:not(.ke-intro-shawl):not(.ke-intro-shawl-2):not(.ke-intro-mark) {
   opacity: 1 !important;
   transform: none !important;
   visibility: visible !important;
@@ -3325,4 +3325,82 @@ html.js img.ke-intro-shawl {
     opacity: 0;
     transform: translate(calc(-50% + 105vw), calc(-50% - 105vh)) rotate(80deg) scale(0.3);
   }
+}
+
+/* ---------- 33. definitive shawl CSS soar ---------- */
+html.js body .ke-intro img.ke-intro-shawl,
+html.js .ke-intro .ke-intro-shawl,
+html.js img.ke-intro-shawl,
+.ke-intro img.ke-intro-shawl,
+.ke-intro .ke-intro-shawl,
+img.ke-intro-shawl,
+.ke-intro-shawl {
+  position: absolute !important;
+  left: 50% !important;
+  top: 45% !important;
+  right: auto !important;
+  width: min(38vw, 240px) !important;
+  height: auto !important;
+  aspect-ratio: 3 / 4 !important;
+  object-fit: cover !important;
+  object-position: center top !important;
+  border-radius: 14px !important;
+  z-index: 4 !important;
+  margin: 0 !important;
+  transition: none !important;
+  visibility: visible !important;
+  pointer-events: none !important;
+  animation: shawl-soar 4.2s cubic-bezier(0.45, 0.05, 0.35, 1) forwards !important;
+  -webkit-animation: shawl-soar 4.2s cubic-bezier(0.45, 0.05, 0.35, 1) forwards !important;
+}
+@keyframes shawl-soar {
+  0% {
+    opacity: 0;
+    transform: translate(calc(-50% - 60vw), calc(-50% + 50vh)) rotate(-40deg) scale(0.35);
+  }
+  10% {
+    opacity: 1;
+    transform: translate(calc(-50% - 38vw), calc(-50% + 25vh)) rotate(-28deg) scale(0.65);
+  }
+  28% {
+    opacity: 1;
+    transform: translate(calc(-50% - 10vw), calc(-50% - 5vh)) rotate(-8deg) scale(1.05);
+  }
+  45% {
+    opacity: 1;
+    transform: translate(calc(-50% + 6vw), calc(-50% - 35vh)) rotate(12deg) scale(1.25);
+  }
+  65% {
+    opacity: 1;
+    transform: translate(calc(-50% + 32vw), calc(-50% - 58vh)) rotate(34deg) scale(0.95);
+  }
+  85% {
+    opacity: 0.55;
+    transform: translate(calc(-50% + 68vw), calc(-50% - 78vh)) rotate(58deg) scale(0.5);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + 110vw), calc(-50% - 110vh)) rotate(85deg) scale(0.25);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.js body .ke-intro img.ke-intro-shawl,
+  .ke-intro img.ke-intro-shawl,
+  .ke-intro-shawl {
+    animation: shawl-soar 4.2s cubic-bezier(0.45, 0.05, 0.35, 1) forwards !important;
+    -webkit-animation: shawl-soar 4.2s cubic-bezier(0.45, 0.05, 0.35, 1) forwards !important;
+  }
+}
+
+/* ---------- 34. intro shawl excluded from force-freeze (must be last) ---------- */
+html.js img.ke-intro-shawl,
+html.js img.ke-intro-shawl-2,
+html.js .ke-intro img.ke-intro-shawl,
+.ke-intro img.ke-intro-shawl {
+  /* section 25 must not match these — animation drives transform/opacity */
+  animation: shawl-soar 4.2s cubic-bezier(0.45, 0.05, 0.35, 1) forwards !important;
+  -webkit-animation: shawl-soar 4.2s cubic-bezier(0.45, 0.05, 0.35, 1) forwards !important;
+  transition: none !important;
+  visibility: visible !important;
+  /* deliberately NO transform/opacity !important here */
 }
