@@ -2663,3 +2663,69 @@ html.js main .category-card.reveal {
   opacity: 1 !important;
   transform: none !important;
 }
+
+/* ---------- 25. force all content visible (images/pages restore) ---------- */
+html.js main section,
+html.js main .section,
+html.js main .section-head,
+html.js main .page-head,
+html.js main .product-card,
+html.js main .category-card,
+html.js main .journal-card,
+html.js main .trust-card,
+html.js main .story-card,
+html.js main .craft-card,
+html.js main .passport-copy,
+html.js main .passport-media,
+html.js main .product-main,
+html.js main .product-info,
+html.js main .product-grid,
+html.js main .product-grid > *,
+html.js main .category-grid,
+html.js main .category-grid > *,
+html.js main .journal-grid,
+html.js main .journal-grid > *,
+html.js main .trust-grid,
+html.js main .trust-grid > *,
+html.js main .footer-top,
+html.js main .footer-top > *,
+html.js main .about-wide,
+html.js main .edit-band,
+html.js main .quote-band,
+html.js main .hero-intro,
+html.js main .hero-index,
+html.js main .hero-plate,
+html.js main .footer-bottom,
+html.js main .visit-grid,
+html.js main .values-grid,
+html.js main .related,
+html.js main .collection-wrap,
+html.js .reveal,
+html.js .footer-top > *,
+html.js .footer-brand,
+html.js .footer-col,
+html.js .footer-cta,
+html.js .site-footer section,
+html.js .site-footer .section {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+html.js main .product-media img,
+html.js main .product-media-wrap img,
+html.js main .product-card img,
+html.js main .category-card img,
+html.js main .category-media img,
+html.js main .passport-media img,
+html.js main .journal-media img,
+html.js .product-card img,
+html.js .category-card img,
+html.js img {
+  opacity: 1 !important;
+  transform: none !important;
+  visibility: visible !important;
+}
+/* keep hero swipe animation working (do not force opacity on stack cards) */
+html.js .hero-stack-card {
+  transition: none !important;
+}
