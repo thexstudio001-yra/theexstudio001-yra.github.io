@@ -2963,3 +2963,36 @@ html.js img.ke-intro-shawl-2 {
   transform: translate(-30vw, -40%) rotate(-16deg) scale(0.75);
   animation: shawl-side-l 4.2s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards !important;
 }
+
+/* ---------- 27. intro flying shawls (flat fabric, no stand) ---------- */
+html.js .ke-intro-shawl,
+.ke-intro-shawl {
+  width: min(30vw, 240px);
+  height: auto;
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 10px;
+  background: #fbf8f5;
+  box-shadow: 0 28px 70px -28px rgba(94, 58, 77, 0.5), 0 0 0 1px rgba(199, 116, 134, 0.18);
+}
+html.js .ke-intro-shawl-2,
+.ke-intro-shawl-2 {
+  width: min(24vw, 190px);
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 10px;
+  background: #fbf8f5;
+  box-shadow: 0 24px 60px -26px rgba(94, 58, 77, 0.48), 0 0 0 1px rgba(167, 176, 214, 0.22);
+}
+@media (max-width: 720px) {
+  html.js .ke-intro-shawl,
+  .ke-intro-shawl {
+    width: min(36vw, 140px);
+  }
+  html.js .ke-intro-shawl-2,
+  .ke-intro-shawl-2 {
+    width: min(30vw, 120px);
+  }
+}
