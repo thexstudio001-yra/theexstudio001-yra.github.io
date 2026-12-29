@@ -3073,3 +3073,79 @@ html.js .ke-intro-shawl,
     opacity: 0 !important;
   }
 }
+
+/* ---------- 29. lots of flowing rose petals + shawl fly ---------- */
+.ke-intro-petal,
+html.js .ke-intro-petal {
+  position: absolute;
+  left: var(--pl, 50%) !important;
+  top: -4% !important;
+  width: calc(16px * var(--ps, 1)) !important;
+  height: calc(21px * var(--ps, 1)) !important;
+  background:
+    radial-gradient(circle at 32% 28%, #ff8fa0 0%, #e8455f 42%, #9a1530 100%);
+  border-radius: 70% 30% 65% 35% / 55% 45% 55% 45% !important;
+  opacity: 0;
+  z-index: 4;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 8px rgba(154, 21, 48, 0.25));
+  animation: rose-flow 4.2s cubic-bezier(0.35, 0.1, 0.45, 0.9) var(--pd, 0s) infinite !important;
+  will-change: transform, opacity;
+}
+/* softer pink accents mixed in */
+.ke-intro-petal:nth-child(3n) {
+  background: radial-gradient(circle at 30% 30%, #ffc2cb 0%, #f0a0b0 40%, #c77486 100%);
+}
+.ke-intro-petal:nth-child(4n) {
+  background: radial-gradient(circle at 35% 25%, #ffe0e6 0%, #e88a9a 45%, #a33048 100%);
+  border-radius: 40% 60% 45% 55% / 60% 40% 60% 40% !important;
+}
+.ke-intro-petal:nth-child(5n) {
+  background: radial-gradient(circle at 40% 30%, #ff6b81 0%, #c41a38 50%, #6b0f1a 100%);
+  width: calc(20px * var(--ps, 1)) !important;
+  height: calc(26px * var(--ps, 1)) !important;
+}
+@keyframes rose-flow {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -6vh, 0) rotate(0deg) scale(0.6);
+  }
+  8% {
+    opacity: 0.95;
+    transform: translate3d(12px, 4vh, 0) rotate(40deg) scale(1);
+  }
+  35% {
+    opacity: 1;
+    transform: translate3d(-18px, 28vh, 0) rotate(140deg) scale(1.05);
+  }
+  65% {
+    opacity: 0.9;
+    transform: translate3d(22px, 55vh, 0) rotate(240deg) scale(0.98);
+  }
+  90% {
+    opacity: 0.35;
+    transform: translate3d(-10px, 82vh, 0) rotate(320deg) scale(0.9);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(8px, 100vh, 0) rotate(380deg) scale(0.85);
+  }
+}
+/* ensure shawl keeps flying (sec28 already does) */
+html.js .ke-intro-shawl,
+.ke-intro-shawl {
+  animation: shawl-fly 4.2s cubic-bezier(0.4, 0, 0.2, 1) forwards !important;
+  z-index: 3;
+}
+/* petals behind copy a bit but visible over silk */
+.ke-intro-copy {
+  z-index: 5;
+}
+/* reduced motion: static petals ok off */
+@media (prefers-reduced-motion: reduce) {
+  .ke-intro-petal,
+  html.js .ke-intro-petal {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+}
