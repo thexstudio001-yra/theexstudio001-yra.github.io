@@ -779,25 +779,25 @@
     "craft": "Handloom",
     "price": 3850,
     "image": {
-      "src": "/theexstudio001-yra.github.io/assets/img/semi-pashmina-ivory-3-800.webp",
-      "alt": "An ivory semi pashmina shawl with all-over multicolour paisley weave, draped on a mannequin."
+      "src": "/theexstudio001-yra.github.io/assets/img/semi-pashmina-ivory-1-800.webp",
+      "alt": "Ivory paisley shawl full view on mannequin, neck and shoulders visible."
     },
     "gallery": [
       {
+        "src": "/theexstudio001-yra.github.io/assets/img/semi-pashmina-ivory-1-800.webp",
+        "alt": "Ivory paisley shawl full view on mannequin, neck and shoulders visible."
+      },
+      {
         "src": "/theexstudio001-yra.github.io/assets/img/semi-pashmina-ivory-3-800.webp",
-        "alt": "An ivory semi pashmina shawl with all-over multicolour paisley weave, draped on a mannequin."
+        "alt": "Close-up of the ivory semi pashmina shawl showing fine paisley weave in teal, ochre and pink."
       },
       {
         "src": "/theexstudio001-yra.github.io/assets/img/semi-pashmina-ivory-4-800.webp",
-        "alt": "Reverse view of the ivory semi pashmina shawl draped on a mannequin."
+        "alt": "Close-up of floral and paisley motifs woven in teal, ochre and pink on the ivory semi pashmina."
       },
       {
         "src": "/theexstudio001-yra.github.io/assets/img/semi-pashmina-ivory-2-800.webp",
-        "alt": "Close-up of paisley and floral motifs on the ivory semi pashmina shawl."
-      },
-      {
-        "src": "/theexstudio001-yra.github.io/assets/img/semi-pashmina-ivory-1-800.webp",
-        "alt": "Close-up of the ivory semi pashmina shawl showing fine paisley weave in teal, ochre and pink."
+        "alt": "Reverse view of the ivory semi pashmina shawl draped on a mannequin."
       }
     ],
     "meta": "Kashmir, handloom weave",

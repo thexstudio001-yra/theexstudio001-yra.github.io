@@ -603,6 +603,9 @@ function renderSeoBlock(seo) {
 
 function renderPage(shell, route, seo, prerender) {
   let html = shell;
+  if (route.path !== '/') {
+    html = html.replace(/[ \t]*<!-- ke-intro:start -->[\s\S]*?<!-- ke-intro:end -->\r?\n?/, '');
+  }
   html = html.replace(/<title>[\s\S]*?<\/title>/, '<title>' + escHtml(seo.title) + '</title>');
   html = html.replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + escAttr(seo.description) + '">');
   html = html.replace(/<!-- ke-seo:start -->[\s\S]*?<!-- ke-seo:end -->/, renderSeoBlock(seo));
@@ -723,9 +726,18 @@ function build404() {
   <title>Page not found | Kashmir Emporium</title>
   <meta name="description" content="The page you were looking for could not be found. Explore the Kashmir Emporium collection of pashmina shawls and neck scarves, or contact our Chennai counter.">
   <meta name="robots" content="noindex,follow">
-  <meta name="theme-color" content="#6e2b26">
+  <meta name="theme-color" content="#FBF8F5">
   <link rel="icon" href="${BASE}/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="${BASE}/css/style.css">
+  <link rel="stylesheet" href="${BASE}/css/market.css">
+  <link rel="stylesheet" href="${BASE}/css/editorial.css">
+  <link rel="stylesheet" href="${BASE}/css/map-box.css">
+  <link rel="stylesheet" href="${BASE}/css/care-widget.css">
+  <link rel="stylesheet" href="${BASE}/css/palette.css?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="${BASE}/css/finish.css?v=58">
   <style>
     body { margin: 0; background: #f6f1e8; color: #2b1d18; }
     .ke-404 { min-height: 78vh; display: grid; place-items: center; padding: 64px 20px; box-sizing: border-box; }

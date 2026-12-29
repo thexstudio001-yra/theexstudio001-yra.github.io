@@ -805,6 +805,20 @@
       finishHydrate();
       return;
     }
+    function fixProductImages(row) {
+      if (!row || row.id !== 'pash-semi-ivory-paisley') return;
+      var neck =
+        '/theexstudio001-yra.github.io/assets/img/semi-pashmina-ivory-1-800.webp';
+      var neckAlt =
+        'Ivory paisley shawl full view on mannequin, neck and shoulders visible.';
+      row.image = { src: neck, alt: neckAlt };
+      if (!Array.isArray(row.gallery)) row.gallery = [];
+      row.gallery = [{ src: neck, alt: neckAlt }].concat(
+        row.gallery.filter(function (g) {
+          return g && g.src && g.src !== neck;
+        })
+      );
+    }
     var jobs = {
       products: request('/products'),
       categories: request('/categories'),
@@ -829,8 +843,12 @@
 
     var catalogChanged = false;
     if (byKey.products.ok && Array.isArray(byKey.products.value) && byKey.products.value.length) {
-      window.KE_PIECES = byKey.products.value;
-      state.products = byKey.products.value;
+      var list = byKey.products.value;
+      for (var pi = 0; pi < list.length; pi++) {
+        fixProductImages(list[pi]);
+      }
+      window.KE_PIECES = list;
+      state.products = list;
       catalogChanged = true;
     }
     if (byKey.categories.ok && Array.isArray(byKey.categories.value) && byKey.categories.value.length) {
@@ -1793,7 +1811,7 @@
         order_id: rzp.order_id,
         prefill: { name: contact.name || '', email: contact.email || '', contact: contact.phone || '' },
         notes: { order_no: order.order_no || '' },
-        theme: { color: '#6e2b26' },
+        theme: { color: '#4A3428' },
         handler: function (resp) {
           verifyPayment(order.id, {
             razorpay_order_id: (resp && resp.razorpay_order_id) || rzp.order_id,

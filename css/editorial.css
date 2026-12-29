@@ -2626,12 +2626,13 @@ body.is-gallery-open {
   border-radius: 0;
   background: transparent;
   box-shadow: none;
+  aspect-ratio: auto;
 }
 
 .hero--editorial .hero-plate img {
   width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
   border-radius: 2px;
 }
 
