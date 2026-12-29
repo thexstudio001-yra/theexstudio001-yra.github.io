@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/theexstudio001-yra.github.io/css/finish.css?v=44">
+  <link rel="stylesheet" href="/theexstudio001-yra.github.io/css/finish.css?v=45">
   <script>
     (function () {
       var BASE = '/theexstudio001-yra.github.io';
@@ -204,6 +204,99 @@
       mo.observe(document.body, { childList: true, subtree: true });
     }
   })();
+</script>
+<div id="ke-page" class="ke-page" aria-hidden="true">
+  <div class="ke-page-bg"></div>
+  <div class="ke-page-brand">Kashmir Emporium</div>
+  <img class="ke-page-shawl" src="/theexstudio001-yra.github.io/assets/opt/pure-pashmina-lux-1.jpeg" alt="" width="1200" height="1600">
+  <div class="ke-page-copy">
+    <p class="ke-page-kicker" id="ke-page-kicker">Opening</p>
+    <h2 class="ke-page-title" id="ke-page-title">Home</h2>
+    <div class="ke-page-rule"></div>
+  </div>
+</div>
+<script>
+(function () {
+  var overlay = document.getElementById('ke-page');
+  var titleEl = document.getElementById('ke-page-title');
+  var kickerEl = document.getElementById('ke-page-kicker');
+  if (!overlay) return;
+  var BASE = '/theexstudio001-yra.github.io';
+  var names = {
+    '/': 'Home',
+    '/collection': 'Collection',
+    '/product': 'The Piece',
+    '/about': 'Our Story',
+    '/journal': 'Journal',
+    '/visit': 'Visit Us',
+    '/contact': 'Contact',
+    '/care': 'Care Guide',
+    '/cart': 'Your Bag',
+    '/checkout': 'Checkout'
+  };
+  function nameFor(path) {
+    var p = path.replace(BASE, '') || '/';
+    if (p !== '/' && p.charAt(0) !== '/') p = '/' + p;
+    var q = p.indexOf('?');
+    if (q >= 0) p = p.slice(0, q);
+    if (names[p]) return names[p];
+    if (p.indexOf('/product') === 0) return 'The Piece';
+    if (p.indexOf('/collection') === 0) return 'Collection';
+    if (p.indexOf('/journal') === 0) return 'Journal';
+    return p.replace(/^\//, '').replace(/[-/]/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); }) || 'Home';
+  }
+  function show(name, done) {
+    titleEl.textContent = name;
+    kickerEl.textContent = 'Kashmir Emporium';
+    overlay.classList.add('ke-page--in');
+    overlay.setAttribute('aria-hidden', 'false');
+    document.documentElement.classList.add('ke-page-lock');
+    setTimeout(function () {
+      overlay.classList.remove('ke-page--in');
+      overlay.classList.add('ke-page--out');
+      setTimeout(function () {
+        overlay.classList.remove('ke-page--out');
+        overlay.setAttribute('aria-hidden', 'true');
+        document.documentElement.classList.remove('ke-page-lock');
+        if (done) done();
+      }, 420);
+    }, 780);
+  }
+  function hrefOf(a) {
+    if (!a || !a.getAttribute) return null;
+    var h = a.getAttribute('href');
+    if (!h || h.charAt(0) === '#' || h.indexOf('mailto:') === 0 || h.indexOf('tel:') === 0) return null;
+    if (h.indexOf('http') === 0 && h.indexOf(location.host) < 0) return null;
+    return h;
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a') : null;
+    if (!a) return;
+    var h = hrefOf(a);
+    if (!h) return;
+    if (a.target === '_blank' || a.hasAttribute('download')) return;
+    e.preventDefault();
+    var name = nameFor(h);
+    show(name, function () {
+      try {
+        var url = new URL(h, location.origin);
+        if (url.pathname + url.search === location.pathname + location.search) {
+          history.back();
+        } else {
+          history.pushState({}, '', url.pathname + url.search + url.hash);
+          window.dispatchEvent(new PopStateEvent('popstate'));
+        }
+      } catch (err) {
+        location.href = h;
+      }
+    });
+  });
+  window.addEventListener('popstate', function () {
+    overlay.classList.remove('ke-page--in', 'ke-page--out');
+    overlay.setAttribute('aria-hidden', 'true');
+    document.documentElement.classList.remove('ke-page-lock');
+  });
+})();
 </script>
 </body>
 </html>
