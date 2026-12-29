@@ -3417,3 +3417,37 @@ html.js .ke-intro img.ke-intro-shawl,
   border-color: #ffffff !important;
   color: #5e3a4d !important;
 }
+
+/* ---------- 36. footer brand logo ---------- */
+.footer-logo {
+  display: inline-block;
+  width: min(210px, 100%);
+  max-width: 100%;
+  margin: 0 0 12px;
+  line-height: 0;
+  text-decoration: none;
+  transition: opacity 0.25s ease;
+}
+.footer-logo:hover {
+  opacity: 0.86;
+}
+.footer-logo picture {
+  display: block;
+}
+.footer-logo-img {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  max-width: 100% !important;
+  object-fit: contain !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .footer-logo {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

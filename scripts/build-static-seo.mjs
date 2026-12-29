@@ -737,7 +737,7 @@ function build404() {
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="${BASE}/css/finish.css?v=60">
+  <link rel="stylesheet" href="${BASE}/css/finish.css?v=61">
   <style>
     body { margin: 0; background: #f6f1e8; color: #2b1d18; }
     .ke-404 { min-height: 78vh; display: grid; place-items: center; padding: 64px 20px; box-sizing: border-box; }
