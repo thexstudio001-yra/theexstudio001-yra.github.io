@@ -1,0 +1,4404 @@
+{
+  "base": "/theexstudio001-yra.github.io",
+  "images": {
+    "ari-work-silver-1": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/ari-work-silver-1-400.avif",
+        "800": "assets/img/ari-work-silver-1-800.avif",
+        "1200": "assets/img/ari-work-silver-1-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/ari-work-silver-1-400.webp",
+        "800": "assets/img/ari-work-silver-1-800.webp"
+      },
+      "fallback": "assets/img/ari-work-silver-1-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/ari-work-silver-1.jpeg"
+    },
+    "ari-work-silver-2": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/ari-work-silver-2-400.avif",
+        "800": "assets/img/ari-work-silver-2-800.avif",
+        "1200": "assets/img/ari-work-silver-2-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/ari-work-silver-2-400.webp",
+        "800": "assets/img/ari-work-silver-2-800.webp"
+      },
+      "fallback": "assets/img/ari-work-silver-2-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/ari-work-silver-2.jpeg"
+    },
+    "ari-work-silver-3": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/ari-work-silver-3-400.avif",
+        "800": "assets/img/ari-work-silver-3-800.avif",
+        "1200": "assets/img/ari-work-silver-3-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/ari-work-silver-3-400.webp",
+        "800": "assets/img/ari-work-silver-3-800.webp"
+      },
+      "fallback": "assets/img/ari-work-silver-3-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/ari-work-silver-3.jpeg"
+    },
+    "ari-work-stole-1": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/ari-work-stole-1-400.avif",
+        "800": "assets/img/ari-work-stole-1-800.avif",
+        "1200": "assets/img/ari-work-stole-1-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/ari-work-stole-1-400.webp",
+        "800": "assets/img/ari-work-stole-1-800.webp"
+      },
+      "fallback": "assets/img/ari-work-stole-1-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/ari-work-stole-1.jpeg"
+    },
+    "ari-work-stole-2": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/ari-work-stole-2-400.avif",
+        "800": "assets/img/ari-work-stole-2-800.avif",
+        "1200": "assets/img/ari-work-stole-2-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/ari-work-stole-2-400.webp",
+        "800": "assets/img/ari-work-stole-2-800.webp"
+      },
+      "fallback": "assets/img/ari-work-stole-2-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/ari-work-stole-2.jpeg"
+    },
+    "ari-work-stole-3": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/ari-work-stole-3-400.avif",
+        "800": "assets/img/ari-work-stole-3-800.avif",
+        "1200": "assets/img/ari-work-stole-3-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/ari-work-stole-3-400.webp",
+        "800": "assets/img/ari-work-stole-3-800.webp"
+      },
+      "fallback": "assets/img/ari-work-stole-3-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/ari-work-stole-3.jpeg"
+    },
+    "check-kashmir-1": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/check-kashmir-1-400.avif",
+        "800": "assets/img/check-kashmir-1-800.avif",
+        "1200": "assets/img/check-kashmir-1-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/check-kashmir-1-400.webp",
+        "800": "assets/img/check-kashmir-1-800.webp"
+      },
+      "fallback": "assets/img/check-kashmir-1-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/check-kashmir-1.jpeg"
+    },
+    "check-kashmir-2": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/check-kashmir-2-400.avif",
+        "800": "assets/img/check-kashmir-2-800.avif",
+        "1200": "assets/img/check-kashmir-2-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/check-kashmir-2-400.webp",
+        "800": "assets/img/check-kashmir-2-800.webp"
+      },
+      "fallback": "assets/img/check-kashmir-2-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/check-kashmir-2.jpeg"
+    },
+    "check-kashmir-3": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/check-kashmir-3-400.avif",
+        "800": "assets/img/check-kashmir-3-800.avif",
+        "1200": "assets/img/check-kashmir-3-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/check-kashmir-3-400.webp",
+        "800": "assets/img/check-kashmir-3-800.webp"
+      },
+      "fallback": "assets/img/check-kashmir-3-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/check-kashmir-3.jpeg"
+    },
+    "check-kashmir-4": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/check-kashmir-4-400.avif",
+        "800": "assets/img/check-kashmir-4-800.avif",
+        "1200": "assets/img/check-kashmir-4-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/check-kashmir-4-400.webp",
+        "800": "assets/img/check-kashmir-4-800.webp"
+      },
+      "fallback": "assets/img/check-kashmir-4-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/check-kashmir-4.jpeg"
+    },
+    "check-kashmir-blue-1": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/check-kashmir-blue-1-400.avif",
+        "800": "assets/img/check-kashmir-blue-1-800.avif",
+        "1200": "assets/img/check-kashmir-blue-1-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/check-kashmir-blue-1-400.webp",
+        "800": "assets/img/check-kashmir-blue-1-800.webp"
+      },
+      "fallback": "assets/img/check-kashmir-blue-1-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/check-kashmir-blue-1.jpeg"
+    },
+    "check-kashmir-blue-2": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/check-kashmir-blue-2-400.avif",
+        "800": "assets/img/check-kashmir-blue-2-800.avif",
+        "1200": "assets/img/check-kashmir-blue-2-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/check-kashmir-blue-2-400.webp",
+        "800": "assets/img/check-kashmir-blue-2-800.webp"
+      },
+      "fallback": "assets/img/check-kashmir-blue-2-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/check-kashmir-blue-2.jpeg"
+    },
+    "check-kashmir-blue-3": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/check-kashmir-blue-3-400.avif",
+        "800": "assets/img/check-kashmir-blue-3-800.avif",
+        "1200": "assets/img/check-kashmir-blue-3-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/check-kashmir-blue-3-400.webp",
+        "800": "assets/img/check-kashmir-blue-3-800.webp"
+      },
+      "fallback": "assets/img/check-kashmir-blue-3-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/check-kashmir-blue-3.jpeg"
+    },
+    "check-kashmir-blue-4": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/check-kashmir-blue-4-400.avif",
+        "800": "assets/img/check-kashmir-blue-4-800.avif",
+        "1200": "assets/img/check-kashmir-blue-4-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/check-kashmir-blue-4-400.webp",
+        "800": "assets/img/check-kashmir-blue-4-800.webp"
+      },
+      "fallback": "assets/img/check-kashmir-blue-4-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/check-kashmir-blue-4.jpeg"
+    },
+    "durbar-carpet": {
+      "w": 1200,
+      "h": 2560,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/durbar-carpet-400.avif",
+        "800": "assets/img/durbar-carpet-800.avif",
+        "1200": "assets/img/durbar-carpet-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/durbar-carpet-400.webp",
+        "800": "assets/img/durbar-carpet-800.webp"
+      },
+      "fallback": "assets/img/durbar-carpet-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/durbar-carpet.webp"
+    },
+    "embroidered-pashmina": {
+      "w": 1600,
+      "h": 1200,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/embroidered-pashmina-400.avif",
+        "800": "assets/img/embroidered-pashmina-800.avif",
+        "1200": "assets/img/embroidered-pashmina-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/embroidered-pashmina-400.webp",
+        "800": "assets/img/embroidered-pashmina-800.webp"
+      },
+      "fallback": "assets/img/embroidered-pashmina-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/embroidered-pashmina.webp"
+    },
+    "embroidery-pashmina-1": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/embroidery-pashmina-1-400.avif",
+        "800": "assets/img/embroidery-pashmina-1-800.avif",
+        "1200": "assets/img/embroidery-pashmina-1-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/embroidery-pashmina-1-400.webp",
+        "800": "assets/img/embroidery-pashmina-1-800.webp"
+      },
+      "fallback": "assets/img/embroidery-pashmina-1-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/embroidery-pashmina-1.jpeg"
+    },
+    "embroidery-pashmina-2": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/embroidery-pashmina-2-400.avif",
+        "800": "assets/img/embroidery-pashmina-2-800.avif",
+        "1200": "assets/img/embroidery-pashmina-2-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/embroidery-pashmina-2-400.webp",
+        "800": "assets/img/embroidery-pashmina-2-800.webp"
+      },
+      "fallback": "assets/img/embroidery-pashmina-2-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/embroidery-pashmina-2.jpeg"
+    },
+    "embroidery-pashmina-3": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/embroidery-pashmina-3-400.avif",
+        "800": "assets/img/embroidery-pashmina-3-800.avif",
+        "1200": "assets/img/embroidery-pashmina-3-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/embroidery-pashmina-3-400.webp",
+        "800": "assets/img/embroidery-pashmina-3-800.webp"
+      },
+      "fallback": "assets/img/embroidery-pashmina-3-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/embroidery-pashmina-3.jpeg"
+    },
+    "fine-kashmiri-wool-1": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/fine-kashmiri-wool-1-400.avif",
+        "800": "assets/img/fine-kashmiri-wool-1-800.avif",
+        "1200": "assets/img/fine-kashmiri-wool-1-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/fine-kashmiri-wool-1-400.webp",
+        "800": "assets/img/fine-kashmiri-wool-1-800.webp"
+      },
+      "fallback": "assets/img/fine-kashmiri-wool-1-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/fine-kashmiri-wool-1.jpeg"
+    },
+    "fine-kashmiri-wool-2": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/fine-kashmiri-wool-2-400.avif",
+        "800": "assets/img/fine-kashmiri-wool-2-800.avif",
+        "1200": "assets/img/fine-kashmiri-wool-2-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/fine-kashmiri-wool-2-400.webp",
+        "800": "assets/img/fine-kashmiri-wool-2-800.webp"
+      },
+      "fallback": "assets/img/fine-kashmiri-wool-2-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/fine-kashmiri-wool-2.jpeg"
+    },
+    "fine-kashmiri-wool-3": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/fine-kashmiri-wool-3-400.avif",
+        "800": "assets/img/fine-kashmiri-wool-3-800.avif",
+        "1200": "assets/img/fine-kashmiri-wool-3-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/fine-kashmiri-wool-3-400.webp",
+        "800": "assets/img/fine-kashmiri-wool-3-800.webp"
+      },
+      "fallback": "assets/img/fine-kashmiri-wool-3-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/fine-kashmiri-wool-3.jpeg"
+    },
+    "fine-kashmiri-wool-4": {
+      "w": 1600,
+      "h": 1200,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/fine-kashmiri-wool-4-400.avif",
+        "800": "assets/img/fine-kashmiri-wool-4-800.avif",
+        "1200": "assets/img/fine-kashmiri-wool-4-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/fine-kashmiri-wool-4-400.webp",
+        "800": "assets/img/fine-kashmiri-wool-4-800.webp"
+      },
+      "fallback": "assets/img/fine-kashmiri-wool-4-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/fine-kashmiri-wool-4.jpeg"
+    },
+    "fine-kashmiri-wool-paisley-1": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/fine-kashmiri-wool-paisley-1-400.avif",
+        "800": "assets/img/fine-kashmiri-wool-paisley-1-800.avif",
+        "1200": "assets/img/fine-kashmiri-wool-paisley-1-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/fine-kashmiri-wool-paisley-1-400.webp",
+        "800": "assets/img/fine-kashmiri-wool-paisley-1-800.webp"
+      },
+      "fallback": "assets/img/fine-kashmiri-wool-paisley-1-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/fine-kashmiri-wool-paisley-1.jpeg"
+    },
+    "fine-kashmiri-wool-paisley-2": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/fine-kashmiri-wool-paisley-2-400.avif",
+        "800": "assets/img/fine-kashmiri-wool-paisley-2-800.avif",
+        "1200": "assets/img/fine-kashmiri-wool-paisley-2-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/fine-kashmiri-wool-paisley-2-400.webp",
+        "800": "assets/img/fine-kashmiri-wool-paisley-2-800.webp"
+      },
+      "fallback": "assets/img/fine-kashmiri-wool-paisley-2-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/fine-kashmiri-wool-paisley-2.jpeg"
+    },
+    "fine-kashmiri-wool-paisley-3": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/fine-kashmiri-wool-paisley-3-400.avif",
+        "800": "assets/img/fine-kashmiri-wool-paisley-3-800.avif",
+        "1200": "assets/img/fine-kashmiri-wool-paisley-3-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/fine-kashmiri-wool-paisley-3-400.webp",
+        "800": "assets/img/fine-kashmiri-wool-paisley-3-800.webp"
+      },
+      "fallback": "assets/img/fine-kashmiri-wool-paisley-3-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/fine-kashmiri-wool-paisley-3.jpeg"
+    },
+    "fine-kashmiri-wool-paisley-4": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/fine-kashmiri-wool-paisley-4-400.avif",
+        "800": "assets/img/fine-kashmiri-wool-paisley-4-800.avif",
+        "1200": "assets/img/fine-kashmiri-wool-paisley-4-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/fine-kashmiri-wool-paisley-4-400.webp",
+        "800": "assets/img/fine-kashmiri-wool-paisley-4-800.webp"
+      },
+      "fallback": "assets/img/fine-kashmiri-wool-paisley-4-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/fine-kashmiri-wool-paisley-4.jpeg"
+    },
+    "handwoven-pashmina": {
+      "w": 1400,
+      "h": 1867,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/handwoven-pashmina-400.avif",
+        "800": "assets/img/handwoven-pashmina-800.avif",
+        "1200": "assets/img/handwoven-pashmina-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/handwoven-pashmina-400.webp",
+        "800": "assets/img/handwoven-pashmina-800.webp"
+      },
+      "fallback": "assets/img/handwoven-pashmina-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/handwoven-pashmina.webp"
+    },
+    "ikkat-blue-stripe-1": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/ikkat-blue-stripe-1-400.avif",
+        "800": "assets/img/ikkat-blue-stripe-1-800.avif",
+        "1200": "assets/img/ikkat-blue-stripe-1-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/ikkat-blue-stripe-1-400.webp",
+        "800": "assets/img/ikkat-blue-stripe-1-800.webp"
+      },
+      "fallback": "assets/img/ikkat-blue-stripe-1-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/ikkat-blue-stripe-1.jpeg"
+    },
+    "ikkat-blue-stripe-2": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/ikkat-blue-stripe-2-400.avif",
+        "800": "assets/img/ikkat-blue-stripe-2-800.avif",
+        "1200": "assets/img/ikkat-blue-stripe-2-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/ikkat-blue-stripe-2-400.webp",
+        "800": "assets/img/ikkat-blue-stripe-2-800.webp"
+      },
+      "fallback": "assets/img/ikkat-blue-stripe-2-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/ikkat-blue-stripe-2.jpeg"
+    },
+    "ikkat-blue-stripe-3": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/ikkat-blue-stripe-3-400.avif",
+        "800": "assets/img/ikkat-blue-stripe-3-800.avif",
+        "1200": "assets/img/ikkat-blue-stripe-3-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/ikkat-blue-stripe-3-400.webp",
+        "800": "assets/img/ikkat-blue-stripe-3-800.webp"
+      },
+      "fallback": "assets/img/ikkat-blue-stripe-3-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/ikkat-blue-stripe-3.jpeg"
+    },
+    "ikkat-blue-stripe-4": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/ikkat-blue-stripe-4-400.avif",
+        "800": "assets/img/ikkat-blue-stripe-4-800.avif",
+        "1200": "assets/img/ikkat-blue-stripe-4-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/ikkat-blue-stripe-4-400.webp",
+        "800": "assets/img/ikkat-blue-stripe-4-800.webp"
+      },
+      "fallback": "assets/img/ikkat-blue-stripe-4-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/ikkat-blue-stripe-4.jpeg"
+    },
+    "ikkat-fine-kashmir-1": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/ikkat-fine-kashmir-1-400.avif",
+        "800": "assets/img/ikkat-fine-kashmir-1-800.avif",
+        "1200": "assets/img/ikkat-fine-kashmir-1-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/ikkat-fine-kashmir-1-400.webp",
+        "800": "assets/img/ikkat-fine-kashmir-1-800.webp"
+      },
+      "fallback": "assets/img/ikkat-fine-kashmir-1-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/ikkat-fine-kashmir-1.jpeg"
+    },
+    "ikkat-fine-kashmir-2": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/ikkat-fine-kashmir-2-400.avif",
+        "800": "assets/img/ikkat-fine-kashmir-2-800.avif",
+        "1200": "assets/img/ikkat-fine-kashmir-2-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/ikkat-fine-kashmir-2-400.webp",
+        "800": "assets/img/ikkat-fine-kashmir-2-800.webp"
+      },
+      "fallback": "assets/img/ikkat-fine-kashmir-2-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/ikkat-fine-kashmir-2.jpeg"
+    },
+    "ikkat-fine-kashmir-3": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/ikkat-fine-kashmir-3-400.avif",
+        "800": "assets/img/ikkat-fine-kashmir-3-800.avif",
+        "1200": "assets/img/ikkat-fine-kashmir-3-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/ikkat-fine-kashmir-3-400.webp",
+        "800": "assets/img/ikkat-fine-kashmir-3-800.webp"
+      },
+      "fallback": "assets/img/ikkat-fine-kashmir-3-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/ikkat-fine-kashmir-3.jpeg"
+    },
+    "ikkat-fine-kashmir-4": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/ikkat-fine-kashmir-4-400.avif",
+        "800": "assets/img/ikkat-fine-kashmir-4-800.avif",
+        "1200": "assets/img/ikkat-fine-kashmir-4-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/ikkat-fine-kashmir-4-400.webp",
+        "800": "assets/img/ikkat-fine-kashmir-4-800.webp"
+      },
+      "fallback": "assets/img/ikkat-fine-kashmir-4-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/ikkat-fine-kashmir-4.jpeg"
+    },
+    "jamawar-pure-pashmina-1": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/jamawar-pure-pashmina-1-400.avif",
+        "800": "assets/img/jamawar-pure-pashmina-1-800.avif",
+        "1200": "assets/img/jamawar-pure-pashmina-1-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/jamawar-pure-pashmina-1-400.webp",
+        "800": "assets/img/jamawar-pure-pashmina-1-800.webp"
+      },
+      "fallback": "assets/img/jamawar-pure-pashmina-1-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/jamawar-pure-pashmina-1.jpeg"
+    },
+    "jamawar-pure-pashmina-2": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/jamawar-pure-pashmina-2-400.avif",
+        "800": "assets/img/jamawar-pure-pashmina-2-800.avif",
+        "1200": "assets/img/jamawar-pure-pashmina-2-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/jamawar-pure-pashmina-2-400.webp",
+        "800": "assets/img/jamawar-pure-pashmina-2-800.webp"
+      },
+      "fallback": "assets/img/jamawar-pure-pashmina-2-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/jamawar-pure-pashmina-2.jpeg"
+    },
+    "jamawar-pure-pashmina-3": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/jamawar-pure-pashmina-3-400.avif",
+        "800": "assets/img/jamawar-pure-pashmina-3-800.avif",
+        "1200": "assets/img/jamawar-pure-pashmina-3-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/jamawar-pure-pashmina-3-400.webp",
+        "800": "assets/img/jamawar-pure-pashmina-3-800.webp"
+      },
+      "fallback": "assets/img/jamawar-pure-pashmina-3-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/jamawar-pure-pashmina-3.jpeg"
+    },
+    "jamawar-shawl-1": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/jamawar-shawl-1-400.avif",
+        "800": "assets/img/jamawar-shawl-1-800.avif",
+        "1200": "assets/img/jamawar-shawl-1-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/jamawar-shawl-1-400.webp",
+        "800": "assets/img/jamawar-shawl-1-800.webp"
+      },
+      "fallback": "assets/img/jamawar-shawl-1-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/jamawar-shawl-1.jpeg"
+    },
+    "jamawar-shawl-2": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/jamawar-shawl-2-400.avif",
+        "800": "assets/img/jamawar-shawl-2-800.avif",
+        "1200": "assets/img/jamawar-shawl-2-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/jamawar-shawl-2-400.webp",
+        "800": "assets/img/jamawar-shawl-2-800.webp"
+      },
+      "fallback": "assets/img/jamawar-shawl-2-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/jamawar-shawl-2.jpeg"
+    },
+    "jamawar-shawl-3": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/jamawar-shawl-3-400.avif",
+        "800": "assets/img/jamawar-shawl-3-800.avif",
+        "1200": "assets/img/jamawar-shawl-3-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/jamawar-shawl-3-400.webp",
+        "800": "assets/img/jamawar-shawl-3-800.webp"
+      },
+      "fallback": "assets/img/jamawar-shawl-3-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/jamawar-shawl-3.jpeg"
+    },
+    "jamawar-shawl-4": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/jamawar-shawl-4-400.avif",
+        "800": "assets/img/jamawar-shawl-4-800.avif",
+        "1200": "assets/img/jamawar-shawl-4-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/jamawar-shawl-4-400.webp",
+        "800": "assets/img/jamawar-shawl-4-800.webp"
+      },
+      "fallback": "assets/img/jamawar-shawl-4-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/jamawar-shawl-4.jpeg"
+    },
+    "jamawar-shawl-ivory-blue-1": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/jamawar-shawl-ivory-blue-1-400.avif",
+        "800": "assets/img/jamawar-shawl-ivory-blue-1-800.avif",
+        "1200": "assets/img/jamawar-shawl-ivory-blue-1-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/jamawar-shawl-ivory-blue-1-400.webp",
+        "800": "assets/img/jamawar-shawl-ivory-blue-1-800.webp"
+      },
+      "fallback": "assets/img/jamawar-shawl-ivory-blue-1-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/jamawar-shawl-ivory-blue-1.jpeg"
+    },
+    "jamawar-shawl-ivory-blue-2": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/jamawar-shawl-ivory-blue-2-400.avif",
+        "800": "assets/img/jamawar-shawl-ivory-blue-2-800.avif",
+        "1200": "assets/img/jamawar-shawl-ivory-blue-2-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/jamawar-shawl-ivory-blue-2-400.webp",
+        "800": "assets/img/jamawar-shawl-ivory-blue-2-800.webp"
+      },
+      "fallback": "assets/img/jamawar-shawl-ivory-blue-2-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/jamawar-shawl-ivory-blue-2.jpeg"
+    },
+    "jamawar-shawl-ivory-blue-3": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/jamawar-shawl-ivory-blue-3-400.avif",
+        "800": "assets/img/jamawar-shawl-ivory-blue-3-800.avif",
+        "1200": "assets/img/jamawar-shawl-ivory-blue-3-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/jamawar-shawl-ivory-blue-3-400.webp",
+        "800": "assets/img/jamawar-shawl-ivory-blue-3-800.webp"
+      },
+      "fallback": "assets/img/jamawar-shawl-ivory-blue-3-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/jamawar-shawl-ivory-blue-3.jpeg"
+    },
+    "jamawar-silk-copper-1": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/jamawar-silk-copper-1-400.avif",
+        "800": "assets/img/jamawar-silk-copper-1-800.avif",
+        "1200": "assets/img/jamawar-silk-copper-1-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/jamawar-silk-copper-1-400.webp",
+        "800": "assets/img/jamawar-silk-copper-1-800.webp"
+      },
+      "fallback": "assets/img/jamawar-silk-copper-1-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/jamawar-silk-copper-1.jpeg"
+    },
+    "jamawar-silk-copper-2": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/jamawar-silk-copper-2-400.avif",
+        "800": "assets/img/jamawar-silk-copper-2-800.avif",
+        "1200": "assets/img/jamawar-silk-copper-2-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/jamawar-silk-copper-2-400.webp",
+        "800": "assets/img/jamawar-silk-copper-2-800.webp"
+      },
+      "fallback": "assets/img/jamawar-silk-copper-2-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/jamawar-silk-copper-2.jpeg"
+    },
+    "jamawar-silk-copper-3": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/jamawar-silk-copper-3-400.avif",
+        "800": "assets/img/jamawar-silk-copper-3-800.avif",
+        "1200": "assets/img/jamawar-silk-copper-3-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/jamawar-silk-copper-3-400.webp",
+        "800": "assets/img/jamawar-silk-copper-3-800.webp"
+      },
+      "fallback": "assets/img/jamawar-silk-copper-3-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/jamawar-silk-copper-3.jpeg"
+    },
+    "jamawar-stoel-1": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/jamawar-stoel-1-400.avif",
+        "800": "assets/img/jamawar-stoel-1-800.avif",
+        "1200": "assets/img/jamawar-stoel-1-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/jamawar-stoel-1-400.webp",
+        "800": "assets/img/jamawar-stoel-1-800.webp"
+      },
+      "fallback": "assets/img/jamawar-stoel-1-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/jamawar-stoel-1.jpeg"
+    },
+    "jamawar-stoel-2": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/jamawar-stoel-2-400.avif",
+        "800": "assets/img/jamawar-stoel-2-800.avif",
+        "1200": "assets/img/jamawar-stoel-2-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/jamawar-stoel-2-400.webp",
+        "800": "assets/img/jamawar-stoel-2-800.webp"
+      },
+      "fallback": "assets/img/jamawar-stoel-2-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/jamawar-stoel-2.jpeg"
+    },
+    "jamawar-stoel-3": {
+      "w": 1600,
+      "h": 1200,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/jamawar-stoel-3-400.avif",
+        "800": "assets/img/jamawar-stoel-3-800.avif",
+        "1200": "assets/img/jamawar-stoel-3-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/jamawar-stoel-3-400.webp",
+        "800": "assets/img/jamawar-stoel-3-800.webp"
+      },
+      "fallback": "assets/img/jamawar-stoel-3-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/jamawar-stoel-3.jpeg"
+    },
+    "jamawar-stole-1": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/jamawar-stole-1-400.avif",
+        "800": "assets/img/jamawar-stole-1-800.avif",
+        "1200": "assets/img/jamawar-stole-1-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/jamawar-stole-1-400.webp",
+        "800": "assets/img/jamawar-stole-1-800.webp"
+      },
+      "fallback": "assets/img/jamawar-stole-1-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/jamawar-stole-1.jpeg"
+    },
+    "jamawar-stole-2": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/jamawar-stole-2-400.avif",
+        "800": "assets/img/jamawar-stole-2-800.avif",
+        "1200": "assets/img/jamawar-stole-2-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/jamawar-stole-2-400.webp",
+        "800": "assets/img/jamawar-stole-2-800.webp"
+      },
+      "fallback": "assets/img/jamawar-stole-2-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/jamawar-stole-2.jpeg"
+    },
+    "jamawar-stole-3": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/jamawar-stole-3-400.avif",
+        "800": "assets/img/jamawar-stole-3-800.avif",
+        "1200": "assets/img/jamawar-stole-3-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/jamawar-stole-3-400.webp",
+        "800": "assets/img/jamawar-stole-3-800.webp"
+      },
+      "fallback": "assets/img/jamawar-stole-3-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/jamawar-stole-3.jpeg"
+    },
+    "jamawar-stole-red-1": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/jamawar-stole-red-1-400.avif",
+        "800": "assets/img/jamawar-stole-red-1-800.avif",
+        "1200": "assets/img/jamawar-stole-red-1-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/jamawar-stole-red-1-400.webp",
+        "800": "assets/img/jamawar-stole-red-1-800.webp"
+      },
+      "fallback": "assets/img/jamawar-stole-red-1-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/jamawar-stole-red-1.jpeg"
+    },
+    "jamawar-stole-red-2": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/jamawar-stole-red-2-400.avif",
+        "800": "assets/img/jamawar-stole-red-2-800.avif",
+        "1200": "assets/img/jamawar-stole-red-2-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/jamawar-stole-red-2-400.webp",
+        "800": "assets/img/jamawar-stole-red-2-800.webp"
+      },
+      "fallback": "assets/img/jamawar-stole-red-2-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/jamawar-stole-red-2.jpeg"
+    },
+    "jamawar-stole-red-3": {
+      "w": 1204,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/jamawar-stole-red-3-400.avif",
+        "800": "assets/img/jamawar-stole-red-3-800.avif",
+        "1200": "assets/img/jamawar-stole-red-3-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/jamawar-stole-red-3-400.webp",
+        "800": "assets/img/jamawar-stole-red-3-800.webp"
+      },
+      "fallback": "assets/img/jamawar-stole-red-3-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/jamawar-stole-red-3.jpeg"
+    },
+    "kalamkari-ivory-1": {
+      "w": 960,
+      "h": 1280,
+      "widths": [
+        400,
+        800
+      ],
+      "avif": {
+        "400": "assets/img/kalamkari-ivory-1-400.avif",
+        "800": "assets/img/kalamkari-ivory-1-800.avif"
+      },
+      "webp": {
+        "400": "assets/img/kalamkari-ivory-1-400.webp",
+        "800": "assets/img/kalamkari-ivory-1-800.webp"
+      },
+      "fallback": "assets/img/kalamkari-ivory-1-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/kalamkari-ivory-1.jpeg"
+    },
+    "kalamkari-ivory-2": {
+      "w": 960,
+      "h": 1280,
+      "widths": [
+        400,
+        800
+      ],
+      "avif": {
+        "400": "assets/img/kalamkari-ivory-2-400.avif",
+        "800": "assets/img/kalamkari-ivory-2-800.avif"
+      },
+      "webp": {
+        "400": "assets/img/kalamkari-ivory-2-400.webp",
+        "800": "assets/img/kalamkari-ivory-2-800.webp"
+      },
+      "fallback": "assets/img/kalamkari-ivory-2-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/kalamkari-ivory-2.jpeg"
+    },
+    "kalamkari-ivory-3": {
+      "w": 963,
+      "h": 1280,
+      "widths": [
+        400,
+        800
+      ],
+      "avif": {
+        "400": "assets/img/kalamkari-ivory-3-400.avif",
+        "800": "assets/img/kalamkari-ivory-3-800.avif"
+      },
+      "webp": {
+        "400": "assets/img/kalamkari-ivory-3-400.webp",
+        "800": "assets/img/kalamkari-ivory-3-800.webp"
+      },
+      "fallback": "assets/img/kalamkari-ivory-3-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/kalamkari-ivory-3.jpeg"
+    },
+    "kani-ivory-paisley-1": {
+      "w": 960,
+      "h": 1280,
+      "widths": [
+        400,
+        800
+      ],
+      "avif": {
+        "400": "assets/img/kani-ivory-paisley-1-400.avif",
+        "800": "assets/img/kani-ivory-paisley-1-800.avif"
+      },
+      "webp": {
+        "400": "assets/img/kani-ivory-paisley-1-400.webp",
+        "800": "assets/img/kani-ivory-paisley-1-800.webp"
+      },
+      "fallback": "assets/img/kani-ivory-paisley-1-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/kani-ivory-paisley-1.jpeg"
+    },
+    "kani-ivory-paisley-2": {
+      "w": 960,
+      "h": 1280,
+      "widths": [
+        400,
+        800
+      ],
+      "avif": {
+        "400": "assets/img/kani-ivory-paisley-2-400.avif",
+        "800": "assets/img/kani-ivory-paisley-2-800.avif"
+      },
+      "webp": {
+        "400": "assets/img/kani-ivory-paisley-2-400.webp",
+        "800": "assets/img/kani-ivory-paisley-2-800.webp"
+      },
+      "fallback": "assets/img/kani-ivory-paisley-2-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/kani-ivory-paisley-2.jpeg"
+    },
+    "kani-ivory-paisley-3": {
+      "w": 960,
+      "h": 1280,
+      "widths": [
+        400,
+        800
+      ],
+      "avif": {
+        "400": "assets/img/kani-ivory-paisley-3-400.avif",
+        "800": "assets/img/kani-ivory-paisley-3-800.avif"
+      },
+      "webp": {
+        "400": "assets/img/kani-ivory-paisley-3-400.webp",
+        "800": "assets/img/kani-ivory-paisley-3-800.webp"
+      },
+      "fallback": "assets/img/kani-ivory-paisley-3-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/kani-ivory-paisley-3.jpeg"
+    },
+    "kani-ivory-paisley-4": {
+      "w": 960,
+      "h": 1280,
+      "widths": [
+        400,
+        800
+      ],
+      "avif": {
+        "400": "assets/img/kani-ivory-paisley-4-400.avif",
+        "800": "assets/img/kani-ivory-paisley-4-800.avif"
+      },
+      "webp": {
+        "400": "assets/img/kani-ivory-paisley-4-400.webp",
+        "800": "assets/img/kani-ivory-paisley-4-800.webp"
+      },
+      "fallback": "assets/img/kani-ivory-paisley-4-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/kani-ivory-paisley-4.jpeg"
+    },
+    "kani-navy-floral-1": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/kani-navy-floral-1-400.avif",
+        "800": "assets/img/kani-navy-floral-1-800.avif",
+        "1200": "assets/img/kani-navy-floral-1-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/kani-navy-floral-1-400.webp",
+        "800": "assets/img/kani-navy-floral-1-800.webp"
+      },
+      "fallback": "assets/img/kani-navy-floral-1-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/kani-navy-floral-1.jpeg"
+    },
+    "kani-navy-floral-2": {
+      "w": 960,
+      "h": 1280,
+      "widths": [
+        400,
+        800
+      ],
+      "avif": {
+        "400": "assets/img/kani-navy-floral-2-400.avif",
+        "800": "assets/img/kani-navy-floral-2-800.avif"
+      },
+      "webp": {
+        "400": "assets/img/kani-navy-floral-2-400.webp",
+        "800": "assets/img/kani-navy-floral-2-800.webp"
+      },
+      "fallback": "assets/img/kani-navy-floral-2-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/kani-navy-floral-2.jpeg"
+    },
+    "kani-navy-floral-3": {
+      "w": 960,
+      "h": 1280,
+      "widths": [
+        400,
+        800
+      ],
+      "avif": {
+        "400": "assets/img/kani-navy-floral-3-400.avif",
+        "800": "assets/img/kani-navy-floral-3-800.avif"
+      },
+      "webp": {
+        "400": "assets/img/kani-navy-floral-3-400.webp",
+        "800": "assets/img/kani-navy-floral-3-800.webp"
+      },
+      "fallback": "assets/img/kani-navy-floral-3-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/kani-navy-floral-3.jpeg"
+    },
+    "kani-navy-floral-4": {
+      "w": 960,
+      "h": 1280,
+      "widths": [
+        400,
+        800
+      ],
+      "avif": {
+        "400": "assets/img/kani-navy-floral-4-400.avif",
+        "800": "assets/img/kani-navy-floral-4-800.avif"
+      },
+      "webp": {
+        "400": "assets/img/kani-navy-floral-4-400.webp",
+        "800": "assets/img/kani-navy-floral-4-800.webp"
+      },
+      "fallback": "assets/img/kani-navy-floral-4-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/kani-navy-floral-4.jpeg"
+    },
+    "kashmiri-check-1": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/kashmiri-check-1-400.avif",
+        "800": "assets/img/kashmiri-check-1-800.avif",
+        "1200": "assets/img/kashmiri-check-1-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/kashmiri-check-1-400.webp",
+        "800": "assets/img/kashmiri-check-1-800.webp"
+      },
+      "fallback": "assets/img/kashmiri-check-1-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/kashmiri-check-1.jpeg"
+    },
+    "kashmiri-check-2": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/kashmiri-check-2-400.avif",
+        "800": "assets/img/kashmiri-check-2-800.avif",
+        "1200": "assets/img/kashmiri-check-2-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/kashmiri-check-2-400.webp",
+        "800": "assets/img/kashmiri-check-2-800.webp"
+      },
+      "fallback": "assets/img/kashmiri-check-2-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/kashmiri-check-2.jpeg"
+    },
+    "kashmiri-check-3": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/kashmiri-check-3-400.avif",
+        "800": "assets/img/kashmiri-check-3-800.avif",
+        "1200": "assets/img/kashmiri-check-3-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/kashmiri-check-3-400.webp",
+        "800": "assets/img/kashmiri-check-3-800.webp"
+      },
+      "fallback": "assets/img/kashmiri-check-3-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/kashmiri-check-3.jpeg"
+    },
+    "kashmiri-designed-1": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/kashmiri-designed-1-400.avif",
+        "800": "assets/img/kashmiri-designed-1-800.avif",
+        "1200": "assets/img/kashmiri-designed-1-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/kashmiri-designed-1-400.webp",
+        "800": "assets/img/kashmiri-designed-1-800.webp"
+      },
+      "fallback": "assets/img/kashmiri-designed-1-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/kashmiri-designed-1.jpeg"
+    },
+    "kashmiri-designed-2": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/kashmiri-designed-2-400.avif",
+        "800": "assets/img/kashmiri-designed-2-800.avif",
+        "1200": "assets/img/kashmiri-designed-2-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/kashmiri-designed-2-400.webp",
+        "800": "assets/img/kashmiri-designed-2-800.webp"
+      },
+      "fallback": "assets/img/kashmiri-designed-2-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/kashmiri-designed-2.jpeg"
+    },
+    "kashmiri-designed-3": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/kashmiri-designed-3-400.avif",
+        "800": "assets/img/kashmiri-designed-3-800.avif",
+        "1200": "assets/img/kashmiri-designed-3-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/kashmiri-designed-3-400.webp",
+        "800": "assets/img/kashmiri-designed-3-800.webp"
+      },
+      "fallback": "assets/img/kashmiri-designed-3-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/kashmiri-designed-3.jpeg"
+    },
+    "kashmiri-designed-4": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/kashmiri-designed-4-400.avif",
+        "800": "assets/img/kashmiri-designed-4-800.avif",
+        "1200": "assets/img/kashmiri-designed-4-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/kashmiri-designed-4-400.webp",
+        "800": "assets/img/kashmiri-designed-4-800.webp"
+      },
+      "fallback": "assets/img/kashmiri-designed-4-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/kashmiri-designed-4.jpeg"
+    },
+    "kashmiri-embroidery-pashmina-1": {
+      "w": 433,
+      "h": 577,
+      "widths": [
+        400
+      ],
+      "avif": {
+        "400": "assets/img/kashmiri-embroidery-pashmina-1-400.avif"
+      },
+      "webp": {
+        "400": "assets/img/kashmiri-embroidery-pashmina-1-400.webp"
+      },
+      "fallback": "assets/img/kashmiri-embroidery-pashmina-1-400.webp",
+      "fallbackWidth": 400,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/kashmiri-embroidery-pashmina-1.jpeg"
+    },
+    "kashmiri-embroidery-pashmina-2": {
+      "w": 433,
+      "h": 577,
+      "widths": [
+        400
+      ],
+      "avif": {
+        "400": "assets/img/kashmiri-embroidery-pashmina-2-400.avif"
+      },
+      "webp": {
+        "400": "assets/img/kashmiri-embroidery-pashmina-2-400.webp"
+      },
+      "fallback": "assets/img/kashmiri-embroidery-pashmina-2-400.webp",
+      "fallbackWidth": 400,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/kashmiri-embroidery-pashmina-2.jpeg"
+    },
+    "kashmiri-embroidery-pashmina-3": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/kashmiri-embroidery-pashmina-3-400.avif",
+        "800": "assets/img/kashmiri-embroidery-pashmina-3-800.avif",
+        "1200": "assets/img/kashmiri-embroidery-pashmina-3-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/kashmiri-embroidery-pashmina-3-400.webp",
+        "800": "assets/img/kashmiri-embroidery-pashmina-3-800.webp"
+      },
+      "fallback": "assets/img/kashmiri-embroidery-pashmina-3-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/kashmiri-embroidery-pashmina-3.jpeg"
+    },
+    "kashmiri-embroidery-pashmina-4": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/kashmiri-embroidery-pashmina-4-400.avif",
+        "800": "assets/img/kashmiri-embroidery-pashmina-4-800.avif",
+        "1200": "assets/img/kashmiri-embroidery-pashmina-4-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/kashmiri-embroidery-pashmina-4-400.webp",
+        "800": "assets/img/kashmiri-embroidery-pashmina-4-800.webp"
+      },
+      "fallback": "assets/img/kashmiri-embroidery-pashmina-4-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/kashmiri-embroidery-pashmina-4.jpeg"
+    },
+    "kashmiri-gents-stole-1": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/kashmiri-gents-stole-1-400.avif",
+        "800": "assets/img/kashmiri-gents-stole-1-800.avif",
+        "1200": "assets/img/kashmiri-gents-stole-1-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/kashmiri-gents-stole-1-400.webp",
+        "800": "assets/img/kashmiri-gents-stole-1-800.webp"
+      },
+      "fallback": "assets/img/kashmiri-gents-stole-1-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/kashmiri-gents-stole-1.jpeg"
+    },
+    "kashmiri-gents-stole-2": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/kashmiri-gents-stole-2-400.avif",
+        "800": "assets/img/kashmiri-gents-stole-2-800.avif",
+        "1200": "assets/img/kashmiri-gents-stole-2-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/kashmiri-gents-stole-2-400.webp",
+        "800": "assets/img/kashmiri-gents-stole-2-800.webp"
+      },
+      "fallback": "assets/img/kashmiri-gents-stole-2-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/kashmiri-gents-stole-2.jpeg"
+    },
+    "kashmiri-gents-stole-3": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/kashmiri-gents-stole-3-400.avif",
+        "800": "assets/img/kashmiri-gents-stole-3-800.avif",
+        "1200": "assets/img/kashmiri-gents-stole-3-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/kashmiri-gents-stole-3-400.webp",
+        "800": "assets/img/kashmiri-gents-stole-3-800.webp"
+      },
+      "fallback": "assets/img/kashmiri-gents-stole-3-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/kashmiri-gents-stole-3.jpeg"
+    },
+    "kashmiri-wool-orange-1": {
+      "w": 960,
+      "h": 1280,
+      "widths": [
+        400,
+        800
+      ],
+      "avif": {
+        "400": "assets/img/kashmiri-wool-orange-1-400.avif",
+        "800": "assets/img/kashmiri-wool-orange-1-800.avif"
+      },
+      "webp": {
+        "400": "assets/img/kashmiri-wool-orange-1-400.webp",
+        "800": "assets/img/kashmiri-wool-orange-1-800.webp"
+      },
+      "fallback": "assets/img/kashmiri-wool-orange-1-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/kashmiri-wool-orange-1.jpeg"
+    },
+    "kashmiri-wool-orange-2": {
+      "w": 960,
+      "h": 1280,
+      "widths": [
+        400,
+        800
+      ],
+      "avif": {
+        "400": "assets/img/kashmiri-wool-orange-2-400.avif",
+        "800": "assets/img/kashmiri-wool-orange-2-800.avif"
+      },
+      "webp": {
+        "400": "assets/img/kashmiri-wool-orange-2-400.webp",
+        "800": "assets/img/kashmiri-wool-orange-2-800.webp"
+      },
+      "fallback": "assets/img/kashmiri-wool-orange-2-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/kashmiri-wool-orange-2.jpeg"
+    },
+    "kashmiri-wool-orange-3": {
+      "w": 963,
+      "h": 1280,
+      "widths": [
+        400,
+        800
+      ],
+      "avif": {
+        "400": "assets/img/kashmiri-wool-orange-3-400.avif",
+        "800": "assets/img/kashmiri-wool-orange-3-800.avif"
+      },
+      "webp": {
+        "400": "assets/img/kashmiri-wool-orange-3-400.webp",
+        "800": "assets/img/kashmiri-wool-orange-3-800.webp"
+      },
+      "fallback": "assets/img/kashmiri-wool-orange-3-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/kashmiri-wool-orange-3.jpeg"
+    },
+    "kashmiri-wool-orange-4": {
+      "w": 963,
+      "h": 1280,
+      "widths": [
+        400,
+        800
+      ],
+      "avif": {
+        "400": "assets/img/kashmiri-wool-orange-4-400.avif",
+        "800": "assets/img/kashmiri-wool-orange-4-800.avif"
+      },
+      "webp": {
+        "400": "assets/img/kashmiri-wool-orange-4-400.webp",
+        "800": "assets/img/kashmiri-wool-orange-4-800.webp"
+      },
+      "fallback": "assets/img/kashmiri-wool-orange-4-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/kashmiri-wool-orange-4.jpeg"
+    },
+    "ke-logo-mark": {
+      "w": 1011,
+      "h": 469,
+      "widths": [
+        160,
+        320
+      ],
+      "avif": {
+        "160": "assets/img/ke-logo-mark-160.avif",
+        "320": "assets/img/ke-logo-mark-320.avif"
+      },
+      "webp": {
+        "160": "assets/img/ke-logo-mark-160.webp",
+        "320": "assets/img/ke-logo-mark-320.webp"
+      },
+      "fallback": "assets/img/ke-logo-mark-320.webp",
+      "fallbackWidth": 320,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/ke-logo-mark.png"
+    },
+    "ke-logo": {
+      "w": 900,
+      "h": 600,
+      "widths": [
+        400,
+        800
+      ],
+      "avif": {
+        "400": "assets/img/ke-logo-400.avif",
+        "800": "assets/img/ke-logo-800.avif"
+      },
+      "webp": {
+        "400": "assets/img/ke-logo-400.webp",
+        "800": "assets/img/ke-logo-800.webp"
+      },
+      "fallback": "assets/img/ke-logo-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/ke-logo.png"
+    },
+    "ladies-kashmiri-shawl-1": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/ladies-kashmiri-shawl-1-400.avif",
+        "800": "assets/img/ladies-kashmiri-shawl-1-800.avif",
+        "1200": "assets/img/ladies-kashmiri-shawl-1-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/ladies-kashmiri-shawl-1-400.webp",
+        "800": "assets/img/ladies-kashmiri-shawl-1-800.webp"
+      },
+      "fallback": "assets/img/ladies-kashmiri-shawl-1-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/ladies-kashmiri-shawl-1.jpeg"
+    },
+    "ladies-kashmiri-shawl-2": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/ladies-kashmiri-shawl-2-400.avif",
+        "800": "assets/img/ladies-kashmiri-shawl-2-800.avif",
+        "1200": "assets/img/ladies-kashmiri-shawl-2-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/ladies-kashmiri-shawl-2-400.webp",
+        "800": "assets/img/ladies-kashmiri-shawl-2-800.webp"
+      },
+      "fallback": "assets/img/ladies-kashmiri-shawl-2-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/ladies-kashmiri-shawl-2.jpeg"
+    },
+    "ladies-pure-kashmiri-shawl-1": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/ladies-pure-kashmiri-shawl-1-400.avif",
+        "800": "assets/img/ladies-pure-kashmiri-shawl-1-800.avif",
+        "1200": "assets/img/ladies-pure-kashmiri-shawl-1-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/ladies-pure-kashmiri-shawl-1-400.webp",
+        "800": "assets/img/ladies-pure-kashmiri-shawl-1-800.webp"
+      },
+      "fallback": "assets/img/ladies-pure-kashmiri-shawl-1-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/ladies-pure-kashmiri-shawl-1.jpeg"
+    },
+    "ladies-pure-kashmiri-shawl-2": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/ladies-pure-kashmiri-shawl-2-400.avif",
+        "800": "assets/img/ladies-pure-kashmiri-shawl-2-800.avif",
+        "1200": "assets/img/ladies-pure-kashmiri-shawl-2-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/ladies-pure-kashmiri-shawl-2-400.webp",
+        "800": "assets/img/ladies-pure-kashmiri-shawl-2-800.webp"
+      },
+      "fallback": "assets/img/ladies-pure-kashmiri-shawl-2-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/ladies-pure-kashmiri-shawl-2.jpeg"
+    },
+    "mens-neck-scarf-1": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/mens-neck-scarf-1-400.avif",
+        "800": "assets/img/mens-neck-scarf-1-800.avif",
+        "1200": "assets/img/mens-neck-scarf-1-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/mens-neck-scarf-1-400.webp",
+        "800": "assets/img/mens-neck-scarf-1-800.webp"
+      },
+      "fallback": "assets/img/mens-neck-scarf-1-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/mens-neck-scarf-1.jpeg"
+    },
+    "mens-neck-scarf-2": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/mens-neck-scarf-2-400.avif",
+        "800": "assets/img/mens-neck-scarf-2-800.avif",
+        "1200": "assets/img/mens-neck-scarf-2-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/mens-neck-scarf-2-400.webp",
+        "800": "assets/img/mens-neck-scarf-2-800.webp"
+      },
+      "fallback": "assets/img/mens-neck-scarf-2-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/mens-neck-scarf-2.jpeg"
+    },
+    "mens-neck-scarf-3": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/mens-neck-scarf-3-400.avif",
+        "800": "assets/img/mens-neck-scarf-3-800.avif",
+        "1200": "assets/img/mens-neck-scarf-3-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/mens-neck-scarf-3-400.webp",
+        "800": "assets/img/mens-neck-scarf-3-800.webp"
+      },
+      "fallback": "assets/img/mens-neck-scarf-3-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/mens-neck-scarf-3.jpeg"
+    },
+    "mens-neck-scarf-4": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/mens-neck-scarf-4-400.avif",
+        "800": "assets/img/mens-neck-scarf-4-800.avif",
+        "1200": "assets/img/mens-neck-scarf-4-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/mens-neck-scarf-4-400.webp",
+        "800": "assets/img/mens-neck-scarf-4-800.webp"
+      },
+      "fallback": "assets/img/mens-neck-scarf-4-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/mens-neck-scarf-4.jpeg"
+    },
+    "mens-neck-scarf-5": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/mens-neck-scarf-5-400.avif",
+        "800": "assets/img/mens-neck-scarf-5-800.avif",
+        "1200": "assets/img/mens-neck-scarf-5-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/mens-neck-scarf-5-400.webp",
+        "800": "assets/img/mens-neck-scarf-5-800.webp"
+      },
+      "fallback": "assets/img/mens-neck-scarf-5-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/mens-neck-scarf-5.jpeg"
+    },
+    "mens-neck-scarf-6": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/mens-neck-scarf-6-400.avif",
+        "800": "assets/img/mens-neck-scarf-6-800.avif",
+        "1200": "assets/img/mens-neck-scarf-6-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/mens-neck-scarf-6-400.webp",
+        "800": "assets/img/mens-neck-scarf-6-800.webp"
+      },
+      "fallback": "assets/img/mens-neck-scarf-6-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/mens-neck-scarf-6.jpeg"
+    },
+    "mens-neck-scarf-7": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/mens-neck-scarf-7-400.avif",
+        "800": "assets/img/mens-neck-scarf-7-800.avif",
+        "1200": "assets/img/mens-neck-scarf-7-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/mens-neck-scarf-7-400.webp",
+        "800": "assets/img/mens-neck-scarf-7-800.webp"
+      },
+      "fallback": "assets/img/mens-neck-scarf-7-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/mens-neck-scarf-7.jpeg"
+    },
+    "mens-shawl-1": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/mens-shawl-1-400.avif",
+        "800": "assets/img/mens-shawl-1-800.avif",
+        "1200": "assets/img/mens-shawl-1-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/mens-shawl-1-400.webp",
+        "800": "assets/img/mens-shawl-1-800.webp"
+      },
+      "fallback": "assets/img/mens-shawl-1-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/mens-shawl-1.jpeg"
+    },
+    "mens-shawl-2": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/mens-shawl-2-400.avif",
+        "800": "assets/img/mens-shawl-2-800.avif",
+        "1200": "assets/img/mens-shawl-2-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/mens-shawl-2-400.webp",
+        "800": "assets/img/mens-shawl-2-800.webp"
+      },
+      "fallback": "assets/img/mens-shawl-2-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/mens-shawl-2.jpeg"
+    },
+    "mens-shawl-3": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/mens-shawl-3-400.avif",
+        "800": "assets/img/mens-shawl-3-800.avif",
+        "1200": "assets/img/mens-shawl-3-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/mens-shawl-3-400.webp",
+        "800": "assets/img/mens-shawl-3-800.webp"
+      },
+      "fallback": "assets/img/mens-shawl-3-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/mens-shawl-3.jpeg"
+    },
+    "millefleur-carpet": {
+      "w": 1400,
+      "h": 2291,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/millefleur-carpet-400.avif",
+        "800": "assets/img/millefleur-carpet-800.avif",
+        "1200": "assets/img/millefleur-carpet-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/millefleur-carpet-400.webp",
+        "800": "assets/img/millefleur-carpet-800.webp"
+      },
+      "fallback": "assets/img/millefleur-carpet-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/millefleur-carpet.webp"
+    },
+    "moon-light-stole-1": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/moon-light-stole-1-400.avif",
+        "800": "assets/img/moon-light-stole-1-800.avif",
+        "1200": "assets/img/moon-light-stole-1-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/moon-light-stole-1-400.webp",
+        "800": "assets/img/moon-light-stole-1-800.webp"
+      },
+      "fallback": "assets/img/moon-light-stole-1-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/moon-light-stole-1.jpeg"
+    },
+    "moon-light-stole-2": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/moon-light-stole-2-400.avif",
+        "800": "assets/img/moon-light-stole-2-800.avif",
+        "1200": "assets/img/moon-light-stole-2-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/moon-light-stole-2-400.webp",
+        "800": "assets/img/moon-light-stole-2-800.webp"
+      },
+      "fallback": "assets/img/moon-light-stole-2-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/moon-light-stole-2.jpeg"
+    },
+    "moon-light-stole-3": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/moon-light-stole-3-400.avif",
+        "800": "assets/img/moon-light-stole-3-800.avif",
+        "1200": "assets/img/moon-light-stole-3-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/moon-light-stole-3-400.webp",
+        "800": "assets/img/moon-light-stole-3-800.webp"
+      },
+      "fallback": "assets/img/moon-light-stole-3-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/moon-light-stole-3.jpeg"
+    },
+    "motif": {
+      "w": 1800,
+      "h": 751,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/motif-400.avif",
+        "800": "assets/img/motif-800.avif",
+        "1200": "assets/img/motif-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/motif-400.webp",
+        "800": "assets/img/motif-800.webp"
+      },
+      "fallback": "assets/img/motif-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/motif.webp"
+    },
+    "neck-scarf-gray-1": {
+      "w": 960,
+      "h": 1280,
+      "widths": [
+        400,
+        800
+      ],
+      "avif": {
+        "400": "assets/img/neck-scarf-gray-1-400.avif",
+        "800": "assets/img/neck-scarf-gray-1-800.avif"
+      },
+      "webp": {
+        "400": "assets/img/neck-scarf-gray-1-400.webp",
+        "800": "assets/img/neck-scarf-gray-1-800.webp"
+      },
+      "fallback": "assets/img/neck-scarf-gray-1-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/neck-scarf-gray-1.jpeg"
+    },
+    "neck-scarf-pink-1": {
+      "w": 963,
+      "h": 1280,
+      "widths": [
+        400,
+        800
+      ],
+      "avif": {
+        "400": "assets/img/neck-scarf-pink-1-400.avif",
+        "800": "assets/img/neck-scarf-pink-1-800.avif"
+      },
+      "webp": {
+        "400": "assets/img/neck-scarf-pink-1-400.webp",
+        "800": "assets/img/neck-scarf-pink-1-800.webp"
+      },
+      "fallback": "assets/img/neck-scarf-pink-1-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/neck-scarf-pink-1.jpeg"
+    },
+    "papier-mache-boxes": {
+      "w": 1500,
+      "h": 1125,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/papier-mache-boxes-400.avif",
+        "800": "assets/img/papier-mache-boxes-800.avif",
+        "1200": "assets/img/papier-mache-boxes-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/papier-mache-boxes-400.webp",
+        "800": "assets/img/papier-mache-boxes-800.webp"
+      },
+      "fallback": "assets/img/papier-mache-boxes-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/papier-mache-boxes.webp"
+    },
+    "pash-embroidered-black-1": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/pash-embroidered-black-1-400.avif",
+        "800": "assets/img/pash-embroidered-black-1-800.avif",
+        "1200": "assets/img/pash-embroidered-black-1-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/pash-embroidered-black-1-400.webp",
+        "800": "assets/img/pash-embroidered-black-1-800.webp"
+      },
+      "fallback": "assets/img/pash-embroidered-black-1-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/pash-embroidered-black-1.jpeg"
+    },
+    "pash-embroidered-black-2": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/pash-embroidered-black-2-400.avif",
+        "800": "assets/img/pash-embroidered-black-2-800.avif",
+        "1200": "assets/img/pash-embroidered-black-2-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/pash-embroidered-black-2-400.webp",
+        "800": "assets/img/pash-embroidered-black-2-800.webp"
+      },
+      "fallback": "assets/img/pash-embroidered-black-2-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/pash-embroidered-black-2.jpeg"
+    },
+    "pash-embroidered-black-3": {
+      "w": 1204,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/pash-embroidered-black-3-400.avif",
+        "800": "assets/img/pash-embroidered-black-3-800.avif",
+        "1200": "assets/img/pash-embroidered-black-3-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/pash-embroidered-black-3-400.webp",
+        "800": "assets/img/pash-embroidered-black-3-800.webp"
+      },
+      "fallback": "assets/img/pash-embroidered-black-3-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/pash-embroidered-black-3.jpeg"
+    },
+    "pash-embroidered-black-4": {
+      "w": 1204,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/pash-embroidered-black-4-400.avif",
+        "800": "assets/img/pash-embroidered-black-4-800.avif",
+        "1200": "assets/img/pash-embroidered-black-4-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/pash-embroidered-black-4-400.webp",
+        "800": "assets/img/pash-embroidered-black-4-800.webp"
+      },
+      "fallback": "assets/img/pash-embroidered-black-4-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/pash-embroidered-black-4.jpeg"
+    },
+    "pashmina-boteh": {
+      "w": 1400,
+      "h": 1867,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/pashmina-boteh-400.avif",
+        "800": "assets/img/pashmina-boteh-800.avif",
+        "1200": "assets/img/pashmina-boteh-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/pashmina-boteh-400.webp",
+        "800": "assets/img/pashmina-boteh-800.webp"
+      },
+      "fallback": "assets/img/pashmina-boteh-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/pashmina-boteh.webp"
+    },
+    "pashmina-jail-work-1": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/pashmina-jail-work-1-400.avif",
+        "800": "assets/img/pashmina-jail-work-1-800.avif",
+        "1200": "assets/img/pashmina-jail-work-1-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/pashmina-jail-work-1-400.webp",
+        "800": "assets/img/pashmina-jail-work-1-800.webp"
+      },
+      "fallback": "assets/img/pashmina-jail-work-1-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/pashmina-jail-work-1.jpeg"
+    },
+    "pashmina-jail-work-2": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/pashmina-jail-work-2-400.avif",
+        "800": "assets/img/pashmina-jail-work-2-800.avif",
+        "1200": "assets/img/pashmina-jail-work-2-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/pashmina-jail-work-2-400.webp",
+        "800": "assets/img/pashmina-jail-work-2-800.webp"
+      },
+      "fallback": "assets/img/pashmina-jail-work-2-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/pashmina-jail-work-2.jpeg"
+    },
+    "pashmina-jail-work-3": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/pashmina-jail-work-3-400.avif",
+        "800": "assets/img/pashmina-jail-work-3-800.avif",
+        "1200": "assets/img/pashmina-jail-work-3-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/pashmina-jail-work-3-400.webp",
+        "800": "assets/img/pashmina-jail-work-3-800.webp"
+      },
+      "fallback": "assets/img/pashmina-jail-work-3-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/pashmina-jail-work-3.jpeg"
+    },
+    "pashmina-jail-work-4": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/pashmina-jail-work-4-400.avif",
+        "800": "assets/img/pashmina-jail-work-4-800.avif",
+        "1200": "assets/img/pashmina-jail-work-4-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/pashmina-jail-work-4-400.webp",
+        "800": "assets/img/pashmina-jail-work-4-800.webp"
+      },
+      "fallback": "assets/img/pashmina-jail-work-4-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/pashmina-jail-work-4.jpeg"
+    },
+    "pashmina-jali-green-1": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/pashmina-jali-green-1-400.avif",
+        "800": "assets/img/pashmina-jali-green-1-800.avif",
+        "1200": "assets/img/pashmina-jali-green-1-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/pashmina-jali-green-1-400.webp",
+        "800": "assets/img/pashmina-jali-green-1-800.webp"
+      },
+      "fallback": "assets/img/pashmina-jali-green-1-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/pashmina-jali-green-1.jpeg"
+    },
+    "pashmina-jali-green-2": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/pashmina-jali-green-2-400.avif",
+        "800": "assets/img/pashmina-jali-green-2-800.avif",
+        "1200": "assets/img/pashmina-jali-green-2-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/pashmina-jali-green-2-400.webp",
+        "800": "assets/img/pashmina-jali-green-2-800.webp"
+      },
+      "fallback": "assets/img/pashmina-jali-green-2-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/pashmina-jali-green-2.jpeg"
+    },
+    "pashmina-jali-green-3": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/pashmina-jali-green-3-400.avif",
+        "800": "assets/img/pashmina-jali-green-3-800.avif",
+        "1200": "assets/img/pashmina-jali-green-3-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/pashmina-jali-green-3-400.webp",
+        "800": "assets/img/pashmina-jali-green-3-800.webp"
+      },
+      "fallback": "assets/img/pashmina-jali-green-3-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/pashmina-jali-green-3.jpeg"
+    },
+    "pashmina-jali-green-4": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/pashmina-jali-green-4-400.avif",
+        "800": "assets/img/pashmina-jali-green-4-800.avif",
+        "1200": "assets/img/pashmina-jali-green-4-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/pashmina-jali-green-4-400.webp",
+        "800": "assets/img/pashmina-jali-green-4-800.webp"
+      },
+      "fallback": "assets/img/pashmina-jali-green-4-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/pashmina-jali-green-4.jpeg"
+    },
+    "pashmina-jali-red-1": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/pashmina-jali-red-1-400.avif",
+        "800": "assets/img/pashmina-jali-red-1-800.avif",
+        "1200": "assets/img/pashmina-jali-red-1-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/pashmina-jali-red-1-400.webp",
+        "800": "assets/img/pashmina-jali-red-1-800.webp"
+      },
+      "fallback": "assets/img/pashmina-jali-red-1-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/pashmina-jali-red-1.jpeg"
+    },
+    "pashmina-jali-red-2": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/pashmina-jali-red-2-400.avif",
+        "800": "assets/img/pashmina-jali-red-2-800.avif",
+        "1200": "assets/img/pashmina-jali-red-2-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/pashmina-jali-red-2-400.webp",
+        "800": "assets/img/pashmina-jali-red-2-800.webp"
+      },
+      "fallback": "assets/img/pashmina-jali-red-2-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/pashmina-jali-red-2.jpeg"
+    },
+    "pashmina-jali-red-3": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/pashmina-jali-red-3-400.avif",
+        "800": "assets/img/pashmina-jali-red-3-800.avif",
+        "1200": "assets/img/pashmina-jali-red-3-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/pashmina-jali-red-3-400.webp",
+        "800": "assets/img/pashmina-jali-red-3-800.webp"
+      },
+      "fallback": "assets/img/pashmina-jali-red-3-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/pashmina-jali-red-3.jpeg"
+    },
+    "pashmina-jali-red-4": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/pashmina-jali-red-4-400.avif",
+        "800": "assets/img/pashmina-jali-red-4-800.avif",
+        "1200": "assets/img/pashmina-jali-red-4-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/pashmina-jali-red-4-400.webp",
+        "800": "assets/img/pashmina-jali-red-4-800.webp"
+      },
+      "fallback": "assets/img/pashmina-jali-red-4-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/pashmina-jali-red-4.jpeg"
+    },
+    "pure-kashmiri-1": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/pure-kashmiri-1-400.avif",
+        "800": "assets/img/pure-kashmiri-1-800.avif",
+        "1200": "assets/img/pure-kashmiri-1-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/pure-kashmiri-1-400.webp",
+        "800": "assets/img/pure-kashmiri-1-800.webp"
+      },
+      "fallback": "assets/img/pure-kashmiri-1-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/pure-kashmiri-1.jpeg"
+    },
+    "pure-kashmiri-2": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/pure-kashmiri-2-400.avif",
+        "800": "assets/img/pure-kashmiri-2-800.avif",
+        "1200": "assets/img/pure-kashmiri-2-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/pure-kashmiri-2-400.webp",
+        "800": "assets/img/pure-kashmiri-2-800.webp"
+      },
+      "fallback": "assets/img/pure-kashmiri-2-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/pure-kashmiri-2.jpeg"
+    },
+    "pure-kashmiri-3": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/pure-kashmiri-3-400.avif",
+        "800": "assets/img/pure-kashmiri-3-800.avif",
+        "1200": "assets/img/pure-kashmiri-3-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/pure-kashmiri-3-400.webp",
+        "800": "assets/img/pure-kashmiri-3-800.webp"
+      },
+      "fallback": "assets/img/pure-kashmiri-3-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/pure-kashmiri-3.jpeg"
+    },
+    "pure-kashmiri-4": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/pure-kashmiri-4-400.avif",
+        "800": "assets/img/pure-kashmiri-4-800.avif",
+        "1200": "assets/img/pure-kashmiri-4-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/pure-kashmiri-4-400.webp",
+        "800": "assets/img/pure-kashmiri-4-800.webp"
+      },
+      "fallback": "assets/img/pure-kashmiri-4-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/pure-kashmiri-4.jpeg"
+    },
+    "pure-kashmiri-design-1": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/pure-kashmiri-design-1-400.avif",
+        "800": "assets/img/pure-kashmiri-design-1-800.avif",
+        "1200": "assets/img/pure-kashmiri-design-1-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/pure-kashmiri-design-1-400.webp",
+        "800": "assets/img/pure-kashmiri-design-1-800.webp"
+      },
+      "fallback": "assets/img/pure-kashmiri-design-1-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/pure-kashmiri-design-1.jpeg"
+    },
+    "pure-kashmiri-design-2": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/pure-kashmiri-design-2-400.avif",
+        "800": "assets/img/pure-kashmiri-design-2-800.avif",
+        "1200": "assets/img/pure-kashmiri-design-2-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/pure-kashmiri-design-2-400.webp",
+        "800": "assets/img/pure-kashmiri-design-2-800.webp"
+      },
+      "fallback": "assets/img/pure-kashmiri-design-2-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/pure-kashmiri-design-2.jpeg"
+    },
+    "pure-kashmiri-design-3": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/pure-kashmiri-design-3-400.avif",
+        "800": "assets/img/pure-kashmiri-design-3-800.avif",
+        "1200": "assets/img/pure-kashmiri-design-3-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/pure-kashmiri-design-3-400.webp",
+        "800": "assets/img/pure-kashmiri-design-3-800.webp"
+      },
+      "fallback": "assets/img/pure-kashmiri-design-3-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/pure-kashmiri-design-3.jpeg"
+    },
+    "pure-kashmiri-paisley-1": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/pure-kashmiri-paisley-1-400.avif",
+        "800": "assets/img/pure-kashmiri-paisley-1-800.avif",
+        "1200": "assets/img/pure-kashmiri-paisley-1-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/pure-kashmiri-paisley-1-400.webp",
+        "800": "assets/img/pure-kashmiri-paisley-1-800.webp"
+      },
+      "fallback": "assets/img/pure-kashmiri-paisley-1-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/pure-kashmiri-paisley-1.jpeg"
+    },
+    "pure-kashmiri-paisley-2": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/pure-kashmiri-paisley-2-400.avif",
+        "800": "assets/img/pure-kashmiri-paisley-2-800.avif",
+        "1200": "assets/img/pure-kashmiri-paisley-2-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/pure-kashmiri-paisley-2-400.webp",
+        "800": "assets/img/pure-kashmiri-paisley-2-800.webp"
+      },
+      "fallback": "assets/img/pure-kashmiri-paisley-2-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/pure-kashmiri-paisley-2.jpeg"
+    },
+    "pure-kashmiri-paisley-3": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/pure-kashmiri-paisley-3-400.avif",
+        "800": "assets/img/pure-kashmiri-paisley-3-800.avif",
+        "1200": "assets/img/pure-kashmiri-paisley-3-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/pure-kashmiri-paisley-3-400.webp",
+        "800": "assets/img/pure-kashmiri-paisley-3-800.webp"
+      },
+      "fallback": "assets/img/pure-kashmiri-paisley-3-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/pure-kashmiri-paisley-3.jpeg"
+    },
+    "pure-pashmina-border-shawl-1": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/pure-pashmina-border-shawl-1-400.avif",
+        "800": "assets/img/pure-pashmina-border-shawl-1-800.avif",
+        "1200": "assets/img/pure-pashmina-border-shawl-1-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/pure-pashmina-border-shawl-1-400.webp",
+        "800": "assets/img/pure-pashmina-border-shawl-1-800.webp"
+      },
+      "fallback": "assets/img/pure-pashmina-border-shawl-1-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/pure-pashmina-border-shawl-1.jpeg"
+    },
+    "pure-pashmina-border-shawl-2": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/pure-pashmina-border-shawl-2-400.avif",
+        "800": "assets/img/pure-pashmina-border-shawl-2-800.avif",
+        "1200": "assets/img/pure-pashmina-border-shawl-2-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/pure-pashmina-border-shawl-2-400.webp",
+        "800": "assets/img/pure-pashmina-border-shawl-2-800.webp"
+      },
+      "fallback": "assets/img/pure-pashmina-border-shawl-2-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/pure-pashmina-border-shawl-2.jpeg"
+    },
+    "pure-pashmina-border-shawl-3": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/pure-pashmina-border-shawl-3-400.avif",
+        "800": "assets/img/pure-pashmina-border-shawl-3-800.avif",
+        "1200": "assets/img/pure-pashmina-border-shawl-3-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/pure-pashmina-border-shawl-3-400.webp",
+        "800": "assets/img/pure-pashmina-border-shawl-3-800.webp"
+      },
+      "fallback": "assets/img/pure-pashmina-border-shawl-3-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/pure-pashmina-border-shawl-3.jpeg"
+    },
+    "pure-pashmina-border-shawl-4": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/pure-pashmina-border-shawl-4-400.avif",
+        "800": "assets/img/pure-pashmina-border-shawl-4-800.avif",
+        "1200": "assets/img/pure-pashmina-border-shawl-4-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/pure-pashmina-border-shawl-4-400.webp",
+        "800": "assets/img/pure-pashmina-border-shawl-4-800.webp"
+      },
+      "fallback": "assets/img/pure-pashmina-border-shawl-4-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/pure-pashmina-border-shawl-4.jpeg"
+    },
+    "pure-pashmina-floral-1": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/pure-pashmina-floral-1-400.avif",
+        "800": "assets/img/pure-pashmina-floral-1-800.avif",
+        "1200": "assets/img/pure-pashmina-floral-1-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/pure-pashmina-floral-1-400.webp",
+        "800": "assets/img/pure-pashmina-floral-1-800.webp"
+      },
+      "fallback": "assets/img/pure-pashmina-floral-1-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/pure-pashmina-floral-1.jpeg"
+    },
+    "pure-pashmina-floral-2": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/pure-pashmina-floral-2-400.avif",
+        "800": "assets/img/pure-pashmina-floral-2-800.avif",
+        "1200": "assets/img/pure-pashmina-floral-2-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/pure-pashmina-floral-2-400.webp",
+        "800": "assets/img/pure-pashmina-floral-2-800.webp"
+      },
+      "fallback": "assets/img/pure-pashmina-floral-2-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/pure-pashmina-floral-2.jpeg"
+    },
+    "pure-pashmina-floral-3": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/pure-pashmina-floral-3-400.avif",
+        "800": "assets/img/pure-pashmina-floral-3-800.avif",
+        "1200": "assets/img/pure-pashmina-floral-3-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/pure-pashmina-floral-3-400.webp",
+        "800": "assets/img/pure-pashmina-floral-3-800.webp"
+      },
+      "fallback": "assets/img/pure-pashmina-floral-3-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/pure-pashmina-floral-3.jpeg"
+    },
+    "pure-pashmina-kani-border-shawl-1": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/pure-pashmina-kani-border-shawl-1-400.avif",
+        "800": "assets/img/pure-pashmina-kani-border-shawl-1-800.avif",
+        "1200": "assets/img/pure-pashmina-kani-border-shawl-1-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/pure-pashmina-kani-border-shawl-1-400.webp",
+        "800": "assets/img/pure-pashmina-kani-border-shawl-1-800.webp"
+      },
+      "fallback": "assets/img/pure-pashmina-kani-border-shawl-1-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/pure-pashmina-kani-border-shawl-1.jpeg"
+    },
+    "pure-pashmina-kani-border-shawl-2": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/pure-pashmina-kani-border-shawl-2-400.avif",
+        "800": "assets/img/pure-pashmina-kani-border-shawl-2-800.avif",
+        "1200": "assets/img/pure-pashmina-kani-border-shawl-2-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/pure-pashmina-kani-border-shawl-2-400.webp",
+        "800": "assets/img/pure-pashmina-kani-border-shawl-2-800.webp"
+      },
+      "fallback": "assets/img/pure-pashmina-kani-border-shawl-2-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/pure-pashmina-kani-border-shawl-2.jpeg"
+    },
+    "pure-pashmina-kani-border-shawl-3": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/pure-pashmina-kani-border-shawl-3-400.avif",
+        "800": "assets/img/pure-pashmina-kani-border-shawl-3-800.avif",
+        "1200": "assets/img/pure-pashmina-kani-border-shawl-3-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/pure-pashmina-kani-border-shawl-3-400.webp",
+        "800": "assets/img/pure-pashmina-kani-border-shawl-3-800.webp"
+      },
+      "fallback": "assets/img/pure-pashmina-kani-border-shawl-3-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/pure-pashmina-kani-border-shawl-3.jpeg"
+    },
+    "pure-pashmina-lux-1": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/pure-pashmina-lux-1-400.avif",
+        "800": "assets/img/pure-pashmina-lux-1-800.avif",
+        "1200": "assets/img/pure-pashmina-lux-1-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/pure-pashmina-lux-1-400.webp",
+        "800": "assets/img/pure-pashmina-lux-1-800.webp"
+      },
+      "fallback": "assets/img/pure-pashmina-lux-1-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/pure-pashmina-lux-1.jpeg"
+    },
+    "pure-pashmina-lux-2": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/pure-pashmina-lux-2-400.avif",
+        "800": "assets/img/pure-pashmina-lux-2-800.avif",
+        "1200": "assets/img/pure-pashmina-lux-2-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/pure-pashmina-lux-2-400.webp",
+        "800": "assets/img/pure-pashmina-lux-2-800.webp"
+      },
+      "fallback": "assets/img/pure-pashmina-lux-2-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/pure-pashmina-lux-2.jpeg"
+    },
+    "pure-pashmina-lux-3": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/pure-pashmina-lux-3-400.avif",
+        "800": "assets/img/pure-pashmina-lux-3-800.avif",
+        "1200": "assets/img/pure-pashmina-lux-3-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/pure-pashmina-lux-3-400.webp",
+        "800": "assets/img/pure-pashmina-lux-3-800.webp"
+      },
+      "fallback": "assets/img/pure-pashmina-lux-3-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/pure-pashmina-lux-3.jpeg"
+    },
+    "pure-pashmina-lux-4": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/pure-pashmina-lux-4-400.avif",
+        "800": "assets/img/pure-pashmina-lux-4-800.avif",
+        "1200": "assets/img/pure-pashmina-lux-4-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/pure-pashmina-lux-4-400.webp",
+        "800": "assets/img/pure-pashmina-lux-4-800.webp"
+      },
+      "fallback": "assets/img/pure-pashmina-lux-4-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/pure-pashmina-lux-4.jpeg"
+    },
+    "pure-pashmina-soozni-shawl-1": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/pure-pashmina-soozni-shawl-1-400.avif",
+        "800": "assets/img/pure-pashmina-soozni-shawl-1-800.avif",
+        "1200": "assets/img/pure-pashmina-soozni-shawl-1-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/pure-pashmina-soozni-shawl-1-400.webp",
+        "800": "assets/img/pure-pashmina-soozni-shawl-1-800.webp"
+      },
+      "fallback": "assets/img/pure-pashmina-soozni-shawl-1-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/pure-pashmina-soozni-shawl-1.jpeg"
+    },
+    "pure-pashmina-soozni-shawl-2": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/pure-pashmina-soozni-shawl-2-400.avif",
+        "800": "assets/img/pure-pashmina-soozni-shawl-2-800.avif",
+        "1200": "assets/img/pure-pashmina-soozni-shawl-2-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/pure-pashmina-soozni-shawl-2-400.webp",
+        "800": "assets/img/pure-pashmina-soozni-shawl-2-800.webp"
+      },
+      "fallback": "assets/img/pure-pashmina-soozni-shawl-2-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/pure-pashmina-soozni-shawl-2.jpeg"
+    },
+    "pure-pashmina-soozni-shawl-3": {
+      "w": 1600,
+      "h": 1200,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/pure-pashmina-soozni-shawl-3-400.avif",
+        "800": "assets/img/pure-pashmina-soozni-shawl-3-800.avif",
+        "1200": "assets/img/pure-pashmina-soozni-shawl-3-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/pure-pashmina-soozni-shawl-3-400.webp",
+        "800": "assets/img/pure-pashmina-soozni-shawl-3-800.webp"
+      },
+      "fallback": "assets/img/pure-pashmina-soozni-shawl-3-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/pure-pashmina-soozni-shawl-3.jpeg"
+    },
+    "pure-pashmina-soozni-shawl-4": {
+      "w": 1600,
+      "h": 1200,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/pure-pashmina-soozni-shawl-4-400.avif",
+        "800": "assets/img/pure-pashmina-soozni-shawl-4-800.avif",
+        "1200": "assets/img/pure-pashmina-soozni-shawl-4-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/pure-pashmina-soozni-shawl-4-400.webp",
+        "800": "assets/img/pure-pashmina-soozni-shawl-4-800.webp"
+      },
+      "fallback": "assets/img/pure-pashmina-soozni-shawl-4-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/pure-pashmina-soozni-shawl-4.jpeg"
+    },
+    "self-designed-kashmiri-1": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/self-designed-kashmiri-1-400.avif",
+        "800": "assets/img/self-designed-kashmiri-1-800.avif",
+        "1200": "assets/img/self-designed-kashmiri-1-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/self-designed-kashmiri-1-400.webp",
+        "800": "assets/img/self-designed-kashmiri-1-800.webp"
+      },
+      "fallback": "assets/img/self-designed-kashmiri-1-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/self-designed-kashmiri-1.jpeg"
+    },
+    "self-designed-kashmiri-2": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/self-designed-kashmiri-2-400.avif",
+        "800": "assets/img/self-designed-kashmiri-2-800.avif",
+        "1200": "assets/img/self-designed-kashmiri-2-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/self-designed-kashmiri-2-400.webp",
+        "800": "assets/img/self-designed-kashmiri-2-800.webp"
+      },
+      "fallback": "assets/img/self-designed-kashmiri-2-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/self-designed-kashmiri-2.jpeg"
+    },
+    "self-designed-kashmiri-3": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/self-designed-kashmiri-3-400.avif",
+        "800": "assets/img/self-designed-kashmiri-3-800.avif",
+        "1200": "assets/img/self-designed-kashmiri-3-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/self-designed-kashmiri-3-400.webp",
+        "800": "assets/img/self-designed-kashmiri-3-800.webp"
+      },
+      "fallback": "assets/img/self-designed-kashmiri-3-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/self-designed-kashmiri-3.jpeg"
+    },
+    "semi-pashmina-ivory-1": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/semi-pashmina-ivory-1-400.avif",
+        "800": "assets/img/semi-pashmina-ivory-1-800.avif",
+        "1200": "assets/img/semi-pashmina-ivory-1-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/semi-pashmina-ivory-1-400.webp",
+        "800": "assets/img/semi-pashmina-ivory-1-800.webp"
+      },
+      "fallback": "assets/img/semi-pashmina-ivory-1-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/semi-pashmina-ivory-1.jpeg"
+    },
+    "semi-pashmina-ivory-2": {
+      "w": 960,
+      "h": 1280,
+      "widths": [
+        400,
+        800
+      ],
+      "avif": {
+        "400": "assets/img/semi-pashmina-ivory-2-400.avif",
+        "800": "assets/img/semi-pashmina-ivory-2-800.avif"
+      },
+      "webp": {
+        "400": "assets/img/semi-pashmina-ivory-2-400.webp",
+        "800": "assets/img/semi-pashmina-ivory-2-800.webp"
+      },
+      "fallback": "assets/img/semi-pashmina-ivory-2-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/semi-pashmina-ivory-2.jpeg"
+    },
+    "semi-pashmina-ivory-3": {
+      "w": 960,
+      "h": 1280,
+      "widths": [
+        400,
+        800
+      ],
+      "avif": {
+        "400": "assets/img/semi-pashmina-ivory-3-400.avif",
+        "800": "assets/img/semi-pashmina-ivory-3-800.avif"
+      },
+      "webp": {
+        "400": "assets/img/semi-pashmina-ivory-3-400.webp",
+        "800": "assets/img/semi-pashmina-ivory-3-800.webp"
+      },
+      "fallback": "assets/img/semi-pashmina-ivory-3-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/semi-pashmina-ivory-3.jpeg"
+    },
+    "semi-pashmina-ivory-4": {
+      "w": 960,
+      "h": 1280,
+      "widths": [
+        400,
+        800
+      ],
+      "avif": {
+        "400": "assets/img/semi-pashmina-ivory-4-400.avif",
+        "800": "assets/img/semi-pashmina-ivory-4-800.avif"
+      },
+      "webp": {
+        "400": "assets/img/semi-pashmina-ivory-4-400.webp",
+        "800": "assets/img/semi-pashmina-ivory-4-800.webp"
+      },
+      "fallback": "assets/img/semi-pashmina-ivory-4-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/semi-pashmina-ivory-4.jpeg"
+    },
+    "shawl-hero": {
+      "w": 1800,
+      "h": 1723,
+      "widths": [
+        400,
+        800,
+        1200,
+        1600
+      ],
+      "avif": {
+        "400": "assets/img/shawl-hero-400.avif",
+        "800": "assets/img/shawl-hero-800.avif",
+        "1200": "assets/img/shawl-hero-1200.avif",
+        "1600": "assets/img/shawl-hero-1600.avif"
+      },
+      "webp": {
+        "400": "assets/img/shawl-hero-400.webp",
+        "800": "assets/img/shawl-hero-800.webp",
+        "1200": "assets/img/shawl-hero-1200.webp",
+        "1600": "assets/img/shawl-hero-1600.webp"
+      },
+      "fallback": "assets/img/shawl-hero-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/shawl-hero.webp"
+    },
+    "shawl": {
+      "w": 1800,
+      "h": 1706,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/shawl-400.avif",
+        "800": "assets/img/shawl-800.avif",
+        "1200": "assets/img/shawl-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/shawl-400.webp",
+        "800": "assets/img/shawl-800.webp"
+      },
+      "fallback": "assets/img/shawl-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/shawl.webp"
+    },
+    "showkat-wani": {
+      "w": 480,
+      "h": 552,
+      "widths": [
+        400
+      ],
+      "avif": {
+        "400": "assets/img/showkat-wani-400.avif"
+      },
+      "webp": {
+        "400": "assets/img/showkat-wani-400.webp"
+      },
+      "fallback": "assets/img/showkat-wani-400.webp",
+      "fallbackWidth": 400,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/showkat-wani.png"
+    },
+    "soozni-work-pure-pashmina-1": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/soozni-work-pure-pashmina-1-400.avif",
+        "800": "assets/img/soozni-work-pure-pashmina-1-800.avif",
+        "1200": "assets/img/soozni-work-pure-pashmina-1-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/soozni-work-pure-pashmina-1-400.webp",
+        "800": "assets/img/soozni-work-pure-pashmina-1-800.webp"
+      },
+      "fallback": "assets/img/soozni-work-pure-pashmina-1-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/soozni-work-pure-pashmina-1.jpeg"
+    },
+    "soozni-work-pure-pashmina-2": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/soozni-work-pure-pashmina-2-400.avif",
+        "800": "assets/img/soozni-work-pure-pashmina-2-800.avif",
+        "1200": "assets/img/soozni-work-pure-pashmina-2-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/soozni-work-pure-pashmina-2-400.webp",
+        "800": "assets/img/soozni-work-pure-pashmina-2-800.webp"
+      },
+      "fallback": "assets/img/soozni-work-pure-pashmina-2-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/soozni-work-pure-pashmina-2.jpeg"
+    },
+    "soozni-work-pure-pashmina-3": {
+      "w": 1600,
+      "h": 1200,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/soozni-work-pure-pashmina-3-400.avif",
+        "800": "assets/img/soozni-work-pure-pashmina-3-800.avif",
+        "1200": "assets/img/soozni-work-pure-pashmina-3-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/soozni-work-pure-pashmina-3-400.webp",
+        "800": "assets/img/soozni-work-pure-pashmina-3-800.webp"
+      },
+      "fallback": "assets/img/soozni-work-pure-pashmina-3-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/soozni-work-pure-pashmina-3.jpeg"
+    },
+    "soozni-work-pure-pashmina-4": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/soozni-work-pure-pashmina-4-400.avif",
+        "800": "assets/img/soozni-work-pure-pashmina-4-800.avif",
+        "1200": "assets/img/soozni-work-pure-pashmina-4-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/soozni-work-pure-pashmina-4-400.webp",
+        "800": "assets/img/soozni-work-pure-pashmina-4-800.webp"
+      },
+      "fallback": "assets/img/soozni-work-pure-pashmina-4-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/soozni-work-pure-pashmina-4.jpeg"
+    },
+    "spencer-colonnade": {
+      "w": 1440,
+      "h": 1080,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/spencer-colonnade-400.avif",
+        "800": "assets/img/spencer-colonnade-800.avif",
+        "1200": "assets/img/spencer-colonnade-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/spencer-colonnade-400.webp",
+        "800": "assets/img/spencer-colonnade-800.webp"
+      },
+      "fallback": "assets/img/spencer-colonnade-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/spencer-colonnade.webp"
+    },
+    "spencer-exterior": {
+      "w": 1500,
+      "h": 1125,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/spencer-exterior-400.avif",
+        "800": "assets/img/spencer-exterior-800.avif",
+        "1200": "assets/img/spencer-exterior-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/spencer-exterior-400.webp",
+        "800": "assets/img/spencer-exterior-800.webp"
+      },
+      "fallback": "assets/img/spencer-exterior-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/spencer-exterior.webp"
+    },
+    "weaver-painting": {
+      "w": 1800,
+      "h": 1276,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/weaver-painting-400.avif",
+        "800": "assets/img/weaver-painting-800.avif",
+        "1200": "assets/img/weaver-painting-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/weaver-painting-400.webp",
+        "800": "assets/img/weaver-painting-800.webp"
+      },
+      "fallback": "assets/img/weaver-painting-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/weaver-painting.webp"
+    },
+    "woodcarving": {
+      "w": 1400,
+      "h": 1867,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/woodcarving-400.avif",
+        "800": "assets/img/woodcarving-800.avif",
+        "1200": "assets/img/woodcarving-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/woodcarving-400.webp",
+        "800": "assets/img/woodcarving-800.webp"
+      },
+      "fallback": "assets/img/woodcarving-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/woodcarving.webp"
+    },
+    "woolen-carpet": {
+      "w": 1700,
+      "h": 1473,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/woolen-carpet-400.avif",
+        "800": "assets/img/woolen-carpet-800.avif",
+        "1200": "assets/img/woolen-carpet-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/woolen-carpet-400.webp",
+        "800": "assets/img/woolen-carpet-800.webp"
+      },
+      "fallback": "assets/img/woolen-carpet-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/woolen-carpet.webp"
+    },
+    "zari-kashmir-1": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/zari-kashmir-1-400.avif",
+        "800": "assets/img/zari-kashmir-1-800.avif",
+        "1200": "assets/img/zari-kashmir-1-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/zari-kashmir-1-400.webp",
+        "800": "assets/img/zari-kashmir-1-800.webp"
+      },
+      "fallback": "assets/img/zari-kashmir-1-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/zari-kashmir-1.jpeg"
+    },
+    "zari-kashmir-2": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/zari-kashmir-2-400.avif",
+        "800": "assets/img/zari-kashmir-2-800.avif",
+        "1200": "assets/img/zari-kashmir-2-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/zari-kashmir-2-400.webp",
+        "800": "assets/img/zari-kashmir-2-800.webp"
+      },
+      "fallback": "assets/img/zari-kashmir-2-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/zari-kashmir-2.jpeg"
+    },
+    "zari-kashmir-3": {
+      "w": 1200,
+      "h": 1600,
+      "widths": [
+        400,
+        800,
+        1200
+      ],
+      "avif": {
+        "400": "assets/img/zari-kashmir-3-400.avif",
+        "800": "assets/img/zari-kashmir-3-800.avif",
+        "1200": "assets/img/zari-kashmir-3-1200.avif"
+      },
+      "webp": {
+        "400": "assets/img/zari-kashmir-3-400.webp",
+        "800": "assets/img/zari-kashmir-3-800.webp"
+      },
+      "fallback": "assets/img/zari-kashmir-3-800.webp",
+      "fallbackWidth": 800,
+      "fallbackType": "image/webp",
+      "original": "assets/opt/zari-kashmir-3.jpeg"
+    }
+  },
+  "aliases": {
+    "assets/opt/ari-work-silver-1.jpeg": "ari-work-silver-1",
+    "assets/img/ari-work-silver-1-800.webp": "ari-work-silver-1",
+    "ari-work-silver-1": "ari-work-silver-1",
+    "assets/opt/ari-work-silver-2.jpeg": "ari-work-silver-2",
+    "assets/img/ari-work-silver-2-800.webp": "ari-work-silver-2",
+    "ari-work-silver-2": "ari-work-silver-2",
+    "assets/opt/ari-work-silver-3.jpeg": "ari-work-silver-3",
+    "assets/img/ari-work-silver-3-800.webp": "ari-work-silver-3",
+    "ari-work-silver-3": "ari-work-silver-3",
+    "assets/opt/ari-work-stole-1.jpeg": "ari-work-stole-1",
+    "assets/img/ari-work-stole-1-800.webp": "ari-work-stole-1",
+    "ari-work-stole-1": "ari-work-stole-1",
+    "assets/opt/ari-work-stole-2.jpeg": "ari-work-stole-2",
+    "assets/img/ari-work-stole-2-800.webp": "ari-work-stole-2",
+    "ari-work-stole-2": "ari-work-stole-2",
+    "assets/opt/ari-work-stole-3.jpeg": "ari-work-stole-3",
+    "assets/img/ari-work-stole-3-800.webp": "ari-work-stole-3",
+    "ari-work-stole-3": "ari-work-stole-3",
+    "assets/opt/check-kashmir-1.jpeg": "check-kashmir-1",
+    "assets/img/check-kashmir-1-800.webp": "check-kashmir-1",
+    "check-kashmir-1": "check-kashmir-1",
+    "assets/opt/check-kashmir-2.jpeg": "check-kashmir-2",
+    "assets/img/check-kashmir-2-800.webp": "check-kashmir-2",
+    "check-kashmir-2": "check-kashmir-2",
+    "assets/opt/check-kashmir-3.jpeg": "check-kashmir-3",
+    "assets/img/check-kashmir-3-800.webp": "check-kashmir-3",
+    "check-kashmir-3": "check-kashmir-3",
+    "assets/opt/check-kashmir-4.jpeg": "check-kashmir-4",
+    "assets/img/check-kashmir-4-800.webp": "check-kashmir-4",
+    "check-kashmir-4": "check-kashmir-4",
+    "assets/opt/check-kashmir-blue-1.jpeg": "check-kashmir-blue-1",
+    "assets/img/check-kashmir-blue-1-800.webp": "check-kashmir-blue-1",
+    "check-kashmir-blue-1": "check-kashmir-blue-1",
+    "assets/opt/check-kashmir-blue-2.jpeg": "check-kashmir-blue-2",
+    "assets/img/check-kashmir-blue-2-800.webp": "check-kashmir-blue-2",
+    "check-kashmir-blue-2": "check-kashmir-blue-2",
+    "assets/opt/check-kashmir-blue-3.jpeg": "check-kashmir-blue-3",
+    "assets/img/check-kashmir-blue-3-800.webp": "check-kashmir-blue-3",
+    "check-kashmir-blue-3": "check-kashmir-blue-3",
+    "assets/opt/check-kashmir-blue-4.jpeg": "check-kashmir-blue-4",
+    "assets/img/check-kashmir-blue-4-800.webp": "check-kashmir-blue-4",
+    "check-kashmir-blue-4": "check-kashmir-blue-4",
+    "assets/opt/durbar-carpet.webp": "durbar-carpet",
+    "assets/img/durbar-carpet-800.webp": "durbar-carpet",
+    "durbar-carpet": "durbar-carpet",
+    "assets/opt/embroidered-pashmina.webp": "embroidered-pashmina",
+    "assets/img/embroidered-pashmina-800.webp": "embroidered-pashmina",
+    "embroidered-pashmina": "embroidered-pashmina",
+    "assets/opt/embroidery-pashmina-1.jpeg": "embroidery-pashmina-1",
+    "assets/img/embroidery-pashmina-1-800.webp": "embroidery-pashmina-1",
+    "embroidery-pashmina-1": "embroidery-pashmina-1",
+    "assets/opt/embroidery-pashmina-2.jpeg": "embroidery-pashmina-2",
+    "assets/img/embroidery-pashmina-2-800.webp": "embroidery-pashmina-2",
+    "embroidery-pashmina-2": "embroidery-pashmina-2",
+    "assets/opt/embroidery-pashmina-3.jpeg": "embroidery-pashmina-3",
+    "assets/img/embroidery-pashmina-3-800.webp": "embroidery-pashmina-3",
+    "embroidery-pashmina-3": "embroidery-pashmina-3",
+    "assets/opt/fine-kashmiri-wool-1.jpeg": "fine-kashmiri-wool-1",
+    "assets/img/fine-kashmiri-wool-1-800.webp": "fine-kashmiri-wool-1",
+    "fine-kashmiri-wool-1": "fine-kashmiri-wool-1",
+    "assets/opt/fine-kashmiri-wool-2.jpeg": "fine-kashmiri-wool-2",
+    "assets/img/fine-kashmiri-wool-2-800.webp": "fine-kashmiri-wool-2",
+    "fine-kashmiri-wool-2": "fine-kashmiri-wool-2",
+    "assets/opt/fine-kashmiri-wool-3.jpeg": "fine-kashmiri-wool-3",
+    "assets/img/fine-kashmiri-wool-3-800.webp": "fine-kashmiri-wool-3",
+    "fine-kashmiri-wool-3": "fine-kashmiri-wool-3",
+    "assets/opt/fine-kashmiri-wool-4.jpeg": "fine-kashmiri-wool-4",
+    "assets/img/fine-kashmiri-wool-4-800.webp": "fine-kashmiri-wool-4",
+    "fine-kashmiri-wool-4": "fine-kashmiri-wool-4",
+    "assets/opt/fine-kashmiri-wool-paisley-1.jpeg": "fine-kashmiri-wool-paisley-1",
+    "assets/img/fine-kashmiri-wool-paisley-1-800.webp": "fine-kashmiri-wool-paisley-1",
+    "fine-kashmiri-wool-paisley-1": "fine-kashmiri-wool-paisley-1",
+    "assets/opt/fine-kashmiri-wool-paisley-2.jpeg": "fine-kashmiri-wool-paisley-2",
+    "assets/img/fine-kashmiri-wool-paisley-2-800.webp": "fine-kashmiri-wool-paisley-2",
+    "fine-kashmiri-wool-paisley-2": "fine-kashmiri-wool-paisley-2",
+    "assets/opt/fine-kashmiri-wool-paisley-3.jpeg": "fine-kashmiri-wool-paisley-3",
+    "assets/img/fine-kashmiri-wool-paisley-3-800.webp": "fine-kashmiri-wool-paisley-3",
+    "fine-kashmiri-wool-paisley-3": "fine-kashmiri-wool-paisley-3",
+    "assets/opt/fine-kashmiri-wool-paisley-4.jpeg": "fine-kashmiri-wool-paisley-4",
+    "assets/img/fine-kashmiri-wool-paisley-4-800.webp": "fine-kashmiri-wool-paisley-4",
+    "fine-kashmiri-wool-paisley-4": "fine-kashmiri-wool-paisley-4",
+    "assets/opt/handwoven-pashmina.webp": "handwoven-pashmina",
+    "assets/img/handwoven-pashmina-800.webp": "handwoven-pashmina",
+    "handwoven-pashmina": "handwoven-pashmina",
+    "assets/opt/ikkat-blue-stripe-1.jpeg": "ikkat-blue-stripe-1",
+    "assets/img/ikkat-blue-stripe-1-800.webp": "ikkat-blue-stripe-1",
+    "ikkat-blue-stripe-1": "ikkat-blue-stripe-1",
+    "assets/opt/ikkat-blue-stripe-2.jpeg": "ikkat-blue-stripe-2",
+    "assets/img/ikkat-blue-stripe-2-800.webp": "ikkat-blue-stripe-2",
+    "ikkat-blue-stripe-2": "ikkat-blue-stripe-2",
+    "assets/opt/ikkat-blue-stripe-3.jpeg": "ikkat-blue-stripe-3",
+    "assets/img/ikkat-blue-stripe-3-800.webp": "ikkat-blue-stripe-3",
+    "ikkat-blue-stripe-3": "ikkat-blue-stripe-3",
+    "assets/opt/ikkat-blue-stripe-4.jpeg": "ikkat-blue-stripe-4",
+    "assets/img/ikkat-blue-stripe-4-800.webp": "ikkat-blue-stripe-4",
+    "ikkat-blue-stripe-4": "ikkat-blue-stripe-4",
+    "assets/opt/ikkat-fine-kashmir-1.jpeg": "ikkat-fine-kashmir-1",
+    "assets/img/ikkat-fine-kashmir-1-800.webp": "ikkat-fine-kashmir-1",
+    "ikkat-fine-kashmir-1": "ikkat-fine-kashmir-1",
+    "assets/opt/ikkat-fine-kashmir-2.jpeg": "ikkat-fine-kashmir-2",
+    "assets/img/ikkat-fine-kashmir-2-800.webp": "ikkat-fine-kashmir-2",
+    "ikkat-fine-kashmir-2": "ikkat-fine-kashmir-2",
+    "assets/opt/ikkat-fine-kashmir-3.jpeg": "ikkat-fine-kashmir-3",
+    "assets/img/ikkat-fine-kashmir-3-800.webp": "ikkat-fine-kashmir-3",
+    "ikkat-fine-kashmir-3": "ikkat-fine-kashmir-3",
+    "assets/opt/ikkat-fine-kashmir-4.jpeg": "ikkat-fine-kashmir-4",
+    "assets/img/ikkat-fine-kashmir-4-800.webp": "ikkat-fine-kashmir-4",
+    "ikkat-fine-kashmir-4": "ikkat-fine-kashmir-4",
+    "assets/opt/jamawar-pure-pashmina-1.jpeg": "jamawar-pure-pashmina-1",
+    "assets/img/jamawar-pure-pashmina-1-800.webp": "jamawar-pure-pashmina-1",
+    "jamawar-pure-pashmina-1": "jamawar-pure-pashmina-1",
+    "assets/opt/jamawar-pure-pashmina-2.jpeg": "jamawar-pure-pashmina-2",
+    "assets/img/jamawar-pure-pashmina-2-800.webp": "jamawar-pure-pashmina-2",
+    "jamawar-pure-pashmina-2": "jamawar-pure-pashmina-2",
+    "assets/opt/jamawar-pure-pashmina-3.jpeg": "jamawar-pure-pashmina-3",
+    "assets/img/jamawar-pure-pashmina-3-800.webp": "jamawar-pure-pashmina-3",
+    "jamawar-pure-pashmina-3": "jamawar-pure-pashmina-3",
+    "assets/opt/jamawar-shawl-1.jpeg": "jamawar-shawl-1",
+    "assets/img/jamawar-shawl-1-800.webp": "jamawar-shawl-1",
+    "jamawar-shawl-1": "jamawar-shawl-1",
+    "assets/opt/jamawar-shawl-2.jpeg": "jamawar-shawl-2",
+    "assets/img/jamawar-shawl-2-800.webp": "jamawar-shawl-2",
+    "jamawar-shawl-2": "jamawar-shawl-2",
+    "assets/opt/jamawar-shawl-3.jpeg": "jamawar-shawl-3",
+    "assets/img/jamawar-shawl-3-800.webp": "jamawar-shawl-3",
+    "jamawar-shawl-3": "jamawar-shawl-3",
+    "assets/opt/jamawar-shawl-4.jpeg": "jamawar-shawl-4",
+    "assets/img/jamawar-shawl-4-800.webp": "jamawar-shawl-4",
+    "jamawar-shawl-4": "jamawar-shawl-4",
+    "assets/opt/jamawar-shawl-ivory-blue-1.jpeg": "jamawar-shawl-ivory-blue-1",
+    "assets/img/jamawar-shawl-ivory-blue-1-800.webp": "jamawar-shawl-ivory-blue-1",
+    "jamawar-shawl-ivory-blue-1": "jamawar-shawl-ivory-blue-1",
+    "assets/opt/jamawar-shawl-ivory-blue-2.jpeg": "jamawar-shawl-ivory-blue-2",
+    "assets/img/jamawar-shawl-ivory-blue-2-800.webp": "jamawar-shawl-ivory-blue-2",
+    "jamawar-shawl-ivory-blue-2": "jamawar-shawl-ivory-blue-2",
+    "assets/opt/jamawar-shawl-ivory-blue-3.jpeg": "jamawar-shawl-ivory-blue-3",
+    "assets/img/jamawar-shawl-ivory-blue-3-800.webp": "jamawar-shawl-ivory-blue-3",
+    "jamawar-shawl-ivory-blue-3": "jamawar-shawl-ivory-blue-3",
+    "assets/opt/jamawar-silk-copper-1.jpeg": "jamawar-silk-copper-1",
+    "assets/img/jamawar-silk-copper-1-800.webp": "jamawar-silk-copper-1",
+    "jamawar-silk-copper-1": "jamawar-silk-copper-1",
+    "assets/opt/jamawar-silk-copper-2.jpeg": "jamawar-silk-copper-2",
+    "assets/img/jamawar-silk-copper-2-800.webp": "jamawar-silk-copper-2",
+    "jamawar-silk-copper-2": "jamawar-silk-copper-2",
+    "assets/opt/jamawar-silk-copper-3.jpeg": "jamawar-silk-copper-3",
+    "assets/img/jamawar-silk-copper-3-800.webp": "jamawar-silk-copper-3",
+    "jamawar-silk-copper-3": "jamawar-silk-copper-3",
+    "assets/opt/jamawar-stoel-1.jpeg": "jamawar-stoel-1",
+    "assets/img/jamawar-stoel-1-800.webp": "jamawar-stoel-1",
+    "jamawar-stoel-1": "jamawar-stoel-1",
+    "assets/opt/jamawar-stoel-2.jpeg": "jamawar-stoel-2",
+    "assets/img/jamawar-stoel-2-800.webp": "jamawar-stoel-2",
+    "jamawar-stoel-2": "jamawar-stoel-2",
+    "assets/opt/jamawar-stoel-3.jpeg": "jamawar-stoel-3",
+    "assets/img/jamawar-stoel-3-800.webp": "jamawar-stoel-3",
+    "jamawar-stoel-3": "jamawar-stoel-3",
+    "assets/opt/jamawar-stole-1.jpeg": "jamawar-stole-1",
+    "assets/img/jamawar-stole-1-800.webp": "jamawar-stole-1",
+    "jamawar-stole-1": "jamawar-stole-1",
+    "assets/opt/jamawar-stole-2.jpeg": "jamawar-stole-2",
+    "assets/img/jamawar-stole-2-800.webp": "jamawar-stole-2",
+    "jamawar-stole-2": "jamawar-stole-2",
+    "assets/opt/jamawar-stole-3.jpeg": "jamawar-stole-3",
+    "assets/img/jamawar-stole-3-800.webp": "jamawar-stole-3",
+    "jamawar-stole-3": "jamawar-stole-3",
+    "assets/opt/jamawar-stole-red-1.jpeg": "jamawar-stole-red-1",
+    "assets/img/jamawar-stole-red-1-800.webp": "jamawar-stole-red-1",
+    "jamawar-stole-red-1": "jamawar-stole-red-1",
+    "assets/opt/jamawar-stole-red-2.jpeg": "jamawar-stole-red-2",
+    "assets/img/jamawar-stole-red-2-800.webp": "jamawar-stole-red-2",
+    "jamawar-stole-red-2": "jamawar-stole-red-2",
+    "assets/opt/jamawar-stole-red-3.jpeg": "jamawar-stole-red-3",
+    "assets/img/jamawar-stole-red-3-800.webp": "jamawar-stole-red-3",
+    "jamawar-stole-red-3": "jamawar-stole-red-3",
+    "assets/opt/kalamkari-ivory-1.jpeg": "kalamkari-ivory-1",
+    "assets/img/kalamkari-ivory-1-800.webp": "kalamkari-ivory-1",
+    "kalamkari-ivory-1": "kalamkari-ivory-1",
+    "assets/opt/kalamkari-ivory-2.jpeg": "kalamkari-ivory-2",
+    "assets/img/kalamkari-ivory-2-800.webp": "kalamkari-ivory-2",
+    "kalamkari-ivory-2": "kalamkari-ivory-2",
+    "assets/opt/kalamkari-ivory-3.jpeg": "kalamkari-ivory-3",
+    "assets/img/kalamkari-ivory-3-800.webp": "kalamkari-ivory-3",
+    "kalamkari-ivory-3": "kalamkari-ivory-3",
+    "assets/opt/kani-ivory-paisley-1.jpeg": "kani-ivory-paisley-1",
+    "assets/img/kani-ivory-paisley-1-800.webp": "kani-ivory-paisley-1",
+    "kani-ivory-paisley-1": "kani-ivory-paisley-1",
+    "assets/opt/kani-ivory-paisley-2.jpeg": "kani-ivory-paisley-2",
+    "assets/img/kani-ivory-paisley-2-800.webp": "kani-ivory-paisley-2",
+    "kani-ivory-paisley-2": "kani-ivory-paisley-2",
+    "assets/opt/kani-ivory-paisley-3.jpeg": "kani-ivory-paisley-3",
+    "assets/img/kani-ivory-paisley-3-800.webp": "kani-ivory-paisley-3",
+    "kani-ivory-paisley-3": "kani-ivory-paisley-3",
+    "assets/opt/kani-ivory-paisley-4.jpeg": "kani-ivory-paisley-4",
+    "assets/img/kani-ivory-paisley-4-800.webp": "kani-ivory-paisley-4",
+    "kani-ivory-paisley-4": "kani-ivory-paisley-4",
+    "assets/opt/kani-navy-floral-1.jpeg": "kani-navy-floral-1",
+    "assets/img/kani-navy-floral-1-800.webp": "kani-navy-floral-1",
+    "kani-navy-floral-1": "kani-navy-floral-1",
+    "assets/opt/kani-navy-floral-2.jpeg": "kani-navy-floral-2",
+    "assets/img/kani-navy-floral-2-800.webp": "kani-navy-floral-2",
+    "kani-navy-floral-2": "kani-navy-floral-2",
+    "assets/opt/kani-navy-floral-3.jpeg": "kani-navy-floral-3",
+    "assets/img/kani-navy-floral-3-800.webp": "kani-navy-floral-3",
+    "kani-navy-floral-3": "kani-navy-floral-3",
+    "assets/opt/kani-navy-floral-4.jpeg": "kani-navy-floral-4",
+    "assets/img/kani-navy-floral-4-800.webp": "kani-navy-floral-4",
+    "kani-navy-floral-4": "kani-navy-floral-4",
+    "assets/opt/kashmiri-check-1.jpeg": "kashmiri-check-1",
+    "assets/img/kashmiri-check-1-800.webp": "kashmiri-check-1",
+    "kashmiri-check-1": "kashmiri-check-1",
+    "assets/opt/kashmiri-check-2.jpeg": "kashmiri-check-2",
+    "assets/img/kashmiri-check-2-800.webp": "kashmiri-check-2",
+    "kashmiri-check-2": "kashmiri-check-2",
+    "assets/opt/kashmiri-check-3.jpeg": "kashmiri-check-3",
+    "assets/img/kashmiri-check-3-800.webp": "kashmiri-check-3",
+    "kashmiri-check-3": "kashmiri-check-3",
+    "assets/opt/kashmiri-designed-1.jpeg": "kashmiri-designed-1",
+    "assets/img/kashmiri-designed-1-800.webp": "kashmiri-designed-1",
+    "kashmiri-designed-1": "kashmiri-designed-1",
+    "assets/opt/kashmiri-designed-2.jpeg": "kashmiri-designed-2",
+    "assets/img/kashmiri-designed-2-800.webp": "kashmiri-designed-2",
+    "kashmiri-designed-2": "kashmiri-designed-2",
+    "assets/opt/kashmiri-designed-3.jpeg": "kashmiri-designed-3",
+    "assets/img/kashmiri-designed-3-800.webp": "kashmiri-designed-3",
+    "kashmiri-designed-3": "kashmiri-designed-3",
+    "assets/opt/kashmiri-designed-4.jpeg": "kashmiri-designed-4",
+    "assets/img/kashmiri-designed-4-800.webp": "kashmiri-designed-4",
+    "kashmiri-designed-4": "kashmiri-designed-4",
+    "assets/opt/kashmiri-embroidery-pashmina-1.jpeg": "kashmiri-embroidery-pashmina-1",
+    "assets/img/kashmiri-embroidery-pashmina-1-400.webp": "kashmiri-embroidery-pashmina-1",
+    "kashmiri-embroidery-pashmina-1": "kashmiri-embroidery-pashmina-1",
+    "assets/opt/kashmiri-embroidery-pashmina-2.jpeg": "kashmiri-embroidery-pashmina-2",
+    "assets/img/kashmiri-embroidery-pashmina-2-400.webp": "kashmiri-embroidery-pashmina-2",
+    "kashmiri-embroidery-pashmina-2": "kashmiri-embroidery-pashmina-2",
+    "assets/opt/kashmiri-embroidery-pashmina-3.jpeg": "kashmiri-embroidery-pashmina-3",
+    "assets/img/kashmiri-embroidery-pashmina-3-800.webp": "kashmiri-embroidery-pashmina-3",
+    "kashmiri-embroidery-pashmina-3": "kashmiri-embroidery-pashmina-3",
+    "assets/opt/kashmiri-embroidery-pashmina-4.jpeg": "kashmiri-embroidery-pashmina-4",
+    "assets/img/kashmiri-embroidery-pashmina-4-800.webp": "kashmiri-embroidery-pashmina-4",
+    "kashmiri-embroidery-pashmina-4": "kashmiri-embroidery-pashmina-4",
+    "assets/opt/kashmiri-gents-stole-1.jpeg": "kashmiri-gents-stole-1",
+    "assets/img/kashmiri-gents-stole-1-800.webp": "kashmiri-gents-stole-1",
+    "kashmiri-gents-stole-1": "kashmiri-gents-stole-1",
+    "assets/opt/kashmiri-gents-stole-2.jpeg": "kashmiri-gents-stole-2",
+    "assets/img/kashmiri-gents-stole-2-800.webp": "kashmiri-gents-stole-2",
+    "kashmiri-gents-stole-2": "kashmiri-gents-stole-2",
+    "assets/opt/kashmiri-gents-stole-3.jpeg": "kashmiri-gents-stole-3",
+    "assets/img/kashmiri-gents-stole-3-800.webp": "kashmiri-gents-stole-3",
+    "kashmiri-gents-stole-3": "kashmiri-gents-stole-3",
+    "assets/opt/kashmiri-wool-orange-1.jpeg": "kashmiri-wool-orange-1",
+    "assets/img/kashmiri-wool-orange-1-800.webp": "kashmiri-wool-orange-1",
+    "kashmiri-wool-orange-1": "kashmiri-wool-orange-1",
+    "assets/opt/kashmiri-wool-orange-2.jpeg": "kashmiri-wool-orange-2",
+    "assets/img/kashmiri-wool-orange-2-800.webp": "kashmiri-wool-orange-2",
+    "kashmiri-wool-orange-2": "kashmiri-wool-orange-2",
+    "assets/opt/kashmiri-wool-orange-3.jpeg": "kashmiri-wool-orange-3",
+    "assets/img/kashmiri-wool-orange-3-800.webp": "kashmiri-wool-orange-3",
+    "kashmiri-wool-orange-3": "kashmiri-wool-orange-3",
+    "assets/opt/kashmiri-wool-orange-4.jpeg": "kashmiri-wool-orange-4",
+    "assets/img/kashmiri-wool-orange-4-800.webp": "kashmiri-wool-orange-4",
+    "kashmiri-wool-orange-4": "kashmiri-wool-orange-4",
+    "assets/opt/ke-logo-mark.png": "ke-logo-mark",
+    "assets/img/ke-logo-mark-320.webp": "ke-logo-mark",
+    "ke-logo-mark": "ke-logo-mark",
+    "assets/opt/ke-logo.png": "ke-logo",
+    "assets/img/ke-logo-800.webp": "ke-logo",
+    "ke-logo": "ke-logo",
+    "assets/opt/ladies-kashmiri-shawl-1.jpeg": "ladies-kashmiri-shawl-1",
+    "assets/img/ladies-kashmiri-shawl-1-800.webp": "ladies-kashmiri-shawl-1",
+    "ladies-kashmiri-shawl-1": "ladies-kashmiri-shawl-1",
+    "assets/opt/ladies-kashmiri-shawl-2.jpeg": "ladies-kashmiri-shawl-2",
+    "assets/img/ladies-kashmiri-shawl-2-800.webp": "ladies-kashmiri-shawl-2",
+    "ladies-kashmiri-shawl-2": "ladies-kashmiri-shawl-2",
+    "assets/opt/ladies-pure-kashmiri-shawl-1.jpeg": "ladies-pure-kashmiri-shawl-1",
+    "assets/img/ladies-pure-kashmiri-shawl-1-800.webp": "ladies-pure-kashmiri-shawl-1",
+    "ladies-pure-kashmiri-shawl-1": "ladies-pure-kashmiri-shawl-1",
+    "assets/opt/ladies-pure-kashmiri-shawl-2.jpeg": "ladies-pure-kashmiri-shawl-2",
+    "assets/img/ladies-pure-kashmiri-shawl-2-800.webp": "ladies-pure-kashmiri-shawl-2",
+    "ladies-pure-kashmiri-shawl-2": "ladies-pure-kashmiri-shawl-2",
+    "assets/opt/mens-neck-scarf-1.jpeg": "mens-neck-scarf-1",
+    "assets/img/mens-neck-scarf-1-800.webp": "mens-neck-scarf-1",
+    "mens-neck-scarf-1": "mens-neck-scarf-1",
+    "assets/opt/mens-neck-scarf-2.jpeg": "mens-neck-scarf-2",
+    "assets/img/mens-neck-scarf-2-800.webp": "mens-neck-scarf-2",
+    "mens-neck-scarf-2": "mens-neck-scarf-2",
+    "assets/opt/mens-neck-scarf-3.jpeg": "mens-neck-scarf-3",
+    "assets/img/mens-neck-scarf-3-800.webp": "mens-neck-scarf-3",
+    "mens-neck-scarf-3": "mens-neck-scarf-3",
+    "assets/opt/mens-neck-scarf-4.jpeg": "mens-neck-scarf-4",
+    "assets/img/mens-neck-scarf-4-800.webp": "mens-neck-scarf-4",
+    "mens-neck-scarf-4": "mens-neck-scarf-4",
+    "assets/opt/mens-neck-scarf-5.jpeg": "mens-neck-scarf-5",
+    "assets/img/mens-neck-scarf-5-800.webp": "mens-neck-scarf-5",
+    "mens-neck-scarf-5": "mens-neck-scarf-5",
+    "assets/opt/mens-neck-scarf-6.jpeg": "mens-neck-scarf-6",
+    "assets/img/mens-neck-scarf-6-800.webp": "mens-neck-scarf-6",
+    "mens-neck-scarf-6": "mens-neck-scarf-6",
+    "assets/opt/mens-neck-scarf-7.jpeg": "mens-neck-scarf-7",
+    "assets/img/mens-neck-scarf-7-800.webp": "mens-neck-scarf-7",
+    "mens-neck-scarf-7": "mens-neck-scarf-7",
+    "assets/opt/mens-shawl-1.jpeg": "mens-shawl-1",
+    "assets/img/mens-shawl-1-800.webp": "mens-shawl-1",
+    "mens-shawl-1": "mens-shawl-1",
+    "assets/opt/mens-shawl-2.jpeg": "mens-shawl-2",
+    "assets/img/mens-shawl-2-800.webp": "mens-shawl-2",
+    "mens-shawl-2": "mens-shawl-2",
+    "assets/opt/mens-shawl-3.jpeg": "mens-shawl-3",
+    "assets/img/mens-shawl-3-800.webp": "mens-shawl-3",
+    "mens-shawl-3": "mens-shawl-3",
+    "assets/opt/millefleur-carpet.webp": "millefleur-carpet",
+    "assets/img/millefleur-carpet-800.webp": "millefleur-carpet",
+    "millefleur-carpet": "millefleur-carpet",
+    "assets/opt/moon-light-stole-1.jpeg": "moon-light-stole-1",
+    "assets/img/moon-light-stole-1-800.webp": "moon-light-stole-1",
+    "moon-light-stole-1": "moon-light-stole-1",
+    "assets/opt/moon-light-stole-2.jpeg": "moon-light-stole-2",
+    "assets/img/moon-light-stole-2-800.webp": "moon-light-stole-2",
+    "moon-light-stole-2": "moon-light-stole-2",
+    "assets/opt/moon-light-stole-3.jpeg": "moon-light-stole-3",
+    "assets/img/moon-light-stole-3-800.webp": "moon-light-stole-3",
+    "moon-light-stole-3": "moon-light-stole-3",
+    "assets/opt/motif.webp": "motif",
+    "assets/img/motif-800.webp": "motif",
+    "motif": "motif",
+    "assets/opt/neck-scarf-gray-1.jpeg": "neck-scarf-gray-1",
+    "assets/img/neck-scarf-gray-1-800.webp": "neck-scarf-gray-1",
+    "neck-scarf-gray-1": "neck-scarf-gray-1",
+    "assets/opt/neck-scarf-pink-1.jpeg": "neck-scarf-pink-1",
+    "assets/img/neck-scarf-pink-1-800.webp": "neck-scarf-pink-1",
+    "neck-scarf-pink-1": "neck-scarf-pink-1",
+    "assets/opt/papier-mache-boxes.webp": "papier-mache-boxes",
+    "assets/img/papier-mache-boxes-800.webp": "papier-mache-boxes",
+    "papier-mache-boxes": "papier-mache-boxes",
+    "assets/opt/pash-embroidered-black-1.jpeg": "pash-embroidered-black-1",
+    "assets/img/pash-embroidered-black-1-800.webp": "pash-embroidered-black-1",
+    "pash-embroidered-black-1": "pash-embroidered-black-1",
+    "assets/opt/pash-embroidered-black-2.jpeg": "pash-embroidered-black-2",
+    "assets/img/pash-embroidered-black-2-800.webp": "pash-embroidered-black-2",
+    "pash-embroidered-black-2": "pash-embroidered-black-2",
+    "assets/opt/pash-embroidered-black-3.jpeg": "pash-embroidered-black-3",
+    "assets/img/pash-embroidered-black-3-800.webp": "pash-embroidered-black-3",
+    "pash-embroidered-black-3": "pash-embroidered-black-3",
+    "assets/opt/pash-embroidered-black-4.jpeg": "pash-embroidered-black-4",
+    "assets/img/pash-embroidered-black-4-800.webp": "pash-embroidered-black-4",
+    "pash-embroidered-black-4": "pash-embroidered-black-4",
+    "assets/opt/pashmina-boteh.webp": "pashmina-boteh",
+    "assets/img/pashmina-boteh-800.webp": "pashmina-boteh",
+    "pashmina-boteh": "pashmina-boteh",
+    "assets/opt/pashmina-jail-work-1.jpeg": "pashmina-jail-work-1",
+    "assets/img/pashmina-jail-work-1-800.webp": "pashmina-jail-work-1",
+    "pashmina-jail-work-1": "pashmina-jail-work-1",
+    "assets/opt/pashmina-jail-work-2.jpeg": "pashmina-jail-work-2",
+    "assets/img/pashmina-jail-work-2-800.webp": "pashmina-jail-work-2",
+    "pashmina-jail-work-2": "pashmina-jail-work-2",
+    "assets/opt/pashmina-jail-work-3.jpeg": "pashmina-jail-work-3",
+    "assets/img/pashmina-jail-work-3-800.webp": "pashmina-jail-work-3",
+    "pashmina-jail-work-3": "pashmina-jail-work-3",
+    "assets/opt/pashmina-jail-work-4.jpeg": "pashmina-jail-work-4",
+    "assets/img/pashmina-jail-work-4-800.webp": "pashmina-jail-work-4",
+    "pashmina-jail-work-4": "pashmina-jail-work-4",
+    "assets/opt/pashmina-jali-green-1.jpeg": "pashmina-jali-green-1",
+    "assets/img/pashmina-jali-green-1-800.webp": "pashmina-jali-green-1",
+    "pashmina-jali-green-1": "pashmina-jali-green-1",
+    "assets/opt/pashmina-jali-green-2.jpeg": "pashmina-jali-green-2",
+    "assets/img/pashmina-jali-green-2-800.webp": "pashmina-jali-green-2",
+    "pashmina-jali-green-2": "pashmina-jali-green-2",
+    "assets/opt/pashmina-jali-green-3.jpeg": "pashmina-jali-green-3",
+    "assets/img/pashmina-jali-green-3-800.webp": "pashmina-jali-green-3",
+    "pashmina-jali-green-3": "pashmina-jali-green-3",
+    "assets/opt/pashmina-jali-green-4.jpeg": "pashmina-jali-green-4",
+    "assets/img/pashmina-jali-green-4-800.webp": "pashmina-jali-green-4",
+    "pashmina-jali-green-4": "pashmina-jali-green-4",
+    "assets/opt/pashmina-jali-red-1.jpeg": "pashmina-jali-red-1",
+    "assets/img/pashmina-jali-red-1-800.webp": "pashmina-jali-red-1",
+    "pashmina-jali-red-1": "pashmina-jali-red-1",
+    "assets/opt/pashmina-jali-red-2.jpeg": "pashmina-jali-red-2",
+    "assets/img/pashmina-jali-red-2-800.webp": "pashmina-jali-red-2",
+    "pashmina-jali-red-2": "pashmina-jali-red-2",
+    "assets/opt/pashmina-jali-red-3.jpeg": "pashmina-jali-red-3",
+    "assets/img/pashmina-jali-red-3-800.webp": "pashmina-jali-red-3",
+    "pashmina-jali-red-3": "pashmina-jali-red-3",
+    "assets/opt/pashmina-jali-red-4.jpeg": "pashmina-jali-red-4",
+    "assets/img/pashmina-jali-red-4-800.webp": "pashmina-jali-red-4",
+    "pashmina-jali-red-4": "pashmina-jali-red-4",
+    "assets/opt/pure-kashmiri-1.jpeg": "pure-kashmiri-1",
+    "assets/img/pure-kashmiri-1-800.webp": "pure-kashmiri-1",
+    "pure-kashmiri-1": "pure-kashmiri-1",
+    "assets/opt/pure-kashmiri-2.jpeg": "pure-kashmiri-2",
+    "assets/img/pure-kashmiri-2-800.webp": "pure-kashmiri-2",
+    "pure-kashmiri-2": "pure-kashmiri-2",
+    "assets/opt/pure-kashmiri-3.jpeg": "pure-kashmiri-3",
+    "assets/img/pure-kashmiri-3-800.webp": "pure-kashmiri-3",
+    "pure-kashmiri-3": "pure-kashmiri-3",
+    "assets/opt/pure-kashmiri-4.jpeg": "pure-kashmiri-4",
+    "assets/img/pure-kashmiri-4-800.webp": "pure-kashmiri-4",
+    "pure-kashmiri-4": "pure-kashmiri-4",
+    "assets/opt/pure-kashmiri-design-1.jpeg": "pure-kashmiri-design-1",
+    "assets/img/pure-kashmiri-design-1-800.webp": "pure-kashmiri-design-1",
+    "pure-kashmiri-design-1": "pure-kashmiri-design-1",
+    "assets/opt/pure-kashmiri-design-2.jpeg": "pure-kashmiri-design-2",
+    "assets/img/pure-kashmiri-design-2-800.webp": "pure-kashmiri-design-2",
+    "pure-kashmiri-design-2": "pure-kashmiri-design-2",
+    "assets/opt/pure-kashmiri-design-3.jpeg": "pure-kashmiri-design-3",
+    "assets/img/pure-kashmiri-design-3-800.webp": "pure-kashmiri-design-3",
+    "pure-kashmiri-design-3": "pure-kashmiri-design-3",
+    "assets/opt/pure-kashmiri-paisley-1.jpeg": "pure-kashmiri-paisley-1",
+    "assets/img/pure-kashmiri-paisley-1-800.webp": "pure-kashmiri-paisley-1",
+    "pure-kashmiri-paisley-1": "pure-kashmiri-paisley-1",
+    "assets/opt/pure-kashmiri-paisley-2.jpeg": "pure-kashmiri-paisley-2",
+    "assets/img/pure-kashmiri-paisley-2-800.webp": "pure-kashmiri-paisley-2",
+    "pure-kashmiri-paisley-2": "pure-kashmiri-paisley-2",
+    "assets/opt/pure-kashmiri-paisley-3.jpeg": "pure-kashmiri-paisley-3",
+    "assets/img/pure-kashmiri-paisley-3-800.webp": "pure-kashmiri-paisley-3",
+    "pure-kashmiri-paisley-3": "pure-kashmiri-paisley-3",
+    "assets/opt/pure-pashmina-border-shawl-1.jpeg": "pure-pashmina-border-shawl-1",
+    "assets/img/pure-pashmina-border-shawl-1-800.webp": "pure-pashmina-border-shawl-1",
+    "pure-pashmina-border-shawl-1": "pure-pashmina-border-shawl-1",
+    "assets/opt/pure-pashmina-border-shawl-2.jpeg": "pure-pashmina-border-shawl-2",
+    "assets/img/pure-pashmina-border-shawl-2-800.webp": "pure-pashmina-border-shawl-2",
+    "pure-pashmina-border-shawl-2": "pure-pashmina-border-shawl-2",
+    "assets/opt/pure-pashmina-border-shawl-3.jpeg": "pure-pashmina-border-shawl-3",
+    "assets/img/pure-pashmina-border-shawl-3-800.webp": "pure-pashmina-border-shawl-3",
+    "pure-pashmina-border-shawl-3": "pure-pashmina-border-shawl-3",
+    "assets/opt/pure-pashmina-border-shawl-4.jpeg": "pure-pashmina-border-shawl-4",
+    "assets/img/pure-pashmina-border-shawl-4-800.webp": "pure-pashmina-border-shawl-4",
+    "pure-pashmina-border-shawl-4": "pure-pashmina-border-shawl-4",
+    "assets/opt/pure-pashmina-floral-1.jpeg": "pure-pashmina-floral-1",
+    "assets/img/pure-pashmina-floral-1-800.webp": "pure-pashmina-floral-1",
+    "pure-pashmina-floral-1": "pure-pashmina-floral-1",
+    "assets/opt/pure-pashmina-floral-2.jpeg": "pure-pashmina-floral-2",
+    "assets/img/pure-pashmina-floral-2-800.webp": "pure-pashmina-floral-2",
+    "pure-pashmina-floral-2": "pure-pashmina-floral-2",
+    "assets/opt/pure-pashmina-floral-3.jpeg": "pure-pashmina-floral-3",
+    "assets/img/pure-pashmina-floral-3-800.webp": "pure-pashmina-floral-3",
+    "pure-pashmina-floral-3": "pure-pashmina-floral-3",
+    "assets/opt/pure-pashmina-kani-border-shawl-1.jpeg": "pure-pashmina-kani-border-shawl-1",
+    "assets/img/pure-pashmina-kani-border-shawl-1-800.webp": "pure-pashmina-kani-border-shawl-1",
+    "pure-pashmina-kani-border-shawl-1": "pure-pashmina-kani-border-shawl-1",
+    "assets/opt/pure-pashmina-kani-border-shawl-2.jpeg": "pure-pashmina-kani-border-shawl-2",
+    "assets/img/pure-pashmina-kani-border-shawl-2-800.webp": "pure-pashmina-kani-border-shawl-2",
+    "pure-pashmina-kani-border-shawl-2": "pure-pashmina-kani-border-shawl-2",
+    "assets/opt/pure-pashmina-kani-border-shawl-3.jpeg": "pure-pashmina-kani-border-shawl-3",
+    "assets/img/pure-pashmina-kani-border-shawl-3-800.webp": "pure-pashmina-kani-border-shawl-3",
+    "pure-pashmina-kani-border-shawl-3": "pure-pashmina-kani-border-shawl-3",
+    "assets/opt/pure-pashmina-lux-1.jpeg": "pure-pashmina-lux-1",
+    "assets/img/pure-pashmina-lux-1-800.webp": "pure-pashmina-lux-1",
+    "pure-pashmina-lux-1": "pure-pashmina-lux-1",
+    "assets/opt/pure-pashmina-lux-2.jpeg": "pure-pashmina-lux-2",
+    "assets/img/pure-pashmina-lux-2-800.webp": "pure-pashmina-lux-2",
+    "pure-pashmina-lux-2": "pure-pashmina-lux-2",
+    "assets/opt/pure-pashmina-lux-3.jpeg": "pure-pashmina-lux-3",
+    "assets/img/pure-pashmina-lux-3-800.webp": "pure-pashmina-lux-3",
+    "pure-pashmina-lux-3": "pure-pashmina-lux-3",
+    "assets/opt/pure-pashmina-lux-4.jpeg": "pure-pashmina-lux-4",
+    "assets/img/pure-pashmina-lux-4-800.webp": "pure-pashmina-lux-4",
+    "pure-pashmina-lux-4": "pure-pashmina-lux-4",
+    "assets/opt/pure-pashmina-soozni-shawl-1.jpeg": "pure-pashmina-soozni-shawl-1",
+    "assets/img/pure-pashmina-soozni-shawl-1-800.webp": "pure-pashmina-soozni-shawl-1",
+    "pure-pashmina-soozni-shawl-1": "pure-pashmina-soozni-shawl-1",
+    "assets/opt/pure-pashmina-soozni-shawl-2.jpeg": "pure-pashmina-soozni-shawl-2",
+    "assets/img/pure-pashmina-soozni-shawl-2-800.webp": "pure-pashmina-soozni-shawl-2",
+    "pure-pashmina-soozni-shawl-2": "pure-pashmina-soozni-shawl-2",
+    "assets/opt/pure-pashmina-soozni-shawl-3.jpeg": "pure-pashmina-soozni-shawl-3",
+    "assets/img/pure-pashmina-soozni-shawl-3-800.webp": "pure-pashmina-soozni-shawl-3",
+    "pure-pashmina-soozni-shawl-3": "pure-pashmina-soozni-shawl-3",
+    "assets/opt/pure-pashmina-soozni-shawl-4.jpeg": "pure-pashmina-soozni-shawl-4",
+    "assets/img/pure-pashmina-soozni-shawl-4-800.webp": "pure-pashmina-soozni-shawl-4",
+    "pure-pashmina-soozni-shawl-4": "pure-pashmina-soozni-shawl-4",
+    "assets/opt/self-designed-kashmiri-1.jpeg": "self-designed-kashmiri-1",
+    "assets/img/self-designed-kashmiri-1-800.webp": "self-designed-kashmiri-1",
+    "self-designed-kashmiri-1": "self-designed-kashmiri-1",
+    "assets/opt/self-designed-kashmiri-2.jpeg": "self-designed-kashmiri-2",
+    "assets/img/self-designed-kashmiri-2-800.webp": "self-designed-kashmiri-2",
+    "self-designed-kashmiri-2": "self-designed-kashmiri-2",
+    "assets/opt/self-designed-kashmiri-3.jpeg": "self-designed-kashmiri-3",
+    "assets/img/self-designed-kashmiri-3-800.webp": "self-designed-kashmiri-3",
+    "self-designed-kashmiri-3": "self-designed-kashmiri-3",
+    "assets/opt/semi-pashmina-ivory-1.jpeg": "semi-pashmina-ivory-1",
+    "assets/img/semi-pashmina-ivory-1-800.webp": "semi-pashmina-ivory-1",
+    "semi-pashmina-ivory-1": "semi-pashmina-ivory-1",
+    "assets/opt/semi-pashmina-ivory-2.jpeg": "semi-pashmina-ivory-2",
+    "assets/img/semi-pashmina-ivory-2-800.webp": "semi-pashmina-ivory-2",
+    "semi-pashmina-ivory-2": "semi-pashmina-ivory-2",
+    "assets/opt/semi-pashmina-ivory-3.jpeg": "semi-pashmina-ivory-3",
+    "assets/img/semi-pashmina-ivory-3-800.webp": "semi-pashmina-ivory-3",
+    "semi-pashmina-ivory-3": "semi-pashmina-ivory-3",
+    "assets/opt/semi-pashmina-ivory-4.jpeg": "semi-pashmina-ivory-4",
+    "assets/img/semi-pashmina-ivory-4-800.webp": "semi-pashmina-ivory-4",
+    "semi-pashmina-ivory-4": "semi-pashmina-ivory-4",
+    "assets/opt/shawl-hero.webp": "shawl-hero",
+    "assets/img/shawl-hero-800.webp": "shawl-hero",
+    "shawl-hero": "shawl-hero",
+    "assets/opt/shawl.webp": "shawl",
+    "assets/img/shawl-800.webp": "shawl",
+    "shawl": "shawl",
+    "assets/opt/showkat-wani.png": "showkat-wani",
+    "assets/img/showkat-wani-400.webp": "showkat-wani",
+    "showkat-wani": "showkat-wani",
+    "assets/opt/soozni-work-pure-pashmina-1.jpeg": "soozni-work-pure-pashmina-1",
+    "assets/img/soozni-work-pure-pashmina-1-800.webp": "soozni-work-pure-pashmina-1",
+    "soozni-work-pure-pashmina-1": "soozni-work-pure-pashmina-1",
+    "assets/opt/soozni-work-pure-pashmina-2.jpeg": "soozni-work-pure-pashmina-2",
+    "assets/img/soozni-work-pure-pashmina-2-800.webp": "soozni-work-pure-pashmina-2",
+    "soozni-work-pure-pashmina-2": "soozni-work-pure-pashmina-2",
+    "assets/opt/soozni-work-pure-pashmina-3.jpeg": "soozni-work-pure-pashmina-3",
+    "assets/img/soozni-work-pure-pashmina-3-800.webp": "soozni-work-pure-pashmina-3",
+    "soozni-work-pure-pashmina-3": "soozni-work-pure-pashmina-3",
+    "assets/opt/soozni-work-pure-pashmina-4.jpeg": "soozni-work-pure-pashmina-4",
+    "assets/img/soozni-work-pure-pashmina-4-800.webp": "soozni-work-pure-pashmina-4",
+    "soozni-work-pure-pashmina-4": "soozni-work-pure-pashmina-4",
+    "assets/opt/spencer-colonnade.webp": "spencer-colonnade",
+    "assets/img/spencer-colonnade-800.webp": "spencer-colonnade",
+    "spencer-colonnade": "spencer-colonnade",
+    "assets/opt/spencer-exterior.webp": "spencer-exterior",
+    "assets/img/spencer-exterior-800.webp": "spencer-exterior",
+    "spencer-exterior": "spencer-exterior",
+    "assets/opt/weaver-painting.webp": "weaver-painting",
+    "assets/img/weaver-painting-800.webp": "weaver-painting",
+    "weaver-painting": "weaver-painting",
+    "assets/opt/woodcarving.webp": "woodcarving",
+    "assets/img/woodcarving-800.webp": "woodcarving",
+    "woodcarving": "woodcarving",
+    "assets/opt/woolen-carpet.webp": "woolen-carpet",
+    "assets/img/woolen-carpet-800.webp": "woolen-carpet",
+    "woolen-carpet": "woolen-carpet",
+    "assets/opt/zari-kashmir-1.jpeg": "zari-kashmir-1",
+    "assets/img/zari-kashmir-1-800.webp": "zari-kashmir-1",
+    "zari-kashmir-1": "zari-kashmir-1",
+    "assets/opt/zari-kashmir-2.jpeg": "zari-kashmir-2",
+    "assets/img/zari-kashmir-2-800.webp": "zari-kashmir-2",
+    "zari-kashmir-2": "zari-kashmir-2",
+    "assets/opt/zari-kashmir-3.jpeg": "zari-kashmir-3",
+    "assets/img/zari-kashmir-3-800.webp": "zari-kashmir-3",
+    "zari-kashmir-3": "zari-kashmir-3"
+  }
+}

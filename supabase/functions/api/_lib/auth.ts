@@ -4,10 +4,11 @@
 import type { Ctx, Router } from './router.ts';
 import type { SupabaseClient } from 'jsr:@supabase/supabase-js@2';
 import { env, siteUrl } from './env.ts';
-import { sendPasswordResetEmail } from './email.ts';
+import { sendPasswordResetEmail, sendVerificationEmail } from './email.ts';
 import { ApiError, badRequest, conflict, forbidden, json, translateDbError, unauthorized } from './http.ts';
 import { anonClient, requireUser, type AuthInfo, type ProfileRow } from './supabase.ts';
 import { digits, optionalStr, requireEmail, str } from './validation.ts';
+import { clientIp, enforceRateLimits, randomToken, sha256Hex, verifyHuman } from './abuse.ts';
 
 export function registerAuthRoutes(router: Router): void {
   router.post('/auth/register', register);
@@ -19,6 +20,47 @@ export function registerAuthRoutes(router: Router): void {
   router.post('/auth/change-password', changePassword);
   router.post('/auth/forgot-password', forgotPassword);
   router.post('/auth/reset-password', resetPassword);
+  router.post('/auth/verify-email', verifyEmail);
+  router.post('/auth/resend-verification', resendVerification);
+}
+
+const VERIFICATION_TTL_MS = 24 * 60 * 60 * 1000;
+
+function verificationLink(token: string): string {
+  return `${siteUrl()}/verify-email/?token=${encodeURIComponent(token)}`;
+}
+
+/**
+ * Creates a single-use 24-hour verification token (only its SHA-256 hash is
+ * stored) and emails the raw link. Older outstanding tokens are removed.
+ * Returns false if the token could not be stored or the email queued.
+ */
+async function issueEmailVerification(
+  sb: SupabaseClient,
+  user: { id: string; email: string; name?: string },
+): Promise<boolean> {
+  const raw = randomToken(32);
+  const tokenHash = await sha256Hex(raw);
+  const expiresAt = new Date(Date.now() + VERIFICATION_TTL_MS).toISOString();
+  try {
+    const cleared = await sb.from('email_verifications').delete().eq('user_id', user.id);
+    if (cleared.error) console.error('verification token cleanup failed:', cleared.error.message);
+    const { error } = await sb.from('email_verifications').insert({
+      user_id: user.id,
+      email: user.email.toLowerCase(),
+      token_hash: tokenHash,
+      expires_at: expiresAt,
+    });
+    if (error) {
+      console.error('verification token insert failed:', error.message);
+      return false;
+    }
+    await sendVerificationEmail(sb, { to: user.email, name: user.name || 'customer', link: verificationLink(raw) });
+    return true;
+  } catch (err) {
+    console.error('issueEmailVerification failed:', err instanceof Error ? err.message : err);
+    return false;
+  }
 }
 
 function requirePassword(value: unknown, field = 'Password'): string {
@@ -101,15 +143,23 @@ function authErrorMessage(error: { message?: string; code?: string; status?: num
 // ---------------------------------------------------------------------------
 async function register(c: Ctx): Promise<Response> {
   const body = await c.body();
+  const ip = clientIp(c.req);
   const email = requireEmail(body.email);
   const password = requirePassword(body.password);
   const fullName = optionalStr(body.full_name ?? body.fullName ?? body.name, 'Full name', 120);
   const phone = optionalPhone(body.phone);
 
+  await enforceRateLimits(c, [
+    { bucket: 'auth_register_ip', key: ip, limit: 5, windowSeconds: 3600 },
+    { bucket: 'auth_register_ip_day', key: ip, limit: 15, windowSeconds: 86400 },
+    { bucket: 'auth_register_email', key: email, limit: 3, windowSeconds: 3600 },
+  ]);
+  await verifyHuman(c, body, 'register');
+
   const { data, error } = await c.sb.auth.admin.createUser({
     email,
     password,
-    email_confirm: true,
+    email_confirm: false,
     user_metadata: { full_name: fullName, phone },
   });
   if (error || !data?.user) {
@@ -140,15 +190,32 @@ async function register(c: Ctx): Promise<Response> {
 
   const profile = await loadProfile(c.sb, { id: authUser.id, email }, { full_name: fullName, phone });
 
-  let session: Record<string, unknown> | null = null;
-  try {
-    const { data: signin, error: signinError } = await anonClient().auth.signInWithPassword({ email, password });
-    if (!signinError && signin?.session) session = sessionOut(signin.session);
-  } catch (err) {
-    console.error('register auto sign-in failed:', err);
+  const issued = await issueEmailVerification(c.sb, {
+    id: authUser.id,
+    email,
+    name: fullName || profile.full_name || '',
+  });
+  if (!issued) {
+    // Leave no orphaned unverified account behind if the link could not be sent.
+    try {
+      await c.sb.auth.admin.deleteUser(authUser.id);
+    } catch (err) {
+      console.error('register rollback deleteUser failed:', err);
+    }
+    throw new ApiError(500, 'Could not send the verification email right now. Please try again shortly.', 'verification_email_failed');
   }
 
-  return json({ user: { id: authUser.id, email }, profile: profileOut(profile), session }, 201, c.req);
+  return json(
+    {
+      user: { id: authUser.id, email },
+      profile: profileOut(profile),
+      session: null,
+      verification_required: true,
+      message: 'Almost there — we have emailed you a verification link. Please verify your email before signing in.',
+    },
+    201,
+    c.req,
+  );
 }
 
 // ---------------------------------------------------------------------------
@@ -156,12 +223,39 @@ async function register(c: Ctx): Promise<Response> {
 // ---------------------------------------------------------------------------
 async function login(c: Ctx): Promise<Response> {
   const body = await c.body();
+  const ip = clientIp(c.req);
   const email = requireEmail(body.email);
   const password = typeof body.password === 'string' ? body.password : '';
   if (!password) throw badRequest('Password is required.', 'validation_error', { field: 'password' });
 
+  await enforceRateLimits(c, [
+    { bucket: 'auth_login_ip', key: ip, limit: 30, windowSeconds: 900 },
+    { bucket: 'auth_login_ip_email', key: `${ip}:${email}`, limit: 10, windowSeconds: 900 },
+  ]);
+  await verifyHuman(c, body, 'login');
+
   const { data, error } = await anonClient().auth.signInWithPassword({ email, password });
-  if (error || !data?.user || !data?.session) throw unauthorized('Invalid email or password.');
+  if (error || !data?.user || !data?.session) {
+    const code = String((error as { code?: string } | null)?.code ?? '');
+    const msg = authErrorMessage(error);
+    if (code === 'email_not_confirmed' || /email[\s\S]*not[\s\S]*confirm|not\s+confirmed/i.test(msg)) {
+      throw new ApiError(
+        403,
+        'Please verify your email address before signing in. Check your inbox for the verification link.',
+        'email_not_verified',
+      );
+    }
+    throw unauthorized('Invalid email or password.');
+  }
+
+  if (!data.user.email_confirmed_at) {
+    await c.sb.auth.admin.signOut(data.session.access_token).catch(() => undefined);
+    throw new ApiError(
+      403,
+      'Please verify your email address before signing in. Check your inbox for the verification link.',
+      'email_not_verified',
+    );
+  }
 
   const profile = await loadProfile(
     c.sb,
@@ -289,10 +383,18 @@ async function changePassword(c: Ctx): Promise<Response> {
 // ---------------------------------------------------------------------------
 async function forgotPassword(c: Ctx): Promise<Response> {
   const body = await c.body();
+  const ip = clientIp(c.req);
   const email = requireEmail(body.email);
 
+  await enforceRateLimits(c, [
+    { bucket: 'auth_forgot_ip', key: ip, limit: 5, windowSeconds: 900 },
+    { bucket: 'auth_forgot_ip_hour', key: ip, limit: 10, windowSeconds: 3600 },
+    { bucket: 'auth_forgot_email', key: email, limit: 3, windowSeconds: 3600 },
+  ]);
+  await verifyHuman(c, body, 'forgot_password');
+
   try {
-    const redirectTo = env('RESET_PASSWORD_URL') || `${siteUrl()}/#reset-password`;
+    const redirectTo = env('RESET_PASSWORD_URL') || `${siteUrl()}/reset-password/`;
     const { data, error } = await c.sb.auth.admin.generateLink({
       type: 'recovery',
       email,
@@ -309,6 +411,98 @@ async function forgotPassword(c: Ctx): Promise<Response> {
 
   return json(
     { ok: true, message: 'If an account exists for that email, a password reset link is on its way.' },
+    200,
+    c.req,
+  );
+}
+
+// ---------------------------------------------------------------------------
+// POST /auth/verify-email (single-use token from the verification email)
+// ---------------------------------------------------------------------------
+async function verifyEmail(c: Ctx): Promise<Response> {
+  const body = await c.body();
+  const ip = clientIp(c.req);
+  await enforceRateLimits(c, [{ bucket: 'auth_verify_ip', key: ip, limit: 10, windowSeconds: 900 }]);
+
+  const token = str(body.token ?? c.url.searchParams.get('token'));
+  if (token.length < 32 || token.length > 200) {
+    throw badRequest('This verification link is invalid or has expired. Please request a new one.', 'verification_invalid');
+  }
+  const tokenHash = await sha256Hex(token);
+  const { data, error } = await c.sb
+    .from('email_verifications')
+    .select('id, user_id, email, expires_at, used_at')
+    .eq('token_hash', tokenHash)
+    .maybeSingle();
+  if (error) throw translateDbError(error);
+  const row = data as { id: string; user_id: string; email: string; expires_at: string; used_at: string | null } | null;
+  if (!row || row.used_at || new Date(row.expires_at).getTime() <= Date.now()) {
+    throw badRequest('This verification link is invalid or has expired. Please request a new one.', 'verification_invalid');
+  }
+
+  const { data: got, error: getUserError } = await c.sb.auth.admin.getUserById(row.user_id);
+  if (getUserError || !got?.user) {
+    throw badRequest('This verification link is invalid or has expired. Please request a new one.', 'verification_invalid');
+  }
+  const { error: confirmError } = await c.sb.auth.admin.updateUserById(row.user_id, { email_confirm: true });
+  if (confirmError) {
+    console.error('verifyEmail updateUserById failed:', confirmError.message);
+    throw new ApiError(502, 'Could not verify the email right now. Please try again shortly.', 'auth_error');
+  }
+
+  const now = new Date().toISOString();
+  const { error: usedError } = await c.sb.from('email_verifications').update({ used_at: now }).eq('id', row.id);
+  if (usedError) console.error('verifyEmail mark used failed:', usedError.message);
+  // Invalidate any other outstanding links for this account.
+  const { error: clearError } = await c.sb
+    .from('email_verifications')
+    .delete()
+    .eq('user_id', row.user_id)
+    .neq('id', row.id);
+  if (clearError) console.error('verifyEmail cleanup failed:', clearError.message);
+
+  return json({ ok: true, message: 'Your email address is verified. You can sign in now.' }, 200, c.req);
+}
+
+// ---------------------------------------------------------------------------
+// POST /auth/resend-verification (generic response, never reveals accounts)
+// ---------------------------------------------------------------------------
+async function resendVerification(c: Ctx): Promise<Response> {
+  const body = await c.body();
+  const ip = clientIp(c.req);
+  const email = requireEmail(body.email);
+
+  await enforceRateLimits(c, [
+    { bucket: 'auth_resend_ip', key: ip, limit: 5, windowSeconds: 900 },
+    { bucket: 'auth_resend_ip_hour', key: ip, limit: 10, windowSeconds: 3600 },
+    { bucket: 'auth_resend_email', key: email, limit: 3, windowSeconds: 3600 },
+  ]);
+  await verifyHuman(c, body, 'resend_verification');
+
+  try {
+    const { data: profile, error: profileError } = await c.sb
+      .from('profiles')
+      .select('id, full_name')
+      .eq('email', email)
+      .maybeSingle();
+    if (profileError) throw translateDbError(profileError);
+    if (profile?.id) {
+      const { data: got, error: getUserError } = await c.sb.auth.admin.getUserById(profile.id);
+      const user = got?.user;
+      if (!getUserError && user && !user.email_confirmed_at) {
+        await issueEmailVerification(c.sb, {
+          id: user.id,
+          email,
+          name: str((user.user_metadata as Record<string, unknown> | undefined)?.full_name) || profile.full_name || '',
+        });
+      }
+    }
+  } catch (err) {
+    console.error('resendVerification failed:', err);
+  }
+
+  return json(
+    { ok: true, message: 'If that account still needs verification, a new link is on its way.' },
     200,
     c.req,
   );

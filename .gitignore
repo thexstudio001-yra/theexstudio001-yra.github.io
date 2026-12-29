@@ -4,5 +4,6 @@ node_modules/
 !.env.example
 supabase/.temp/
 supabase/.branches/
+supabase/seed/*.generated.sql
 .DS_Store
 *.log

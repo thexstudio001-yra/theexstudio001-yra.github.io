@@ -6,6 +6,7 @@ import type { SupabaseClient } from 'jsr:@supabase/supabase-js@2';
 import { envFlag } from './env.ts';
 import { badRequest, conflict, json, notFound, translateDbError } from './http.ts';
 import { requireAdmin, requireUser } from './supabase.ts';
+import { clientIp, enforceRateLimits, verifyHuman } from './abuse.ts';
 import { isUuid, optionalStr, pagination, parseInteger, sanitizeSearch, str } from './validation.ts';
 
 export function registerReviewRoutes(router: Router): void {
@@ -99,9 +100,16 @@ async function listProductReviews(c: Ctx): Promise<Response> {
 async function createReview(c: Ctx): Promise<Response> {
   const auth = await c.auth();
   const productId = c.params.id;
-  await ensureProduct(c.sb, productId);
   const body = await c.body();
   const rating = parseInteger(body.rating, 'rating', { min: 1, max: 5 });
+
+  const ip = clientIp(c.req);
+  await enforceRateLimits(c, [
+    { bucket: 'review_ip', key: ip, limit: 5, windowSeconds: 3600 },
+    { bucket: 'review_ip_day', key: ip, limit: 20, windowSeconds: 86400 },
+  ]);
+  await verifyHuman(c, body, 'review');
+  await ensureProduct(c.sb, productId);
 
   let userId: string | null = null;
   if (auth.user) {

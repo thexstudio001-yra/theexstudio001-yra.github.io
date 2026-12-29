@@ -6,8 +6,10 @@ import type { SupabaseClient } from 'jsr:@supabase/supabase-js@2';
 import { sendRepairRequestedAdminEmail, sendRepairUpdateEmail } from './email.ts';
 import { badRequest, conflict, json, notFound, translateDbError } from './http.ts';
 import { requireAdmin, requireUser } from './supabase.ts';
+import { clientIp, enforceRateLimits, verifyHuman } from './abuse.ts';
 import type { RepairRequestRow } from './types.ts';
 import {
+  digits,
   isUuid,
   normEmail,
   optionalEmail,
@@ -142,6 +144,16 @@ async function createRepairRequest(c: Ctx): Promise<Response> {
   const details = optionalStr(body.details ?? body.message ?? body.note, 'Details', 3000);
   const orderNo = str(body.order_no ?? body.orderNo ?? body.order).toUpperCase();
   if (orderNo.length > 40) throw badRequest('order_no must be at most 40 characters.', 'validation_error', { field: 'order_no' });
+
+  const ip = clientIp(c.req);
+  const contactKey = email || digits(phone ?? '');
+  const rules = [
+    { bucket: 'repair_ip', key: ip, limit: 5, windowSeconds: 1800 },
+    { bucket: 'repair_ip_day', key: ip, limit: 15, windowSeconds: 86400 },
+  ];
+  if (contactKey) rules.push({ bucket: 'repair_contact_day', key: contactKey, limit: 8, windowSeconds: 86400 });
+  await enforceRateLimits(c, rules);
+  await verifyHuman(c, body, 'repair_request');
 
   let productId: string | null = null;
   const rawProductId = str(body.product_id ?? body.productId);

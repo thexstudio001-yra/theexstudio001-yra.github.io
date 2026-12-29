@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reset your password | Kashmir Emporium</title>
+  <meta name="description" content="Choose a new password for your Kashmir Emporium account.">
+  <meta name="robots" content="noindex,follow">
+  <meta name="theme-color" content="#6e2b26">
+  <link rel="icon" href="/theexstudio001-yra.github.io/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/theexstudio001-yra.github.io/css/style.css">
+  <style>
+    .ke-reset-page { margin: 0; background: #f6f1e8; color: #2b1d18; }
+    .ke-reset { min-height: 82vh; display: grid; place-items: center; padding: 56px 20px; box-sizing: border-box; }
+    .ke-reset__inner { width: 100%; max-width: 560px; text-align: center; }
+    .ke-reset__logo { display: inline-block; margin-bottom: 30px; }
+    .ke-reset__logo img { display: block; width: 170px; height: auto; }
+    .ke-reset__eyebrow { margin: 0 0 12px; font: 800 11px/1.4 "Manrope", system-ui, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #8a5a2b; }
+    .ke-reset__card { padding: clamp(26px, 5vw, 38px) clamp(20px, 4vw, 34px); border: 1px solid #d9c9b6; border-top: 3px solid #8a5a2b; border-radius: 8px; background: #fffaf2; box-shadow: 0 18px 44px rgba(43, 29, 24, 0.08); text-align: left; }
+    .ke-reset__card[data-state="success"] { border-top-color: #3e6a4b; }
+    .ke-reset__card[data-state="error"] { border-top-color: #9a3328; }
+    .ke-reset__card h1 { margin: 0 0 12px; font-family: "Fraunces", Georgia, serif; font-size: clamp(30px, 5vw, 40px); font-weight: 500; line-height: 1.1; letter-spacing: -0.02em; }
+    .ke-reset__message { margin: 0; font: 400 15px/1.65 "Manrope", system-ui, sans-serif; color: #55453d; }
+    .ke-reset__form { display: grid; gap: 14px; margin-top: 22px; }
+    .ke-reset__field { display: flex; flex-direction: column; gap: 7px; }
+    .ke-reset__field label { font: 800 11px/1.35 "Manrope", system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #6e6256; }
+    .ke-reset__input { display: block; width: 100%; box-sizing: border-box; height: 48px; padding: 0 14px; border: 1px solid #cfc7b9; border-radius: 8px; background: #fff; font: 500 16px/1.3 "Manrope", system-ui, sans-serif; color: #221a15; -webkit-appearance: none; appearance: none; }
+    .ke-reset__input:focus { border-color: #6e2b26; outline: 0; box-shadow: 0 0 0 3px rgba(110, 43, 38, 0.12); }
+    .ke-reset__input:disabled { background: #f4f0e8; opacity: .75; }
+    .ke-reset__hint { margin: -4px 0 0; font: 500 12px/1.5 "Manrope", system-ui, sans-serif; color: #6e6256; }
+    .ke-reset__status { margin: 0; padding: 10px 12px; border-left: 3px solid #9a3328; border-radius: 0 6px 6px 0; background: #fbeeec; font: 500 13px/1.55 "Manrope", system-ui, sans-serif; color: #7a2018; }
+    .ke-reset__status.is-error { border-left-color: #9a3328; background: #fbeeec; color: #7a2018; }
+    .ke-reset__btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 20px; border: 1px solid #6e2b26; border-radius: 999px; background: transparent; font: 800 12.5px/1 "Manrope", system-ui, sans-serif; letter-spacing: .01em; text-decoration: none; color: #6e2b26; cursor: pointer; transition: background .2s ease, color .2s ease; }
+    .ke-reset__btn:hover { background: #f4e9e5; }
+    .ke-reset__btn--dark { background: #6e2b26; color: #fff8ee; }
+    .ke-reset__btn--dark:hover { background: #4f1d1a; color: #fff8ee; }
+    .ke-reset__btn[disabled] { cursor: not-allowed; opacity: .55; }
+    .ke-reset__btn[hidden] { display: none; }
+    .ke-reset__form .ke-reset__btn { width: 100%; margin-top: 2px; border-radius: 8px; }
+    .ke-reset__actions { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; margin-top: 22px; }
+    .ke-reset__link { font: 800 12.5px/1.5 "Manrope", system-ui, sans-serif; color: #6e2b26; text-decoration: underline; text-underline-offset: 3px; }
+    .ke-reset__help { margin: 20px 0 0; font: 500 12.5px/1.6 "Manrope", system-ui, sans-serif; color: #6e6256; }
+    .ke-reset__help a { color: #6e2b26; font-weight: 700; }
+    [hidden] { display: none !important; }
+  </style>
+  <script src="/theexstudio001-yra.github.io/assets/ke-config.js"></script>
+  <script src="/theexstudio001-yra.github.io/assets/reset-password.js" defer></script>
+</head>
+<body class="ke-reset-page">
+  <main class="ke-reset" id="main">
+    <div class="ke-reset__inner">
+      <a class="ke-reset__logo" href="/theexstudio001-yra.github.io/" aria-label="Kashmir Emporium home">
+        <img src="/theexstudio001-yra.github.io/assets/img/ke-logo-mark-320.webp" width="320" height="148" alt="Kashmir Emporium">
+      </a>
+      <p class="ke-reset__eyebrow">Kashmir Emporium account</p>
+      <section class="ke-reset__card" data-reset-card data-state="loading" aria-labelledby="ke-reset-title">
+        <h1 id="ke-reset-title" data-reset-title>Choose a new password</h1>
+        <p class="ke-reset__message" data-reset-message role="status" aria-live="polite">Checking your password reset link&hellip;</p>
+        <form class="ke-reset__form" data-reset-form novalidate hidden>
+          <div class="ke-reset__field">
+            <label for="ke-reset-password">New password</label>
+            <input class="ke-reset__input" id="ke-reset-password" name="password" type="password" required minlength="8" maxlength="72" autocomplete="new-password" placeholder="At least 8 characters">
+          </div>
+          <div class="ke-reset__field">
+            <label for="ke-reset-confirm">Confirm new password</label>
+            <input class="ke-reset__input" id="ke-reset-confirm" name="confirm" type="password" required minlength="8" maxlength="72" autocomplete="new-password" placeholder="Repeat your new password">
+          </div>
+          <p class="ke-reset__hint">Use 8 to 72 characters. Your new password must be different from your current one.</p>
+          <p class="ke-reset__status" data-reset-status role="alert" hidden></p>
+          <button class="ke-reset__btn ke-reset__btn--dark" type="submit">Update password</button>
+        </form>
+        <div class="ke-reset__actions" data-reset-actions hidden>
+          <a class="ke-reset__btn ke-reset__btn--dark" href="/theexstudio001-yra.github.io/login/">Sign in</a>
+          <a class="ke-reset__btn" href="/theexstudio001-yra.github.io/">Return to the shop</a>
+          <a class="ke-reset__link" data-reset-request href="/theexstudio001-yra.github.io/forgot-password/">Request a new reset link</a>
+        </div>
+      </section>
+      <p class="ke-reset__help">Need help? Call <a href="tel:+919840168196">+91 98401 68196</a>.</p>
+    </div>
+  </main>
+</body>
+</html>

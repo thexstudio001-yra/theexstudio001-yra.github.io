@@ -8,7 +8,16 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SEED_DIR = path.join(ROOT, 'supabase', 'seed');
-const OUT = path.join(ROOT, 'supabase', 'migrations', '20261223000006_help_seed.sql');
+const ARCHIVE_OUT = path.join(ROOT, 'supabase', 'migrations', '20261223000006_help_seed.sql');
+const args = process.argv.slice(2);
+const outIdx = args.indexOf('--out');
+const outArg = outIdx >= 0 ? args[outIdx + 1] : (args.find((a) => a.startsWith('--out=')) || '').slice(6);
+const FORCE = args.includes('--force');
+if (outIdx >= 0 && !outArg) {
+  console.error('Missing path after --out');
+  process.exit(1);
+}
+const OUT = outArg ? path.resolve(ROOT, outArg) : ARCHIVE_OUT;
 
 function readJson(name) {
   const file = path.join(SEED_DIR, name);
@@ -104,8 +113,23 @@ lines.push(
 );
 lines.push('');
 
+const content = lines.join('\n');
+const rel = path.relative(ROOT, OUT);
+if (fs.existsSync(OUT)) {
+  const current = fs.readFileSync(OUT, 'utf8');
+  if (current === content) {
+    console.log('build-help-sql: unchanged', rel);
+    console.log('  pages:', pages.length, '| image credits:', credits.length);
+    process.exit(0);
+  }
+  if (!FORCE) {
+    console.error('build-help-sql: refusing to overwrite existing ' + rel + '.');
+    console.error('Applied migrations are immutable. Pass --out <new-file.sql> to write a draft migration, or --force only for an unapplied local file.');
+    process.exit(1);
+  }
+}
 fs.mkdirSync(path.dirname(OUT), { recursive: true });
-fs.writeFileSync(OUT, lines.join('\n'), 'utf8');
+fs.writeFileSync(OUT, content, 'utf8');
 const stat = fs.statSync(OUT);
-console.log('build-help-sql: wrote', path.relative(ROOT, OUT), '(' + (stat.size / 1024).toFixed(1) + ' KB)');
+console.log('build-help-sql: wrote', rel, '(' + (stat.size / 1024).toFixed(1) + ' KB)');
 console.log('  pages:', pages.length, '| image credits:', credits.length);

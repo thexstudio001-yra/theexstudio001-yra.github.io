@@ -198,7 +198,12 @@ function saveShipping(raw: unknown, existing: ShippingSettings): ShippingSetting
   const body = asObject(raw, 'shipping');
   const flat = body.flat !== undefined ? parseNumber(body.flat, 'shipping.flat', { min: 0, max: 1000000 }) ?? 0 : existing.flat;
   const freeFrom = body.free_from !== undefined ? parseNumber(body.free_from, 'shipping.free_from', { min: 0, max: 10000000 }) ?? 0 : existing.free_from;
-  return mergeShippingSettings({ flat, free_from: freeFrom });
+  let codReserve = existing.cod_reserve_hours;
+  if (body.cod_reserve_hours !== undefined) {
+    const parsed = parseNumber(body.cod_reserve_hours, 'shipping.cod_reserve_hours', { min: 1, max: 168 });
+    codReserve = parsed === null ? existing.cod_reserve_hours : Math.round(parsed);
+  }
+  return mergeShippingSettings({ flat, free_from: freeFrom, cod_reserve_hours: codReserve });
 }
 
 function saveStore(raw: unknown, existing: StoreSettings): StoreSettings {

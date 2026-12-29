@@ -4,21 +4,26 @@
 // Usage:
 //   API_URL=https://YOUR-PROJECT-REF.supabase.co/functions/v1/api npm run smoke
 //   (or fill API_URL, SMOKE_ADMIN_EMAIL / SMOKE_ADMIN_PASSWORD, optionally
-//    SUPABASE_ANON_KEY in .env; admin creds fall back to ADMIN_EMAIL / ADMIN_PASSWORD)
+//    SUPABASE_ANON_KEY and SMOKE_TURNSTILE_TOKEN in .env; admin creds fall back
+//    to ADMIN_EMAIL / ADMIN_PASSWORD). If the target API enforces Turnstile, set
+//    SMOKE_TURNSTILE_TOKEN to a token accepted by that target (e.g. a Cloudflare
+//    test-secret dummy token on staging); every JSON request body receives it.
 //
 // WARNING: this script WRITES to the target project. It creates a temporary
-// category, product, coupon, customer account, order, shipment, return,
-// review, contact message, help page, image credit, repair request and
-// tracked inventory row (untracked again during the run). Two orders are
-// placed: one is returned (not deletable through the API), the second is
-// cancelled then deleted. It enables bank transfer payments during the run and
-// restores the original payment_methods setting afterwards. It deletes everything it
-// can through the API, but a completed return cannot be deleted through the
-// API, so one "returned" order (with its payment/shipment/return rows) and one
-// uploaded 1x1 PNG in the `products` storage bucket are left behind. Use it on
-// a staging project or clean those rows from the Supabase dashboard afterwards.
+// category, product, coupon, two customer accounts (one unverified signup, one
+// pre-verified through /admin/users), order, shipment, return, review, contact
+// message, help page, image credit, repair request and tracked inventory row
+// (untracked again during the run). Two orders are placed: one is returned
+// (not deletable through the API), the second is cancelled then deleted. It
+// enables bank transfer payments during the run and restores the original
+// payment_methods setting afterwards. It deletes everything it can through the
+// API, but a completed return cannot be deleted through the API, so one
+// "returned" order (with its payment/shipment/return rows) and one uploaded 1x1
+// PNG in the `products` storage bucket are left behind. Use it on a staging
+// project or clean those rows from the Supabase dashboard afterwards.
 //
-// Requires the seeded catalogue and a superadmin account (npm run create-admin).
+// Requires the 46-product seeded catalogue and a superadmin account
+// (npm run create-admin).
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -59,6 +64,7 @@ if (!ADMIN_EMAIL || !ADMIN_PASSWORD) {
 }
 
 const APKEY = String(process.env.SUPABASE_ANON_KEY ?? '').trim();
+const TURNSTILE_TOKEN = String(process.env.SMOKE_TURNSTILE_TOKEN ?? '').trim();
 
 const state = { passed: 0, failed: 0, failures: [] };
 const cleanups = [];
@@ -102,7 +108,11 @@ async function call(method, pathname, { token, body, headers } = {}) {
   let payload;
   if (body !== undefined) {
     h['Content-Type'] = 'application/json';
-    payload = JSON.stringify(body);
+    const outBody =
+      TURNSTILE_TOKEN && body && typeof body === 'object' && !Array.isArray(body)
+        ? { ...body, turnstile_token: TURNSTILE_TOKEN }
+        : body;
+    payload = JSON.stringify(outBody);
   }
   let res;
   try {
@@ -161,6 +171,8 @@ const PRODUCT_TAG = tag;
 const customerEmail = `smoke.${tag}@example.com`;
 const customerPassword = 'Smoke-Test-Pass-123!';
 const newCustomerPassword = 'Smoke-Test-Pass-456!';
+const signupEmail = `smoke.signup.${tag}@example.com`;
+const signupPassword = 'Smoke-Test-Pass-789!';
 const PNG_1X1 =
   'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
 
@@ -192,7 +204,7 @@ async function main() {
 
   const productsRes = await callOk('GET /products (public catalogue)', 'GET', '/products');
   const products = Array.isArray(productsRes.data) ? productsRes.data : [];
-  check('catalogue has the seeded products', products.length >= 100, `count=${products.length}`);
+  check('catalogue has the seeded products', products.length >= 46, `count=${products.length}`);
   check(
     'catalogue items use the compat shape',
     products.every(
@@ -207,8 +219,8 @@ async function main() {
     'some items are missing id/name/image.src/variants/details',
   );
 
-  const seed = products.find((p) => p.id === 'kani-indigo');
-  check('seeded product "kani-indigo" is present', Boolean(seed), 'run the catalog seed migration');
+  const seed = products.find((p) => p.id === 'pash-embroidered-black-gold');
+  check('seeded product "pash-embroidered-black-gold" is present', Boolean(seed), 'run the catalog seed migration');
   const reviewProduct = seed || products.find((p) => p && typeof p.id === 'string');
   if (!reviewProduct) throw new StepFailure('no product available for baseline checks');
 
@@ -313,24 +325,72 @@ async function main() {
     check('login returns a refresh token', false, 'session.refresh_token missing');
   }
 
-  const register = await callOk(
-    'POST /auth/register creates a customer',
+  // Public signup must not issue a session before the email is verified.
+  const signup = await callOk(
+    'POST /auth/register creates an unverified customer without a session',
     'POST',
     '/auth/register',
-    { body: { email: customerEmail, password: customerPassword, full_name: 'Smoke Buyer', phone: '9876543210' } },
+    { body: { email: signupEmail, password: signupPassword, full_name: 'Smoke Signup', phone: '9876543210' } },
     [201],
   );
-  const customerId = ensure('register returns the customer id', register.data?.user?.id);
-  check('registered profile has the customer role', register.data?.profile?.role === 'customer');
-  let customerToken = register.data?.session?.access_token;
-  if (!customerToken) {
-    const fallback = await callOk('fallback: POST /auth/login for the customer', 'POST', '/auth/login', {
-      body: { email: customerEmail, password: customerPassword },
-    });
-    customerToken = fallback.data?.session?.access_token;
-  }
-  ensure('customer has an access token', customerToken);
+  const signupId = ensure('register returns the signup id', signup.data?.user?.id);
+  check('registered profile has the customer role', signup.data?.profile?.role === 'customer');
+  check(
+    'register requires email verification and withholds a session',
+    signup.data?.session === null && signup.data?.verification_required === true,
+    `session=${signup.data?.session === null ? 'null' : 'present'} verification_required=${signup.data?.verification_required}`,
+  );
+  addCleanup('delete unverified signup', 'DELETE', `/admin/users/${signupId}`, () => ({ token: adminToken }));
+  const unverifiedLogin = await expectStatus(
+    'unverified signup login is rejected with 403',
+    'POST',
+    '/auth/login',
+    { body: { email: signupEmail, password: signupPassword } },
+    403,
+  );
+  check(
+    'unverified login error is email_not_verified',
+    unverifiedLogin.data?.code === 'email_not_verified',
+    short(unverifiedLogin.data),
+  );
+  await expectStatus(
+    'POST /auth/verify-email rejects an unknown token (400)',
+    'POST',
+    '/auth/verify-email',
+    { body: { token: '0'.repeat(48) } },
+    400,
+  );
+  const resend = await callOk('POST /auth/resend-verification returns a generic response', 'POST', '/auth/resend-verification', {
+    body: { email: signupEmail },
+  });
+  check('resend-verification does not reveal account state', resend.data?.ok === true && !resend.data?.user, short(resend.data));
+
+  // Public signup cannot be signed into without an inbox, so the checkout flow
+  // uses a pre-verified customer created through the superadmin endpoint.
+  const createdCustomer = await callOk(
+    'POST /admin/users creates a pre-verified customer for checkout flows',
+    'POST',
+    '/admin/users',
+    {
+      token: adminToken,
+      body: {
+        email: customerEmail,
+        password: customerPassword,
+        role: 'customer',
+        full_name: 'Smoke Buyer',
+        phone: '9876543210',
+      },
+    },
+    [201],
+  );
+  const customerId = ensure('admin customer create returns the customer id', createdCustomer.data?.user?.id);
+  check('created customer profile has the customer role', createdCustomer.data?.user?.role === 'customer');
   addCleanup('delete smoke customer', 'DELETE', `/admin/users/${customerId}`, () => ({ token: adminToken }));
+  const customerLogin = await callOk('POST /auth/login signs in the pre-verified customer', 'POST', '/auth/login', {
+    body: { email: customerEmail, password: customerPassword },
+  });
+  let customerToken = customerLogin.data?.session?.access_token;
+  ensure('customer has an access token', customerToken);
 
   const customerMe = await callOk('GET /auth/me (customer)', 'GET', '/auth/me', { token: customerToken });
   check(

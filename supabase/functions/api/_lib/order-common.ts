@@ -136,15 +136,26 @@ export async function getStoreSettings(sb: SupabaseClient): Promise<StoreSetting
 export interface ShippingSettings {
   flat: number;
   free_from: number;
+  /** Hours a cash-on-delivery order holds its stock and coupon before auto-cancel. */
+  cod_reserve_hours: number;
+}
+
+export async function getShippingSettings(sb: SupabaseClient): Promise<ShippingSettings> {
+  const { data, error } = await sb.from('settings').select('value').eq('key', 'shipping').maybeSingle();
+  if (error) throw translateDbError(error);
+  return mergeShippingSettings(data?.value);
 }
 
 export function mergeShippingSettings(raw: unknown): ShippingSettings {
   const src = raw && typeof raw === 'object' && !Array.isArray(raw) ? (raw as Record<string, unknown>) : {};
   const flat = Number(src.flat ?? 0);
   const freeFrom = Number(src.free_from ?? 0);
+  const hours = Number(src.cod_reserve_hours ?? 24);
+  const reserve = Number.isFinite(hours) ? Math.min(168, Math.max(1, Math.round(hours))) : 24;
   return {
     flat: Number.isFinite(flat) && flat > 0 ? Math.round(flat * 100) / 100 : 0,
     free_from: Number.isFinite(freeFrom) && freeFrom > 0 ? Math.round(freeFrom * 100) / 100 : 0,
+    cod_reserve_hours: reserve,
   };
 }
 
@@ -165,16 +176,19 @@ export function instructionsFor(
   method: string,
   cfg: PaymentMethodSettings,
   order: Pick<OrderRow, 'order_no' | 'total'>,
+  codReserveHours = 24,
 ): PaymentInstructions {
   const amount = Number(order.total);
   let title = 'Payment';
   let lines: string[] = [];
 
   if (method === 'cod') {
+    const hours = Math.max(1, Math.round(codReserveHours || 24));
     title = 'Pay on delivery';
     lines = [
       `Pay ${money(amount)} in cash when order ${order.order_no} is delivered.`,
       'Please keep the exact amount ready for the delivery partner.',
+      `Our team confirms COD orders by phone or WhatsApp; unconfirmed orders are released automatically after ${hours} hour${hours === 1 ? '' : 's'}.`,
     ];
   } else if (method === 'upi') {
     title = 'Pay by UPI';
@@ -332,8 +346,73 @@ export function assertCanViewOrder(order: OrderRow, auth: AuthInfo, email?: stri
   if (!canViewOrder(order, auth, email)) throw notFound('Order not found.');
 }
 
+/** True only for a signed-in customer who owns this order (admin handled separately). */
+export function isOrderOwner(order: OrderRow, auth: AuthInfo): boolean {
+  return !!auth.user && order.user_id === auth.user.id;
+}
+
+// ---------------------------------------------------------------------------
+// Guest privacy masking: order tracking by number + email/phone must not
+// reveal the full delivery address, contact details or internal notes.
+// ---------------------------------------------------------------------------
+export function maskEmail(value: unknown): string {
+  const email = String(value ?? '').trim();
+  const at = email.indexOf('@');
+  if (at <= 0 || at === email.length - 1) return '***';
+  return `${email[0]}***@${email.slice(at + 1)}`;
+}
+
+export function maskPhone(value: unknown): string {
+  const digitsOnly = String(value ?? '').replace(/\D/g, '');
+  if (digitsOnly.length < 4) return '******';
+  return `******${digitsOnly.slice(-4)}`;
+}
+
+export function maskedAddress(address: OrderRow['address'] | null | undefined): Record<string, string> {
+  const addr = address && typeof address === 'object' ? address : {};
+  return {
+    city: String(addr.city ?? ''),
+    state: String(addr.state ?? ''),
+    pincode: String(addr.pincode ?? ''),
+  };
+}
+
+/** Order row safe for guest tracking: masked contact, coarse address, no notes. */
+export function maskedOrder(order: OrderRow): Record<string, unknown> {
+  const base = publicOrder(order) as unknown as Record<string, unknown>;
+  return {
+    ...base,
+    email: maskEmail(order.email),
+    phone: maskPhone(order.phone),
+    address: maskedAddress(order.address),
+    notes: '',
+  };
+}
+
+export function maskedShipment(shipment: ShipmentRow | null): Record<string, unknown> | null {
+  if (!shipment) return null;
+  return {
+    id: shipment.id,
+    order_id: shipment.order_id,
+    carrier: shipment.carrier,
+    tracking_number: shipment.tracking_number,
+    tracking_url: shipment.tracking_url,
+    status: shipment.status,
+    shipped_at: shipment.shipped_at,
+    delivered_at: shipment.delivered_at,
+    created_at: shipment.created_at ?? null,
+    updated_at: shipment.updated_at ?? null,
+  };
+}
+
+export function maskedReturn(ret: ReturnRow): Record<string, unknown> {
+  return { ...ret, email: maskEmail(ret.email), admin_note: '' };
+}
+
 export interface OrderDetailOptions {
   admin: boolean;
+  /** Guest lookup / non-owner view: mask contact details, address and notes. */
+  mask?: boolean;
 }
 
 /** Full order detail payload (order + items + payment + shipment + returns + payment instructions). */
@@ -360,7 +439,7 @@ export async function orderDetail(
         : order.payment_method === 'bank_transfer'
         ? cfg.bank_transfer.enabled
         : cfg.razorpay.enabled;
-    if (enabled) instructions = instructionsFor(order.payment_method, cfg, order);
+    if (enabled) instructions = instructionsFor(order.payment_method, cfg, order, order.payment_method === 'cod' ? (await getShippingSettings(sb)).cod_reserve_hours : 24);
   }
   if (opts.admin) {
     return {
@@ -370,6 +449,17 @@ export async function orderDetail(
       shipment: bundle.shipment,
       returns: bundle.returns,
       instructions,
+    };
+  }
+  if (opts.mask) {
+    return {
+      order: maskedOrder(bundle.order),
+      items: bundle.items,
+      payment: publicPayment(bundle.payment),
+      shipment: maskedShipment(bundle.shipment),
+      returns: bundle.returns.map(maskedReturn),
+      instructions,
+      privacy: 'masked',
     };
   }
   // Customer/guest view: hide internal notes on the order, shipment and returns.

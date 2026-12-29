@@ -29,6 +29,7 @@ export interface OrderRow {
   placed_at: string;
   delivered_at: string | null;
   cancelled_at: string | null;
+  stock_reserved_until?: string | null;
   updated_at: string;
 }
 

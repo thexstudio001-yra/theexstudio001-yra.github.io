@@ -59,7 +59,7 @@ supabase/
   migrations/
     20261223000001_schema.sql       tables, constraints, indexes, RLS, seeds for settings + storage bucket
     20261223000002_functions.sql    triggers + business RPCs (create_order, reports, …)
-    20261223000003_catalog_seed.sql 141 products, 4 categories, 2 collections, 16 FAQs (generated)
+    20261223000003_catalog_seed.sql 141 products, 4 categories, 2 collections, 22 FAQs (generated)
     20261223000004_return_no.sql    next_return_no() → RET-YYMMDD-NNNN
     20261223000005_help_service.sql  site_pages, repair_requests, image_credits, next_repair_no()
     20261223000006_help_seed.sql    page + image-credit seed (generated)
@@ -68,12 +68,16 @@ supabase/
     20261225000008_payment_methods.sql  cod | upi | card | razorpay | bank_transfer (settings + RPC)
     20261225000009_admin_coverage.sql   product_images/variants (+sync trigger), addresses, carts,
                                     wishlists, refunds (+next_refund_no), showrooms, stories, shipping view
+    20261226000010_abuse_resistance.sql rate_limits + hit_rate_limit, email_verifications, COD stock reservations
+    20261226000011_catalog_image_paths.sql live catalogue and credit thumbnail paths → assets/img/
+    20261226000012_credits_copy.sql     credits page description + intro copy
+    20261226000013_featured_catalog_sync.sql four featured pieces + deterministic best-collection order
   seed/                             extracted JSON (products, categories, faqs, collections,
                                     pages, image-credits)
   functions/api/
     index.ts                        entry point (Deno.serve, prefix stripping, CORS)
     deno.json                       isolated Deno config for `deno check`
-    _lib/                           env, http, router, supabase, validation, types, razorpay, email
+    _lib/                           env, http, router, supabase, validation, types, razorpay, email, abuse
                                     + one module per feature (auth, admin, account, products, catalog,
                                     pages, credits, repair-requests, carts, refunds, showrooms,
                                     stories, system, …)
@@ -83,8 +87,8 @@ scripts/
   dev-all.mjs                       runs dev-api + dev-site together (`npm run dev`)
   extract-catalog.mjs               bundle → supabase/seed/*.json (catalogue)
   extract-help.mjs                  bundle → supabase/seed/{pages,image-credits}.json
-  build-seed-sql.mjs                seed JSON → catalog_seed migration
-  build-help-sql.mjs                help seed JSON → help_seed migration
+  build-seed-sql.mjs                seed JSON → local generated draft SQL (never overwrites applied migrations)
+  build-help-sql.mjs                help seed JSON → local generated draft SQL (never overwrites applied migrations)
   test-sql.mjs                      applies migrations to in-memory Postgres (PGlite) and tests them
   create-admin.mjs                  creates/promotes the first superadmin via Auth Admin API
   smoke-test.mjs                    end-to-end test against a running API_URL
@@ -120,7 +124,7 @@ npm run dev:site     # static server only (SITE_PORT, default 4173)
 npm run dev:api      # local REST gateway only (API_PORT, default 4174)
 ```
 
-- `scripts/dev-api.mjs` serves the storefront contract of the `api` Edge Function from `supabase/seed/*.json`, with the same settings defaults as the SQL migrations: `GET /products` (`?category=`), `/categories`, `/faqs`, `/credits`, `/settings`, `/pages/:slug`; `POST /contact`, `/orders`, `/orders/lookup`, `/orders/:id/payment/verify`, `/auth/login`, `/auth/refresh`; `GET /auth/me`; `PUT /products` and `POST /upload` (admin). Orders, contact messages and product edits are kept in memory and reset on restart. COD, UPI, card and Razorpay follow the `payment_methods` settings (enabled by default, like the migrations); bank transfer needs enabling with account details first.
+- `scripts/dev-api.mjs` serves the storefront contract of the `api` Edge Function from `supabase/seed/*.json`, with the same settings defaults as the SQL migrations: `GET /products` (`?category=`), `/products/:id/reviews`, `/categories`, `/faqs`, `/credits`, `/settings`, `/pages/:slug`; `POST /contact`, `/orders`, `/orders/lookup`, `/orders/:id/payment/verify`, `/products/:id/reviews`, `/auth/login`, `/auth/register`, `/auth/refresh`, `/auth/verify-email`, `/auth/resend-verification`; `GET /auth/me`; `PUT /products` and `POST /upload` (admin). Orders, contact messages and product edits are kept in memory and reset on restart. COD, UPI, card and Razorpay follow the `payment_methods` settings (enabled by default, like the migrations); bank transfer needs enabling with account details first.
 - **Razorpay on localhost**: with `RAZORPAY_KEY_ID` + `RAZORPAY_KEY_SECRET` in `.env` (loaded automatically by `npm run dev` / `dev:api`), UPI / Card / Online payment creates a real Razorpay order and opens Razorpay's checkout window (cards / UPI / netbanking) — use **test keys** (`rzp_test_…`, test card `4111 1111 1111 1111`, any future expiry/CVV, OTP from the test page). Without keys the local mock flow opens a demo sheet on the matching screen (UPI form for `upi`, card form for `card`, method list for `razorpay`) and marks the payment paid instantly.
 - Demo admin login: `admin@example.com` / `secret123` (override with `DEV_ADMIN_EMAIL` / `DEV_ADMIN_PASSWORD`).
 - `assets/ke-config.js` is environment-aware: on `localhost` / `127.0.0.1` it points at `http://127.0.0.1:4174/api`; every other host uses the `YOUR-…` placeholders until you fill in your Supabase values (step 7 below).
@@ -147,7 +151,7 @@ npm run dev:api      # local REST gateway only (API_PORT, default 4174)
    supabase secrets set --env-file .env
    ```
 
-   Minimum you should review: `SITE_URL`, `ALLOWED_ORIGINS`, `ADMIN_NOTIFY_EMAIL` (admin notification inbox; falls back to `ADMIN_EMAIL`), `ADMIN_EMAILS`, `RAZORPAY_*`, `RESEND_API_KEY` + `EMAIL_FROM`, `REVIEWS_AUTO_APPROVE`, `RESET_PASSWORD_URL`. `MOCK_PAYMENTS=true` enables a local/test Razorpay flow without keys.
+   Minimum you should review: `SITE_URL` (include the `/theexstudio001-yra.github.io` base), `ALLOWED_ORIGINS`, `ADMIN_NOTIFY_EMAIL` (admin notification inbox; falls back to `ADMIN_EMAIL`), `ADMIN_EMAILS`, `RAZORPAY_*`, `RESEND_API_KEY` + `EMAIL_FROM`, `TURNSTILE_SECRET_KEY`, `REVIEWS_AUTO_APPROVE`, `RESET_PASSWORD_URL`. `MOCK_PAYMENTS=true` enables a local/test Razorpay flow without keys. When Turnstile is enabled server-side, paste the matching public key into `assets/ke-config.js` (`turnstileSiteKey`).
 5. Deploy the function:
 
    ```bash
@@ -159,7 +163,7 @@ npm run dev:api      # local REST gateway only (API_PORT, default 4174)
    - `SITE_URL` = `https://thexstudio001-yra.github.io/theexstudio001-yra.github.io` (no trailing slash)
    - add `SITE_URL/#reset-password` (or whatever `RESET_PASSWORD_URL` you set) so password-reset links are accepted.
 
-   Email confirmation is not required for accounts created through this API (registrations are created pre-confirmed). Anonymous sign-ups are not used.
+   Email confirmation is enforced by the API's own verification flow: registration creates the Auth user unconfirmed and sends a 24-hour single-use `/verify-email/?token=...` link; login is rejected with `403 email_not_verified` until that link is opened. Keep Supabase Auth's "Confirm email" setting off unless you want GoTrue to enforce it as well. Anonymous sign-ups are not used.
 7. Point the static site at the API. `assets/ke-config.js` uses the local gateway on `localhost` / `127.0.0.1`; for every other host it uses the values below, so replace the two placeholders:
 
    ```js
@@ -203,9 +207,9 @@ Emails in `ADMIN_EMAILS` (comma separated) are treated as superadmins at request
 npm run smoke
 ```
 
-Requires `API_URL`, admin credentials (`SMOKE_ADMIN_EMAIL` / `SMOKE_ADMIN_PASSWORD`, falling back to `ADMIN_EMAIL` / `ADMIN_PASSWORD` — use the **superadmin** created above), and ideally `SUPABASE_ANON_KEY` (sent as the `apikey` header).
+Requires `API_URL`, admin credentials (`SMOKE_ADMIN_EMAIL` / `SMOKE_ADMIN_PASSWORD`, falling back to `ADMIN_EMAIL` / `ADMIN_PASSWORD` — use the **superadmin** created above), and ideally `SUPABASE_ANON_KEY` (sent as the `apikey` header). If the target API has `TURNSTILE_SECRET_KEY` configured, also set `SMOKE_TURNSTILE_TOKEN` to a token accepted by that target (for example a dummy token on staging with Cloudflare's test secret); it is sent as `turnstile_token` with every JSON request body. A real production secret needs a staging project or a temporary test configuration for the smoke run.
 
-The script exercises the full surface: health/CORS, catalogue/categories/collections/FAQs, public settings (COD enabled), admin + customer auth (register, login, refresh, profile update, password change), settings (enables COD + bank transfer with account details, restores the original payment methods), temp category/product/upload/coupon, stock tracking (upsert, adjust, oversell rejection, low-stock/out-of-stock filters, restock on cancel, untrack), checkout with coupon (bank transfer), lookup by email or phone, order detail access control, bank transfer payment proof + admin verification, shipment + delivery, return → approved → received → refunded, reviews + moderation, contact inbox, help pages (public list/detail, admin CRUD, publish toggle), image credits (public/admin, visibility), repair requests (public submit, customer list, admin status flow + outbox emails), notification outbox resend, reports, admin user search, and a second order (cash on delivery) that is cancelled then deleted.
+The script exercises the full surface: health/CORS, catalogue/categories/collections/FAQs, public settings (COD enabled), admin login, public signup verification behaviour (unverified login `403 email_not_verified`, unknown-token rejection, resend), pre-verified customer creation via `/admin/users`, login, refresh, profile update, password change, settings (enables COD + bank transfer with account details, restores the original payment methods), temp category/product/upload/coupon, stock tracking (upsert, adjust, oversell rejection, low-stock/out-of-stock filters, restock on cancel, untrack), checkout with coupon (bank transfer), lookup by email or phone, order detail access control, bank transfer payment proof + admin verification, shipment + delivery, return → approved → received → refunded, reviews + moderation, contact inbox, help pages (public list/detail, admin CRUD, publish toggle), image credits (public/admin, visibility), repair requests (public submit, customer list, admin status flow + outbox emails), notification outbox resend, reports, admin user search, and a second order (cash on delivery) that is cancelled then deleted.
 
 > **It writes to the target project.** It cleans up through the API, but a completed return cannot be deleted through the API: one returned smoke order (with payment/shipment/return rows) and one uploaded 1×1 PNG in the `products` bucket remain. Use a staging project, or delete them in the dashboard afterwards (search `orders.email` for `smoke.%@example.com`). The smoke test prefers a notification with status `skipped` for the resend check; if Resend is configured it may re-send one email to the smoke address. Repair-update emails stay in the outbox after the temporary repair requests are deleted.
 
@@ -280,6 +284,7 @@ curl -X PUT "$BASE/settings/store" -H "Authorization: Bearer $TOKEN" -H 'Content
 | `API_URL` | smoke | Full gateway base URL, e.g. `https://<ref>.supabase.co/functions/v1/api` |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `ADMIN_NAME` | create-admin, smoke fallback | First superadmin |
 | `SMOKE_ADMIN_EMAIL`, `SMOKE_ADMIN_PASSWORD` | smoke | Overrides for the smoke run |
+| `SMOKE_TURNSTILE_TOKEN` | smoke (optional) | Sent as `turnstile_token` with JSON bodies when the target API enforces Turnstile |
 | `SUPABASE_DB_PASSWORD` | `supabase link/db push` | Not used by the API |
 
 ### Edge Function secrets (`supabase secrets set --env-file .env`)
@@ -294,10 +299,11 @@ curl -X PUT "$BASE/settings/store" -H "Authorization: Bearer $TOKEN" -H 'Content
 | `RAZORPAY_WEBHOOK_SECRET` | empty | Webhook signature verification (endpoint returns 503 without it) |
 | `MOCK_PAYMENTS` | `false` | `true` enables the mock Razorpay flow without keys |
 | `RESEND_API_KEY`, `EMAIL_FROM` | empty | Resend email delivery. Without them every email row is stored with status `skipped` (outbox) |
+| `TURNSTILE_SECRET_KEY` | empty | Enables Cloudflare Turnstile verification on auth, contact, checkout, lookup, review and repair submissions |
 | `REVIEWS_AUTO_APPROVE` | `false` | `true` publishes reviews immediately instead of moderating |
 | `RESET_PASSWORD_URL` | `${SITE_URL}/#reset-password` | Redirect used in password reset links (must be allowed in Auth → URL Configuration) |
 
-`SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` are injected automatically into Edge Functions.
+`SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` are injected automatically into Edge Functions. Put the matching `TURNSTILE_SITE_KEY` in `assets/ke-config.js` as `turnstileSiteKey` (not in Edge Function secrets).
 
 ---
 
@@ -308,16 +314,17 @@ Base URL: `https://<project-ref>.supabase.co/functions/v1/api` (the gateway also
 - Send JSON with `Content-Type: application/json`.
 - Include `apikey: <anon key>` on every request (platform requirement; harmless locally).
 - Signed-in calls: `Authorization: Bearer <session.access_token>`.
+- Abuse protection: when `TURNSTILE_SECRET_KEY` is set, `POST /auth/register`, `/auth/login`, `/auth/forgot-password`, `/auth/resend-verification`, `/contact`, `/orders`, `/orders/lookup`, `/products/:id/reviews` and `/repair-requests` require `turnstile_token` (or `cf-turnstile-response` / `x-turnstile-token`) matching the action; without it they return `400 human_verification_required`. Limited public actions write hashed fixed-window counters to `public.rate_limits` and return `429 rate_limited` with `Retry-After`; either protection returns `503` if its upstream check is unavailable.
 - Errors are always `{"error": "<message>", "code": "<machine_code>"}`, optionally with `details`:
 
 | Status | Meaning |
 | --- | --- |
-| 400 | Validation or business-rule rejection (`invalid_payload`, `validation_error`, `payment_method_unavailable`, `coupon_invalid`, `price_on_request`, `variant_required`, `insufficient_stock` is 409, …) |
+| 400 | Validation or business-rule rejection (`invalid_payload`, `validation_error`, `payment_method_unavailable`, `coupon_invalid`, `price_on_request`, `variant_required`, `human_verification_required`, `verification_invalid`, `insufficient_stock` is 409, …) |
 | 401 | Missing/invalid token, bad login |
-| 403 | Signed in but not allowed (non-admin on admin routes, disabled account, self-demotion rules) |
+| 403 | Signed in but not allowed (non-admin on admin routes, disabled account, unverified login `email_not_verified`, self-demotion rules) |
 | 404 | Unknown route/resource, or an order/return that exists but is not visible to the caller |
-| 409 | Conflict (`insufficient_stock`, `duplicate`, `invalid_transition`, `email_taken`, `already_paid`, `order_cancelled`, …) |
-| 413 / 500 / 502 / 503 | Payload too large / server error / Auth or Storage upstream failure / webhook secret not configured |
+| 409 | Conflict (`insufficient_stock`, `duplicate`, `invalid_transition`, `email_taken`, `register_failed`, `already_paid`, `order_cancelled`, …) |
+| 413 / 429 / 500 / 502 / 503 | Payload too large / rate limited / server error / Auth or Storage upstream failure / webhook secret or protection unavailable |
 
 ### Storefront (public)
 
@@ -354,7 +361,7 @@ Base URL: `https://<project-ref>.supabase.co/functions/v1/api` (the gateway also
 
 ```json
 {
-  "items": [{ "product_id": "kani-indigo", "variant": "Indigo / Cashmere", "qty": 1 }],
+  "items": [{ "product_id": "pash-pashmina-jali-red", "variant": "Red", "qty": 1 }],
   "customer": {
     "name": "Asha Rao", "email": "asha@example.com", "phone": "9876543210",
     "door": "12A", "address": "1 Mount Road", "city": "Chennai",
@@ -401,8 +408,10 @@ The static site keeps its bag in `localStorage`; these server-side carts back th
 
 | Method & path | Access | Notes |
 | --- | --- | --- |
-| `POST /auth/register` | public | `{ email, password 8–72, full_name?, phone? }` → `201 { user, profile, session }` (auto sign-in; registration is pre-confirmed) |
-| `POST /auth/login` | public | `{ email, password }` → `{ user, profile, session }`; disabled accounts get `403 account_disabled` |
+| `POST /auth/register` | public | `{ email, password 8–72, full_name?, phone? }` → `201 { user, profile, session: null, verification_required: true, message }`; emails a 24-hour single-use verification link and rolls the account back if the link cannot be sent |
+| `POST /auth/login` | public | `{ email, password }` → `{ user, profile, session }`; unverified accounts get `403 email_not_verified`; disabled accounts get `403 account_disabled` |
+| `POST /auth/verify-email` | public | `{ token }` → `200 { ok: true, message }`; marks the Auth email confirmed, consumes the token and invalidates older links; invalid/expired/used tokens get `400 verification_invalid` |
+| `POST /auth/resend-verification` | public | `{ email }`; always `200 { ok: true, message }`; sends a fresh link only when the account exists and is unverified |
 | `POST /auth/logout` | optional token | Revokes the presented session |
 | `POST /auth/refresh` | public | `{ refresh_token }` → new session |
 | `GET /auth/me` | signed in | `{ user, profile, is_admin, is_superadmin }` |
@@ -534,8 +543,9 @@ Order detail bundle (`GET /orders/:id`, lookup): `{ order, items, payment (publi
 - Internal staff notes on orders live in `orders.admin_notes` and are stripped from every customer-facing view (`publicOrder`); status notes written by `set_order_status` stay visible to the customer.
 - One review per signed-in customer per product is enforced by a partial unique index; guest reviews are held for moderation. Refund amounts are constrained to be non-negative.
 - SECURITY DEFINER functions run with `search_path = ''` (all identifiers are schema-qualified) and new `public` objects are granted to `service_role` only.
-- Auth errors do not reveal whether an email exists (login message is generic; forgot-password always returns `ok`).
-- No application-level rate limiting is implemented; for production consider Supabase's built-in limits, Cloudflare/WAF in front of the function, or CAPTCHA on contact/reviews/checkout.
+- Auth errors do not reveal whether an email exists (login message is generic; forgot-password always returns `ok`; registration conflicts use a generic message; resend-verification is generic).
+- Public auth, contact, checkout, lookup, review and repair actions use atomic fixed-window rate limits (`public.rate_limits`, hashed IP/email/phone keys) and return `429` with `Retry-After`; the limiter fails closed with `503` if unavailable. When `TURNSTILE_SECRET_KEY` is set, the same actions require a verified Cloudflare Turnstile token for the matching action. Turnstile is skipped when no secret is configured, and a frontend site key alone does not enable it. Cloudflare's testing-secret responses (`metadata.result_with_testing_key`) skip the action match so automated smoke runs can use a dummy token on staging; never deploy a Cloudflare test secret to production.
+- Email verification tokens are stored only as SHA-256 hashes, expire after 24 hours, are single-use, and new links invalidate older ones. Login explicitly rejects accounts whose Auth email is not confirmed even if the project disables Supabase's own email-confirmation setting.
 - Rotate the service-role key and Razorpay/webhook/Resend secrets if they are ever exposed; `.env` is git-ignored.
 
 ---
@@ -546,11 +556,11 @@ The catalogue and help data were extracted from the site bundle (`assets/index-D
 
 ```bash
 npm run extract       # bundle → supabase/seed/{products,categories,faqs,collections,pages,image-credits}.json
-npm run build:seed    # seed JSON → 20261223000003_catalog_seed.sql + 20261223000006_help_seed.sql
+npm run build:seed    # seed JSON → supabase/seed/{catalog,help}_seed.generated.sql drafts
 npm run seed:rebuild  # both
 ```
 
-`build-seed-sql.mjs` and `build-help-sql.mjs` are idempotent (upserts by primary key / slug; image credits are inserted only when the table is empty) and do not delete products or pages added later through the API. After regenerating, run `npm run test:sql`, commit the updated migrations, and push to the project.
+`build:seed` writes ignored draft files under `supabase/seed/` and never edits already-applied migrations. `build-seed-sql.mjs` and `build-help-sql.mjs` refuse to overwrite any existing file that differs from generated output unless passed `--force`, and both accept `--out <path>`. To ship seed changes, review the generated draft, add it as a **new** timestamped file under `supabase/migrations/` (never edit `20261223000003_catalog_seed.sql` or `20261223000006_help_seed.sql`, which are already applied), then run `npm run test:sql`. The generated SQL remains idempotent (upserts by primary key / slug; image credits are inserted only when the table is empty) and does not delete products or pages added later through the API.
 
 ---
 
@@ -564,7 +574,8 @@ npm run seed:rebuild  # both
 | `POST /upload` returns `502 upload_failed` | The `products` bucket was not created — re-run migrations (`supabase db push`) or create a public bucket named `products` (6 MB limit, image MIME types). |
 | Checkout says payment method unavailable | Enable the method in settings (`PUT /settings/payment_methods`). UPI/card/online need Razorpay keys (or `MOCK_PAYMENTS=true`); bank transfer needs valid account details. COD is enabled by default. |
 | Every notification has status `skipped` | `RESEND_API_KEY` / `EMAIL_FROM` are not set — the outbox still records every email, and admins can resend after configuring Resend. |
-| Registration returns `201` but `session` is null | Supabase Auth email confirmation is required on the project. Disable "Confirm email" in Authentication → Providers → Email, or sign in after confirming. The API's own registration does not require confirmation. |
+| Registration returns `201` but `session` is null | Expected: the account is created unconfirmed and a verification link is emailed. Open the link (or resend it via `/verify-email/` / `POST /auth/resend-verification`) before signing in; if mail is `skipped`, configure `RESEND_API_KEY` + `EMAIL_FROM`. |
+| Login returns `403 email_not_verified` | Check the inbox for the `/verify-email/?token=...` link and open it, or request a new link with `POST /auth/resend-verification`. Pre-verified accounts created through `POST /admin/users` or `npm run create-admin` are confirmed immediately. |
 | Password reset link is rejected by Supabase | Add `RESET_PASSWORD_URL` (or `SITE_URL/#reset-password`) to Authentication → URL Configuration → Redirect URLs. |
 | `supabase functions deploy api` demands a JWT | Use `supabase functions deploy api --no-verify-jwt` (the config file already sets it for CLI versions that support it). |
 | `npm run test:sql` fails after editing migrations | PGlite executes migrations in filename order; keep new migrations after `20261223000006_help_seed.sql` and re-run without editing applied ones (write a new migration instead). |
@@ -579,7 +590,7 @@ npm run seed:rebuild  # both
 | `npm run dev:site` | Static server for the site (`SITE_PORT`, default 4173) |
 | `npm run dev:api` | Local REST gateway backed by `supabase/seed/` (`API_PORT`, default 4174) |
 | `npm run extract` | Extract catalogue + help pages/credits from the site bundle into `supabase/seed/` |
-| `npm run build:seed` | Generate `20261223000003_catalog_seed.sql` and `20261223000006_help_seed.sql` |
+| `npm run build:seed` | Generate local `supabase/seed/{catalog,help}_seed.generated.sql` drafts (does not edit applied migrations) |
 | `npm run seed:rebuild` | Both of the above |
 | `npm run test:sql` | Migrations + SQL test suite on in-memory Postgres (PGlite) |
 | `npm run check:fn` | Type-check `supabase/functions/api/index.ts` and its imports with Deno |

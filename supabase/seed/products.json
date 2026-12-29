@@ -7,25 +7,25 @@
     "craft": "Embroidery",
     "price": 2350,
     "image": {
-      "src": "/theexstudio001-yra.github.io/assets/opt/pash-embroidered-black-1.jpeg",
-      "alt": ""
+      "src": "/theexstudio001-yra.github.io/assets/img/pash-embroidered-black-1-800.webp",
+      "alt": "A black pure pashmina shawl with dense gold and silver floral embroidery, draped on a mannequin."
     },
     "gallery": [
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/pash-embroidered-black-1.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/pash-embroidered-black-1-800.webp",
+        "alt": "A black pure pashmina shawl with dense gold and silver floral embroidery, draped on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/pash-embroidered-black-2.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/pash-embroidered-black-2-800.webp",
+        "alt": "Side view of the black pashmina shawl with gold and silver embroidery on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/pash-embroidered-black-3.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/pash-embroidered-black-3-800.webp",
+        "alt": "Close-up of the gold and silver floral embroidery on the black pashmina shawl."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/pash-embroidered-black-4.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/pash-embroidered-black-4-800.webp",
+        "alt": "The embroidered black pashmina shawl displayed at the Kashmir Emporium counter."
       }
     ],
     "meta": "Kashmir, hand embroidered",
@@ -66,25 +66,25 @@
     "craft": "Embroidery",
     "price": 34500,
     "image": {
-      "src": "/theexstudio001-yra.github.io/assets/opt/pashmina-jali-red-1.jpeg",
-      "alt": ""
+      "src": "/theexstudio001-yra.github.io/assets/img/pashmina-jali-red-1-800.webp",
+      "alt": "A red pashmina shawl with white jali work embroidery and a black geometric border, draped on a mannequin."
     },
     "gallery": [
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/pashmina-jali-red-1.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/pashmina-jali-red-1-800.webp",
+        "alt": "A red pashmina shawl with white jali work embroidery and a black geometric border, draped on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/pashmina-jali-red-2.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/pashmina-jali-red-2-800.webp",
+        "alt": "Side view of the red jali work pashmina shawl hanging long on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/pashmina-jali-red-3.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/pashmina-jali-red-3-800.webp",
+        "alt": "Close-up of the white floral jali work embroidery on the red pashmina."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/pashmina-jali-red-4.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/pashmina-jali-red-4-800.webp",
+        "alt": "Close-up of the black geometric border with white jali work on the red pashmina."
       }
     ],
     "meta": "Kashmir, jali work embroidery",
@@ -115,7 +115,8 @@
     "variants": [
       "Red"
     ],
-    "lead": "Ships from Chennai in 3–5 working days."
+    "lead": "Ships from Chennai in 3–5 working days.",
+    "featured": true
   },
   {
     "id": "pash-pashmina-jali-green",
@@ -125,25 +126,25 @@
     "craft": "Embroidery",
     "price": 3660,
     "image": {
-      "src": "/theexstudio001-yra.github.io/assets/opt/pashmina-jali-green-1.jpeg",
-      "alt": ""
+      "src": "/theexstudio001-yra.github.io/assets/img/pashmina-jali-green-1-800.webp",
+      "alt": "A pistachio green pashmina shawl with fine jali work embroidery, draped on a mannequin."
     },
     "gallery": [
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/pashmina-jali-green-1.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/pashmina-jali-green-1-800.webp",
+        "alt": "A pistachio green pashmina shawl with fine jali work embroidery, draped on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/pashmina-jali-green-2.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/pashmina-jali-green-2-800.webp",
+        "alt": "Side view of the green jali work pashmina shawl hanging long on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/pashmina-jali-green-3.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/pashmina-jali-green-3-800.webp",
+        "alt": "Close-up of the jali work embroidery in pink and orange threads on the green pashmina."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/pashmina-jali-green-4.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/pashmina-jali-green-4-800.webp",
+        "alt": "Close-up of the embroidered border on the green pashmina jali work shawl."
       }
     ],
     "meta": "Kashmir, jali work embroidery",
@@ -184,25 +185,25 @@
     "craft": "Handloom",
     "price": 3660,
     "image": {
-      "src": "/theexstudio001-yra.github.io/assets/opt/ikkat-fine-kashmir-1.jpeg",
-      "alt": ""
+      "src": "/theexstudio001-yra.github.io/assets/img/ikkat-fine-kashmir-1-800.webp",
+      "alt": "An ikkat fine Kashmir shawl with multicoloured blurred stripes, draped on a mannequin."
     },
     "gallery": [
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/ikkat-fine-kashmir-1.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/ikkat-fine-kashmir-1-800.webp",
+        "alt": "An ikkat fine Kashmir shawl with multicoloured blurred stripes, draped on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/ikkat-fine-kashmir-2.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/ikkat-fine-kashmir-2-800.webp",
+        "alt": "Side view of the ikkat shawl hanging long on a mannequin, showing the striped weave."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/ikkat-fine-kashmir-3.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/ikkat-fine-kashmir-3-800.webp",
+        "alt": "Close-up of the ikkat weave edge where the stripes meet the cream ground."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/ikkat-fine-kashmir-4.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/ikkat-fine-kashmir-4-800.webp",
+        "alt": "Close-up of the blurred ikkat stripes in red, green, black and pink."
       }
     ],
     "meta": "Kashmir, ikkat handloom weave",
@@ -243,25 +244,25 @@
     "craft": "Handloom",
     "price": 3660,
     "image": {
-      "src": "/theexstudio001-yra.github.io/assets/opt/ikkat-blue-stripe-1.jpeg",
-      "alt": ""
+      "src": "/theexstudio001-yra.github.io/assets/img/ikkat-blue-stripe-1-800.webp",
+      "alt": "An ikkat fine Kashmir shawl with blue, orange and green stripes, draped on a mannequin."
     },
     "gallery": [
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/ikkat-blue-stripe-1.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/ikkat-blue-stripe-1-800.webp",
+        "alt": "An ikkat fine Kashmir shawl with blue, orange and green stripes, draped on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/ikkat-blue-stripe-2.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/ikkat-blue-stripe-2-800.webp",
+        "alt": "Side view of the blue striped ikkat shawl hanging long on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/ikkat-blue-stripe-3.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/ikkat-blue-stripe-3-800.webp",
+        "alt": "Close-up of the ikkat weave edge where the stripes meet the cream ground."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/ikkat-blue-stripe-4.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/ikkat-blue-stripe-4-800.webp",
+        "alt": "Close-up of the blue, orange, green and cream stripes of the ikkat weave."
       }
     ],
     "meta": "Kashmir, ikkat handloom weave",
@@ -302,25 +303,25 @@
     "craft": "Handloom",
     "price": 3660,
     "image": {
-      "src": "/theexstudio001-yra.github.io/assets/opt/check-kashmir-1.jpeg",
-      "alt": ""
+      "src": "/theexstudio001-yra.github.io/assets/img/check-kashmir-1-800.webp",
+      "alt": "A red and ivory check Kashmir shawl draped on a mannequin."
     },
     "gallery": [
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/check-kashmir-1.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/check-kashmir-1-800.webp",
+        "alt": "A red and ivory check Kashmir shawl draped on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/check-kashmir-2.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/check-kashmir-2-800.webp",
+        "alt": "Side view of the red check Kashmir shawl hanging long on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/check-kashmir-3.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/check-kashmir-3-800.webp",
+        "alt": "Close-up of the fine diamond weave inside the red and ivory checks."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/check-kashmir-4.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/check-kashmir-4-800.webp",
+        "alt": "Close-up of the red and ivory check pattern of the Kashmir shawl."
       }
     ],
     "meta": "Kashmir, handloom weave",
@@ -361,25 +362,25 @@
     "craft": "Handloom",
     "price": 3660,
     "image": {
-      "src": "/theexstudio001-yra.github.io/assets/opt/check-kashmir-blue-1.jpeg",
-      "alt": ""
+      "src": "/theexstudio001-yra.github.io/assets/img/check-kashmir-blue-1-800.webp",
+      "alt": "A blue, black and silver check Kashmir shawl draped on a mannequin."
     },
     "gallery": [
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/check-kashmir-blue-1.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/check-kashmir-blue-1-800.webp",
+        "alt": "A blue, black and silver check Kashmir shawl draped on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/check-kashmir-blue-2.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/check-kashmir-blue-2-800.webp",
+        "alt": "Side view of the blue check Kashmir shawl hanging long on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/check-kashmir-blue-3.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/check-kashmir-blue-3-800.webp",
+        "alt": "Close-up of the twill weave in the blue and silver checks."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/check-kashmir-blue-4.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/check-kashmir-blue-4-800.webp",
+        "alt": "Close-up of the blue, black and silver check pattern of the Kashmir shawl."
       }
     ],
     "meta": "Kashmir, handloom weave",
@@ -420,21 +421,21 @@
     "craft": "Handloom",
     "price": 4850,
     "image": {
-      "src": "/theexstudio001-yra.github.io/assets/opt/zari-kashmir-1.jpeg",
-      "alt": ""
+      "src": "/theexstudio001-yra.github.io/assets/img/zari-kashmir-1-800.webp",
+      "alt": "An ivory Kashmir shawl with a gold zari border, draped on a mannequin."
     },
     "gallery": [
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/zari-kashmir-1.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/zari-kashmir-1-800.webp",
+        "alt": "An ivory Kashmir shawl with a gold zari border, draped on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/zari-kashmir-2.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/zari-kashmir-2-800.webp",
+        "alt": "Side view of the ivory zari border shawl hanging long on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/zari-kashmir-3.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/zari-kashmir-3-800.webp",
+        "alt": "Close-up of the fine ivory weave meeting the glittering gold zari border."
       }
     ],
     "meta": "Kashmir, zari handloom weave",
@@ -475,21 +476,21 @@
     "craft": "Jamawar",
     "price": 3600,
     "image": {
-      "src": "/theexstudio001-yra.github.io/assets/opt/jamawar-stole-1.jpeg",
-      "alt": ""
+      "src": "/theexstudio001-yra.github.io/assets/img/jamawar-stole-1-800.webp",
+      "alt": "A beige and peach striped jamawar stole with a yellow panel, draped on a mannequin."
     },
     "gallery": [
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/jamawar-stole-1.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/jamawar-stole-1-800.webp",
+        "alt": "A beige and peach striped jamawar stole with a yellow panel, draped on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/jamawar-stole-2.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/jamawar-stole-2-800.webp",
+        "alt": "Side view of the peach striped jamawar stole hanging long on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/jamawar-stole-3.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/jamawar-stole-3-800.webp",
+        "alt": "Close-up of the peach, yellow and grey stripes in the jamawar weave."
       }
     ],
     "meta": "Kashmir, jamawar handloom weave",
@@ -530,37 +531,37 @@
     "craft": "Wool",
     "price": 2850,
     "image": {
-      "src": "/theexstudio001-yra.github.io/assets/opt/mens-neck-scarf-1.jpeg",
-      "alt": ""
+      "src": "/theexstudio001-yra.github.io/assets/img/mens-neck-scarf-1-800.webp",
+      "alt": "An ivory men's neck scarf with a gold chevron weave and long fringe, looped on a mannequin."
     },
     "gallery": [
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/mens-neck-scarf-1.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/mens-neck-scarf-1-800.webp",
+        "alt": "An ivory men's neck scarf with a gold chevron weave and long fringe, looped on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/mens-neck-scarf-2.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/mens-neck-scarf-2-800.webp",
+        "alt": "A grey men's neck scarf with a black geometric leaf pattern and long fringe."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/mens-neck-scarf-3.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/mens-neck-scarf-3-800.webp",
+        "alt": "A blue to cream ombre men's neck scarf with chevron weave and fringe."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/mens-neck-scarf-4.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/mens-neck-scarf-4-800.webp",
+        "alt": "A blue ombre men's neck scarf with a cream panel and short fringe."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/mens-neck-scarf-5.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/mens-neck-scarf-5-800.webp",
+        "alt": "A grey men's neck scarf with an ivory ikat arrow pattern and fringe."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/mens-neck-scarf-6.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/mens-neck-scarf-6-800.webp",
+        "alt": "A cream and brown check men's neck scarf with a diamond border weave."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/mens-neck-scarf-7.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/mens-neck-scarf-7-800.webp",
+        "alt": "An ivory men's neck scarf with a black geometric diamond border."
       }
     ],
     "meta": "Kashmir, pure wool",
@@ -607,21 +608,21 @@
     "craft": "Embroidery",
     "price": 2850,
     "image": {
-      "src": "/theexstudio001-yra.github.io/assets/opt/mens-shawl-1.jpeg",
-      "alt": ""
+      "src": "/theexstudio001-yra.github.io/assets/img/mens-shawl-1-800.webp",
+      "alt": "An ivory men's shawl with a gold and brown embroidered border, draped on a mannequin."
     },
     "gallery": [
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/mens-shawl-1.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/mens-shawl-1-800.webp",
+        "alt": "An ivory men's shawl with a gold and brown embroidered border, draped on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/mens-shawl-2.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/mens-shawl-2-800.webp",
+        "alt": "An ivory men's shawl with a dark brown embroidered border, draped on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/mens-shawl-3.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/mens-shawl-3-800.webp",
+        "alt": "A beige men's shawl with a red and copper embroidered border, draped on a mannequin."
       }
     ],
     "meta": "Kashmir, hand embroidery",
@@ -664,25 +665,25 @@
     "craft": "Handloom",
     "price": 3250,
     "image": {
-      "src": "/theexstudio001-yra.github.io/assets/opt/fine-kashmiri-wool-1.jpeg",
-      "alt": ""
+      "src": "/theexstudio001-yra.github.io/assets/img/fine-kashmiri-wool-1-800.webp",
+      "alt": "A fine Kashmiri wool shawl with a pastel hexagon lattice pattern, draped on a mannequin."
     },
     "gallery": [
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/fine-kashmiri-wool-1.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/fine-kashmiri-wool-1-800.webp",
+        "alt": "A fine Kashmiri wool shawl with a pastel hexagon lattice pattern, draped on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/fine-kashmiri-wool-2.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/fine-kashmiri-wool-2-800.webp",
+        "alt": "Side view of the fine Kashmiri wool shawl hanging long on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/fine-kashmiri-wool-3.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/fine-kashmiri-wool-3-800.webp",
+        "alt": "Close-up of the woven hexagon motifs in red, yellow and teal on the wool shawl."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/fine-kashmiri-wool-4.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/fine-kashmiri-wool-4-800.webp",
+        "alt": "Close-up of the pastel hexagon lattice weave across the fine wool shawl."
       }
     ],
     "meta": "Kashmir, handloom weave",
@@ -723,21 +724,21 @@
     "craft": "Jamawar",
     "price": 1800,
     "image": {
-      "src": "/theexstudio001-yra.github.io/assets/opt/jamawar-stole-red-1.jpeg",
-      "alt": ""
+      "src": "/theexstudio001-yra.github.io/assets/img/jamawar-stole-red-1-800.webp",
+      "alt": "A red Jamawar stole with dense paisley weave, draped on a mannequin."
     },
     "gallery": [
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/jamawar-stole-red-1.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/jamawar-stole-red-1-800.webp",
+        "alt": "A red Jamawar stole with dense paisley weave, draped on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/jamawar-stole-red-2.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/jamawar-stole-red-2-800.webp",
+        "alt": "Side view of the red Jamawar stole with paisley borders on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/jamawar-stole-red-3.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/jamawar-stole-red-3-800.webp",
+        "alt": "Close-up of the red Jamawar weave showing fine paisley and floral detail."
       }
     ],
     "meta": "Kashmir, Jamawar weave",
@@ -778,25 +779,25 @@
     "craft": "Handloom",
     "price": 3850,
     "image": {
-      "src": "/theexstudio001-yra.github.io/assets/opt/semi-pashmina-ivory-3.jpeg",
-      "alt": ""
+      "src": "/theexstudio001-yra.github.io/assets/img/semi-pashmina-ivory-3-800.webp",
+      "alt": "An ivory semi pashmina shawl with all-over multicolour paisley weave, draped on a mannequin."
     },
     "gallery": [
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/semi-pashmina-ivory-3.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/semi-pashmina-ivory-3-800.webp",
+        "alt": "An ivory semi pashmina shawl with all-over multicolour paisley weave, draped on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/semi-pashmina-ivory-4.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/semi-pashmina-ivory-4-800.webp",
+        "alt": "Reverse view of the ivory semi pashmina shawl draped on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/semi-pashmina-ivory-2.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/semi-pashmina-ivory-2-800.webp",
+        "alt": "Close-up of paisley and floral motifs on the ivory semi pashmina shawl."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/semi-pashmina-ivory-1.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/semi-pashmina-ivory-1-800.webp",
+        "alt": "Close-up of the ivory semi pashmina shawl showing fine paisley weave in teal, ochre and pink."
       }
     ],
     "meta": "Kashmir, handloom weave",
@@ -837,25 +838,25 @@
     "craft": "Kani",
     "price": 6850,
     "image": {
-      "src": "/theexstudio001-yra.github.io/assets/opt/kani-ivory-paisley-1.jpeg",
-      "alt": ""
+      "src": "/theexstudio001-yra.github.io/assets/img/kani-ivory-paisley-1-800.webp",
+      "alt": "An ivory Kani pashmina shawl with all-over multicolour paisley weave, draped on a mannequin."
     },
     "gallery": [
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/kani-ivory-paisley-1.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/kani-ivory-paisley-1-800.webp",
+        "alt": "An ivory Kani pashmina shawl with all-over multicolour paisley weave, draped on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/kani-ivory-paisley-2.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/kani-ivory-paisley-2-800.webp",
+        "alt": "Close-up of paisley and floral motifs on the ivory Kani pashmina shawl."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/kani-ivory-paisley-3.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/kani-ivory-paisley-3-800.webp",
+        "alt": "Folded stack of the ivory Kani pashmina shawl showing fine weave detail."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/kani-ivory-paisley-4.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/kani-ivory-paisley-4-800.webp",
+        "alt": "Draped folds of the ivory Kani pashmina shawl showing the multicolour Kani weave."
       }
     ],
     "meta": "Kashmir, Kani weave",
@@ -896,25 +897,25 @@
     "craft": "Kani",
     "price": 5850,
     "image": {
-      "src": "/theexstudio001-yra.github.io/assets/opt/kani-navy-floral-1.jpeg",
-      "alt": ""
+      "src": "/theexstudio001-yra.github.io/assets/img/kani-navy-floral-1-800.webp",
+      "alt": "A navy Kani pashmina shawl with all-over multicolour floral weave, draped on a mannequin."
     },
     "gallery": [
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/kani-navy-floral-1.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/kani-navy-floral-1-800.webp",
+        "alt": "A navy Kani pashmina shawl with all-over multicolour floral weave, draped on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/kani-navy-floral-2.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/kani-navy-floral-2-800.webp",
+        "alt": "Side view of the navy Kani pashmina shawl hanging long on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/kani-navy-floral-3.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/kani-navy-floral-3-800.webp",
+        "alt": "Close-up of the multicolour floral Kani weave on the navy pashmina shawl."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/kani-navy-floral-4.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/kani-navy-floral-4-800.webp",
+        "alt": "Close-up of the red and blue woven border on the navy Kani pashmina shawl."
       }
     ],
     "meta": "Kashmir, Kani weave",
@@ -955,21 +956,21 @@
     "craft": "Kalamkari",
     "price": 5350,
     "image": {
-      "src": "/theexstudio001-yra.github.io/assets/opt/kalamkari-ivory-1.jpeg",
-      "alt": ""
+      "src": "/theexstudio001-yra.github.io/assets/img/kalamkari-ivory-1-800.webp",
+      "alt": "An ivory Kalamkari pashmina shawl with hand-painted multicolour floral design, draped on a mannequin."
     },
     "gallery": [
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/kalamkari-ivory-1.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/kalamkari-ivory-1-800.webp",
+        "alt": "An ivory Kalamkari pashmina shawl with hand-painted multicolour floral design, draped on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/kalamkari-ivory-2.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/kalamkari-ivory-2-800.webp",
+        "alt": "Side view of the ivory Kalamkari pashmina shawl hanging long on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/kalamkari-ivory-3.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/kalamkari-ivory-3-800.webp",
+        "alt": "Close-up of the painted floral border on the ivory Kalamkari pashmina shawl."
       }
     ],
     "meta": "Kashmir, Kalamkari paint",
@@ -1010,25 +1011,25 @@
     "craft": "Handloom",
     "price": 5350,
     "image": {
-      "src": "/theexstudio001-yra.github.io/assets/opt/kashmiri-wool-orange-1.jpeg",
-      "alt": ""
+      "src": "/theexstudio001-yra.github.io/assets/img/kashmiri-wool-orange-1-800.webp",
+      "alt": "A plain bright orange Pure Kashmiri wool shawl, draped on a mannequin."
     },
     "gallery": [
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/kashmiri-wool-orange-1.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/kashmiri-wool-orange-1-800.webp",
+        "alt": "A plain bright orange Pure Kashmiri wool shawl, draped on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/kashmiri-wool-orange-4.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/kashmiri-wool-orange-4-800.webp",
+        "alt": "The orange Kashmiri wool shawl knotted at the neck of a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/kashmiri-wool-orange-3.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/kashmiri-wool-orange-3-800.webp",
+        "alt": "Close-up of the fine plain weave on the orange Kashmiri wool shawl."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/kashmiri-wool-orange-2.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/kashmiri-wool-orange-2-800.webp",
+        "alt": "Side view of the orange Kashmiri wool shawl hanging long on a mannequin."
       }
     ],
     "meta": "Kashmir, pure wool",
@@ -1069,21 +1070,21 @@
     "craft": "Wool",
     "price": 2400,
     "image": {
-      "src": "/theexstudio001-yra.github.io/assets/opt/neck-scarf-pink-1.jpeg",
-      "alt": ""
+      "src": "/theexstudio001-yra.github.io/assets/img/neck-scarf-pink-1-800.webp",
+      "alt": "A bright pink wool neck scarf knotted at the neck of a mannequin."
     },
     "gallery": [
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/neck-scarf-pink-1.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/neck-scarf-pink-1-800.webp",
+        "alt": "A bright pink wool neck scarf knotted at the neck of a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/neck-scarf-gray-1.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/neck-scarf-gray-1-800.webp",
+        "alt": "A light gray wool neck scarf looped at the neck of a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/kashmiri-wool-orange-4.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/kashmiri-wool-orange-4-800.webp",
+        "alt": "A bright orange wool neck scarf knotted at the neck of a mannequin."
       }
     ],
     "meta": "Kashmir, pure wool",
@@ -1118,21 +1119,21 @@
     "craft": "Jamawar",
     "price": 2400,
     "image": {
-      "src": "/theexstudio001-yra.github.io/assets/opt/jamawar-silk-copper-1.jpeg",
-      "alt": ""
+      "src": "/theexstudio001-yra.github.io/assets/img/jamawar-silk-copper-1-800.webp",
+      "alt": "A copper silk Jamawar shawl with all-over paisley weave, draped on a mannequin."
     },
     "gallery": [
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/jamawar-silk-copper-1.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/jamawar-silk-copper-1-800.webp",
+        "alt": "A copper silk Jamawar shawl with all-over paisley weave, draped on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/jamawar-silk-copper-2.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/jamawar-silk-copper-2-800.webp",
+        "alt": "Side view of the copper silk Jamawar shawl hanging long on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/jamawar-silk-copper-3.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/jamawar-silk-copper-3-800.webp",
+        "alt": "Close-up of the copper, teal and rose Jamawar weave."
       }
     ],
     "meta": "Kashmir, silk Jamawar",
@@ -1173,25 +1174,25 @@
     "craft": "Handloom",
     "price": 2400,
     "image": {
-      "src": "/theexstudio001-yra.github.io/assets/opt/kashmiri-designed-1.jpeg",
-      "alt": ""
+      "src": "/theexstudio001-yra.github.io/assets/img/kashmiri-designed-1-800.webp",
+      "alt": "A pure Kashmiri shawl with a fine stripe design, draped on a mannequin."
     },
     "gallery": [
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/kashmiri-designed-1.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/kashmiri-designed-1-800.webp",
+        "alt": "A pure Kashmiri shawl with a fine stripe design, draped on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/kashmiri-designed-2.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/kashmiri-designed-2-800.webp",
+        "alt": "Side view of the pure Kashmiri designed shawl hanging long on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/kashmiri-designed-3.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/kashmiri-designed-3-800.webp",
+        "alt": "The striped end of the Kashmiri shawl worn knotted at the neck."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/kashmiri-designed-4.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/kashmiri-designed-4-800.webp",
+        "alt": "Close-up of the fine stripe weave on the pure Kashmiri shawl."
       }
     ],
     "meta": "Kashmir, handloom weave",
@@ -1232,21 +1233,21 @@
     "craft": "Handloom",
     "price": 2500,
     "image": {
-      "src": "/theexstudio001-yra.github.io/assets/opt/kashmiri-gents-stole-1.jpeg",
-      "alt": ""
+      "src": "/theexstudio001-yra.github.io/assets/img/kashmiri-gents-stole-1-800.webp",
+      "alt": "A pure Kashmiri gents stole in ivory and bronze with a brown border, draped on a mannequin."
     },
     "gallery": [
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/kashmiri-gents-stole-1.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/kashmiri-gents-stole-1-800.webp",
+        "alt": "A pure Kashmiri gents stole in ivory and bronze with a brown border, draped on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/kashmiri-gents-stole-2.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/kashmiri-gents-stole-2-800.webp",
+        "alt": "Side view of the pure Kashmiri gents stole hanging long on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/kashmiri-gents-stole-3.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/kashmiri-gents-stole-3-800.webp",
+        "alt": "Close-up of the ivory and bronze weave with the brown border on the gents stole."
       }
     ],
     "meta": "Kashmir, handloom weave",
@@ -1287,21 +1288,21 @@
     "craft": "Handloom",
     "price": 2400,
     "image": {
-      "src": "/theexstudio001-yra.github.io/assets/opt/self-designed-kashmiri-1.jpeg",
-      "alt": ""
+      "src": "/theexstudio001-yra.github.io/assets/img/self-designed-kashmiri-1-800.webp",
+      "alt": "A self designed Kashmiri shawl in rose pink with ivory blocks, draped on a mannequin."
     },
     "gallery": [
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/self-designed-kashmiri-1.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/self-designed-kashmiri-1-800.webp",
+        "alt": "A self designed Kashmiri shawl in rose pink with ivory blocks, draped on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/self-designed-kashmiri-2.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/self-designed-kashmiri-2-800.webp",
+        "alt": "Side view of the rose pink Kashmiri shawl hanging on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/self-designed-kashmiri-3.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/self-designed-kashmiri-3-800.webp",
+        "alt": "Close-up of the fine rose and ivory weave on the self designed shawl."
       }
     ],
     "meta": "Kashmir, handloom weave",
@@ -1342,21 +1343,21 @@
     "craft": "Handloom",
     "price": 1850,
     "image": {
-      "src": "/theexstudio001-yra.github.io/assets/opt/pure-kashmiri-design-1.jpeg",
-      "alt": ""
+      "src": "/theexstudio001-yra.github.io/assets/img/pure-kashmiri-design-1-800.webp",
+      "alt": "A pure Kashmiri design shawl in taupe and ivory blocks, draped on a mannequin."
     },
     "gallery": [
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/pure-kashmiri-design-1.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/pure-kashmiri-design-1-800.webp",
+        "alt": "A pure Kashmiri design shawl in taupe and ivory blocks, draped on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/pure-kashmiri-design-2.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/pure-kashmiri-design-2-800.webp",
+        "alt": "Side view of the taupe and ivory Kashmiri shawl hanging on a wheeled mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/pure-kashmiri-design-3.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/pure-kashmiri-design-3-800.webp",
+        "alt": "Close-up of the herringbone weave where the taupe and ivory blocks meet."
       }
     ],
     "meta": "Kashmir, handloom weave",
@@ -1397,21 +1398,21 @@
     "craft": "Jamawar",
     "price": 2850,
     "image": {
-      "src": "/theexstudio001-yra.github.io/assets/opt/jamawar-stoel-1.jpeg",
-      "alt": ""
+      "src": "/theexstudio001-yra.github.io/assets/img/jamawar-stoel-1-800.webp",
+      "alt": "A champagne Jamawar stole with a chevron weave and bronze border, draped on a mannequin."
     },
     "gallery": [
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/jamawar-stoel-1.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/jamawar-stoel-1-800.webp",
+        "alt": "A champagne Jamawar stole with a chevron weave and bronze border, draped on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/jamawar-stoel-2.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/jamawar-stoel-2-800.webp",
+        "alt": "Side view of the champagne Jamawar stole hanging long on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/jamawar-stoel-3.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/jamawar-stoel-3-800.webp",
+        "alt": "Close-up of the chevron weave where the champagne and bronze panels meet."
       }
     ],
     "meta": "Kashmir, jamawar weave",
@@ -1452,25 +1453,25 @@
     "craft": "Handloom",
     "price": 2850,
     "image": {
-      "src": "/theexstudio001-yra.github.io/assets/opt/pure-kashmiri-1.jpeg",
-      "alt": ""
+      "src": "/theexstudio001-yra.github.io/assets/img/pure-kashmiri-1-800.webp",
+      "alt": "A pure Kashmiri ivory shawl with a teal paisley border, draped on a mannequin."
     },
     "gallery": [
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/pure-kashmiri-1.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/pure-kashmiri-1-800.webp",
+        "alt": "A pure Kashmiri ivory shawl with a teal paisley border, draped on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/pure-kashmiri-2.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/pure-kashmiri-2-800.webp",
+        "alt": "Side view of the ivory Kashmiri shawl hanging long on a wheeled mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/pure-kashmiri-3.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/pure-kashmiri-3-800.webp",
+        "alt": "Close-up of the teal and copper paisley border woven into the ivory shawl."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/pure-kashmiri-4.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/pure-kashmiri-4-800.webp",
+        "alt": "Close-up of the paisley border motifs in teal, copper and charcoal on ivory."
       }
     ],
     "meta": "Kashmir, handloom weave",
@@ -1511,21 +1512,21 @@
     "craft": "Handloom",
     "price": 24500,
     "image": {
-      "src": "/theexstudio001-yra.github.io/assets/opt/pure-kashmiri-paisley-1.jpeg",
-      "alt": ""
+      "src": "/theexstudio001-yra.github.io/assets/img/pure-kashmiri-paisley-1-800.webp",
+      "alt": "A pure Kashmiri design ivory shawl with a teal paisley border, draped on a mannequin."
     },
     "gallery": [
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/pure-kashmiri-paisley-1.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/pure-kashmiri-paisley-1-800.webp",
+        "alt": "A pure Kashmiri design ivory shawl with a teal paisley border, draped on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/pure-kashmiri-paisley-2.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/pure-kashmiri-paisley-2-800.webp",
+        "alt": "Side view of the ivory Kashmiri shawl with the paisley border, on a wheeled mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/pure-kashmiri-paisley-3.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/pure-kashmiri-paisley-3-800.webp",
+        "alt": "Close-up of the teal and copper paisley border woven into the ivory shawl."
       }
     ],
     "meta": "Kashmir, handloom weave",
@@ -1566,21 +1567,21 @@
     "craft": "Handloom",
     "price": 2850,
     "image": {
-      "src": "/theexstudio001-yra.github.io/assets/opt/kashmiri-check-1.jpeg",
-      "alt": ""
+      "src": "/theexstudio001-yra.github.io/assets/img/kashmiri-check-1-800.webp",
+      "alt": "A pure Kashmiri design shawl in a beige and ivory check pattern, draped on a mannequin."
     },
     "gallery": [
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/kashmiri-check-1.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/kashmiri-check-1-800.webp",
+        "alt": "A pure Kashmiri design shawl in a beige and ivory check pattern, draped on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/kashmiri-check-2.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/kashmiri-check-2-800.webp",
+        "alt": "Side view of the beige check Kashmiri shawl hanging long on a wheeled mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/kashmiri-check-3.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/kashmiri-check-3-800.webp",
+        "alt": "Close-up of the herringbone weave in beige and ivory on the check shawl."
       }
     ],
     "meta": "Kashmir, handloom weave",
@@ -1621,21 +1622,21 @@
     "craft": "Embroidery",
     "price": 3250,
     "image": {
-      "src": "/theexstudio001-yra.github.io/assets/opt/ari-work-stole-1.jpeg",
-      "alt": ""
+      "src": "/theexstudio001-yra.github.io/assets/img/ari-work-stole-1-800.webp",
+      "alt": "A crimson woollen stole with colourful Ari work floral embroidery, draped on a mannequin."
     },
     "gallery": [
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/ari-work-stole-1.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/ari-work-stole-1-800.webp",
+        "alt": "A crimson woollen stole with colourful Ari work floral embroidery, draped on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/ari-work-stole-2.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/ari-work-stole-2-800.webp",
+        "alt": "Side view of the crimson Ari work woollen stole hanging long on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/ari-work-stole-3.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/ari-work-stole-3-800.webp",
+        "alt": "Close-up of the Ari work embroidery with blue and pink flowers on crimson wool."
       }
     ],
     "meta": "Kashmir, ari embroidery",
@@ -1676,21 +1677,21 @@
     "craft": "Embroidery",
     "price": 4850,
     "image": {
-      "src": "/theexstudio001-yra.github.io/assets/opt/ari-work-silver-1.jpeg",
-      "alt": ""
+      "src": "/theexstudio001-yra.github.io/assets/img/ari-work-silver-1-800.webp",
+      "alt": "A silver woollen stole with yellow and orange Ari work floral embroidery, draped on a mannequin."
     },
     "gallery": [
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/ari-work-silver-1.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/ari-work-silver-1-800.webp",
+        "alt": "A silver woollen stole with yellow and orange Ari work floral embroidery, draped on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/ari-work-silver-2.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/ari-work-silver-2-800.webp",
+        "alt": "Side view of the silver Ari work woollen stole hanging long on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/ari-work-silver-3.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/ari-work-silver-3-800.webp",
+        "alt": "Close-up of the Ari work embroidery with golden flowers on silver wool."
       }
     ],
     "meta": "Kashmir, ari embroidery",
@@ -1731,21 +1732,21 @@
     "craft": "Jamawar",
     "price": 4350,
     "image": {
-      "src": "/theexstudio001-yra.github.io/assets/opt/jamawar-pure-pashmina-1.jpeg",
-      "alt": ""
+      "src": "/theexstudio001-yra.github.io/assets/img/jamawar-pure-pashmina-1-800.webp",
+      "alt": "A 100% pure pashmina Jamawar stole in ivory with a colourful floral border, draped on a mannequin."
     },
     "gallery": [
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/jamawar-pure-pashmina-1.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/jamawar-pure-pashmina-1-800.webp",
+        "alt": "A 100% pure pashmina Jamawar stole in ivory with a colourful floral border, draped on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/jamawar-pure-pashmina-2.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/jamawar-pure-pashmina-2-800.webp",
+        "alt": "Side view of the ivory pure pashmina Jamawar stole hanging long on a wheeled mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/jamawar-pure-pashmina-3.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/jamawar-pure-pashmina-3-800.webp",
+        "alt": "Close-up of the colourful floral and butterfly border on the ivory pashmina stole."
       }
     ],
     "meta": "Kashmir, jamawar weave",
@@ -1786,21 +1787,21 @@
     "craft": "Handloom",
     "price": 3600,
     "image": {
-      "src": "/theexstudio001-yra.github.io/assets/opt/pure-pashmina-floral-1.jpeg",
-      "alt": ""
+      "src": "/theexstudio001-yra.github.io/assets/img/pure-pashmina-floral-1-800.webp",
+      "alt": "A 100% pure pashmina shawl in ivory with a colourful floral border, draped on a mannequin."
     },
     "gallery": [
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/pure-pashmina-floral-1.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/pure-pashmina-floral-1-800.webp",
+        "alt": "A 100% pure pashmina shawl in ivory with a colourful floral border, draped on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/pure-pashmina-floral-2.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/pure-pashmina-floral-2-800.webp",
+        "alt": "Full-length view of the ivory pure pashmina shawl with the floral border."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/pure-pashmina-floral-3.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/pure-pashmina-floral-3-800.webp",
+        "alt": "Full-length hanging view of the ivory pure pashmina shawl showing the floral border."
       }
     ],
     "meta": "Kashmir, handloom weave",
@@ -1841,25 +1842,25 @@
     "craft": "Embroidery",
     "price": 3600,
     "image": {
-      "src": "/theexstudio001-yra.github.io/assets/opt/pashmina-jail-work-1.jpeg",
-      "alt": ""
+      "src": "/theexstudio001-yra.github.io/assets/img/pashmina-jail-work-1-800.webp",
+      "alt": "A lilac pashmina shawl with a colourful jail work embroidered border, draped on a mannequin."
     },
     "gallery": [
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/pashmina-jail-work-1.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/pashmina-jail-work-1-800.webp",
+        "alt": "A lilac pashmina shawl with a colourful jail work embroidered border, draped on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/pashmina-jail-work-2.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/pashmina-jail-work-2-800.webp",
+        "alt": "Side view of the lilac jail work pashmina shawl hanging long on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/pashmina-jail-work-3.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/pashmina-jail-work-3-800.webp",
+        "alt": "Close-up of the jail work border with green and orange flowers on lilac pashmina."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/pashmina-jail-work-4.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/pashmina-jail-work-4-800.webp",
+        "alt": "Close-up of the fine lilac weave and the embroidered jail work edge."
       }
     ],
     "meta": "Kashmir, jail work embroidery",
@@ -1900,25 +1901,25 @@
     "craft": "Handloom",
     "price": 5650,
     "image": {
-      "src": "/theexstudio001-yra.github.io/assets/opt/pure-pashmina-lux-1.jpeg",
-      "alt": ""
+      "src": "/theexstudio001-yra.github.io/assets/img/pure-pashmina-lux-1-800.webp",
+      "alt": "A pink pure pashmina shawl with an embroidered border, draped on a mannequin."
     },
     "gallery": [
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/pure-pashmina-lux-1.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/pure-pashmina-lux-1-800.webp",
+        "alt": "A pink pure pashmina shawl with an embroidered border, draped on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/pure-pashmina-lux-2.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/pure-pashmina-lux-2-800.webp",
+        "alt": "Side view of the pink pure pashmina shawl hanging long on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/pure-pashmina-lux-3.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/pure-pashmina-lux-3-800.webp",
+        "alt": "Close-up of the embroidered border on the pink pure pashmina."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/pure-pashmina-lux-4.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/pure-pashmina-lux-4-800.webp",
+        "alt": "Close-up of the fine pink pashmina weave and the embroidered edge."
       }
     ],
     "meta": "Kashmir, handloom weave",
@@ -1959,21 +1960,21 @@
     "craft": "Embroidery",
     "price": 34500,
     "image": {
-      "src": "/theexstudio001-yra.github.io/assets/opt/moon-light-stole-1.jpeg",
-      "alt": ""
+      "src": "/theexstudio001-yra.github.io/assets/img/moon-light-stole-1-800.webp",
+      "alt": "An ivory moon light stole with fine dark floral embroidery, draped on a mannequin."
     },
     "gallery": [
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/moon-light-stole-1.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/moon-light-stole-1-800.webp",
+        "alt": "An ivory moon light stole with fine dark floral embroidery, draped on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/moon-light-stole-2.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/moon-light-stole-2-800.webp",
+        "alt": "Side view of the ivory moon light stole hanging long on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/moon-light-stole-3.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/moon-light-stole-3-800.webp",
+        "alt": "Close-up of the fine dark floral embroidery on the ivory moon light stole."
       }
     ],
     "meta": "Kashmir, hand embroidery",
@@ -2004,7 +2005,8 @@
     "variants": [
       "Ivory"
     ],
-    "lead": "Ships from Chennai in 3–5 working days."
+    "lead": "Ships from Chennai in 3–5 working days.",
+    "featured": true
   },
   {
     "id": "pash-fine-kashmiri-wool-paisley",
@@ -2014,25 +2016,25 @@
     "craft": "Handloom",
     "price": 3850,
     "image": {
-      "src": "/theexstudio001-yra.github.io/assets/opt/fine-kashmiri-wool-paisley-1.jpeg",
-      "alt": ""
+      "src": "/theexstudio001-yra.github.io/assets/img/fine-kashmiri-wool-paisley-1-800.webp",
+      "alt": "A fine Kashmiri wool shawl with an all-over paisley print, draped on a mannequin."
     },
     "gallery": [
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/fine-kashmiri-wool-paisley-1.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/fine-kashmiri-wool-paisley-1-800.webp",
+        "alt": "A fine Kashmiri wool shawl with an all-over paisley print, draped on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/fine-kashmiri-wool-paisley-2.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/fine-kashmiri-wool-paisley-2-800.webp",
+        "alt": "Side view of the paisley print Kashmiri wool shawl hanging long on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/fine-kashmiri-wool-paisley-3.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/fine-kashmiri-wool-paisley-3-800.webp",
+        "alt": "Close-up of the paisley motifs printed across the fine wool shawl."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/fine-kashmiri-wool-paisley-4.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/fine-kashmiri-wool-paisley-4-800.webp",
+        "alt": "Close-up of the paisley print detail and woven edge of the fine wool shawl."
       }
     ],
     "meta": "Kashmir, handloom weave",
@@ -2073,25 +2075,25 @@
     "craft": "Jamawar",
     "price": 3850,
     "image": {
-      "src": "/theexstudio001-yra.github.io/assets/opt/jamawar-shawl-1.jpeg",
-      "alt": ""
+      "src": "/theexstudio001-yra.github.io/assets/img/jamawar-shawl-1-800.webp",
+      "alt": "A pink Jamawar shawl with an all-over paisley weave, draped on a mannequin."
     },
     "gallery": [
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/jamawar-shawl-1.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/jamawar-shawl-1-800.webp",
+        "alt": "A pink Jamawar shawl with an all-over paisley weave, draped on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/jamawar-shawl-2.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/jamawar-shawl-2-800.webp",
+        "alt": "Side view of the pink Jamawar shawl hanging long on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/jamawar-shawl-3.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/jamawar-shawl-3-800.webp",
+        "alt": "Close-up of the pink, gold and teal paisley weave across the Jamawar shawl."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/jamawar-shawl-4.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/jamawar-shawl-4-800.webp",
+        "alt": "Close-up of the layered paisley and floral border of the pink Jamawar shawl."
       }
     ],
     "meta": "Kashmir, jamawar handloom weave",
@@ -2132,21 +2134,21 @@
     "craft": "Jamawar",
     "price": 3850,
     "image": {
-      "src": "/theexstudio001-yra.github.io/assets/opt/jamawar-shawl-ivory-blue-1.jpeg",
-      "alt": ""
+      "src": "/theexstudio001-yra.github.io/assets/img/jamawar-shawl-ivory-blue-1-800.webp",
+      "alt": "An ivory Jamawar shawl with blue and peach paisley weave, draped on a mannequin."
     },
     "gallery": [
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/jamawar-shawl-ivory-blue-1.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/jamawar-shawl-ivory-blue-1-800.webp",
+        "alt": "An ivory Jamawar shawl with blue and peach paisley weave, draped on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/jamawar-shawl-ivory-blue-2.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/jamawar-shawl-ivory-blue-2-800.webp",
+        "alt": "Side view of the ivory blue Jamawar shawl hanging long on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/jamawar-shawl-ivory-blue-3.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/jamawar-shawl-ivory-blue-3-800.webp",
+        "alt": "Close-up of the ivory, blue and peach paisley weave of the Jamawar shawl."
       }
     ],
     "meta": "Kashmir, jamawar handloom weave",
@@ -2187,13 +2189,13 @@
     "craft": "Handloom",
     "price": 2850,
     "image": {
-      "src": "/theexstudio001-yra.github.io/assets/opt/ladies-kashmiri-shawl-1.jpeg",
-      "alt": ""
+      "src": "/theexstudio001-yra.github.io/assets/img/ladies-kashmiri-shawl-1-800.webp",
+      "alt": "A ladies Kashmiri shawl in ivory with a fine windowpane check, draped on a mannequin."
     },
     "gallery": [
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/ladies-kashmiri-shawl-1.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/ladies-kashmiri-shawl-1-800.webp",
+        "alt": "A ladies Kashmiri shawl in ivory with a fine windowpane check, draped on a mannequin."
       }
     ],
     "meta": "Kashmir, handloom weave",
@@ -2234,17 +2236,17 @@
     "craft": "Handloom",
     "price": 2850,
     "image": {
-      "src": "/theexstudio001-yra.github.io/assets/opt/ladies-pure-kashmiri-shawl-1.jpeg",
-      "alt": ""
+      "src": "/theexstudio001-yra.github.io/assets/img/ladies-pure-kashmiri-shawl-1-800.webp",
+      "alt": "A ladies pure Kashmiri shawl in a soft white-to-pink ombre, draped on a mannequin."
     },
     "gallery": [
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/ladies-pure-kashmiri-shawl-1.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/ladies-pure-kashmiri-shawl-1-800.webp",
+        "alt": "A ladies pure Kashmiri shawl in a soft white-to-pink ombre, draped on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/ladies-pure-kashmiri-shawl-2.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/ladies-pure-kashmiri-shawl-2-800.webp",
+        "alt": "Close-up of the fine sheer weave of the white and pink ombre Kashmiri shawl."
       }
     ],
     "meta": "Kashmir, handloom weave",
@@ -2285,21 +2287,21 @@
     "craft": "Embroidery",
     "price": 5650,
     "image": {
-      "src": "/theexstudio001-yra.github.io/assets/opt/embroidery-pashmina-1.jpeg",
-      "alt": ""
+      "src": "/theexstudio001-yra.github.io/assets/img/embroidery-pashmina-1-800.webp",
+      "alt": "A royal blue pashmina shawl with gold aari embroidery along the border, draped on a mannequin."
     },
     "gallery": [
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/embroidery-pashmina-1.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/embroidery-pashmina-1-800.webp",
+        "alt": "A royal blue pashmina shawl with gold aari embroidery along the border, draped on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/embroidery-pashmina-2.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/embroidery-pashmina-2-800.webp",
+        "alt": "Side view of the royal blue embroidered pashmina hanging long on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/embroidery-pashmina-3.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/embroidery-pashmina-3-800.webp",
+        "alt": "Close-up of the gold paisley and vine embroidery on the royal blue pashmina."
       }
     ],
     "meta": "Kashmir, hand embroidery",
@@ -2340,25 +2342,25 @@
     "craft": "Embroidery",
     "price": 5650,
     "image": {
-      "src": "/theexstudio001-yra.github.io/assets/opt/kashmiri-embroidery-pashmina-1.jpeg",
-      "alt": ""
+      "src": "/theexstudio001-yra.github.io/assets/img/kashmiri-embroidery-pashmina-1-400.webp",
+      "alt": "A taupe Kashmiri pashmina with a colourful fern embroidery border, draped on a mannequin."
     },
     "gallery": [
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/kashmiri-embroidery-pashmina-1.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/kashmiri-embroidery-pashmina-1-400.webp",
+        "alt": "A taupe Kashmiri pashmina with a colourful fern embroidery border, draped on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/kashmiri-embroidery-pashmina-2.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/kashmiri-embroidery-pashmina-2-400.webp",
+        "alt": "Side view of the taupe embroidered Kashmiri pashmina hanging long on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/kashmiri-embroidery-pashmina-3.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/kashmiri-embroidery-pashmina-3-800.webp",
+        "alt": "Close-up of the multicolour fern and vine embroidery along the taupe pashmina border."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/kashmiri-embroidery-pashmina-4.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/kashmiri-embroidery-pashmina-4-800.webp",
+        "alt": "Close-up of the hand embroidery in orange, blue and gold on the taupe pashmina."
       }
     ],
     "meta": "Kashmir, hand embroidery",
@@ -2399,25 +2401,25 @@
     "craft": "Sozni",
     "price": 24500,
     "image": {
-      "src": "/theexstudio001-yra.github.io/assets/opt/soozni-work-pure-pashmina-1.jpeg",
-      "alt": ""
+      "src": "/theexstudio001-yra.github.io/assets/img/soozni-work-pure-pashmina-1-800.webp",
+      "alt": "A mustard pure pashmina with a fine sozni embroidered paisley border, draped on a mannequin."
     },
     "gallery": [
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/soozni-work-pure-pashmina-1.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/soozni-work-pure-pashmina-1-800.webp",
+        "alt": "A mustard pure pashmina with a fine sozni embroidered paisley border, draped on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/soozni-work-pure-pashmina-2.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/soozni-work-pure-pashmina-2-800.webp",
+        "alt": "Side view of the mustard sozni work pure pashmina hanging long on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/soozni-work-pure-pashmina-3.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/soozni-work-pure-pashmina-3-800.webp",
+        "alt": "Close-up of the fine sozni paisley embroidery along the mustard pashmina border."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/soozni-work-pure-pashmina-4.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/soozni-work-pure-pashmina-4-800.webp",
+        "alt": "Close-up of the sozni embroidered border in pink, blue and gold on the mustard pashmina."
       }
     ],
     "meta": "Kashmir, sozni hand embroidery",
@@ -2448,7 +2450,8 @@
     "variants": [
       "Mustard"
     ],
-    "lead": "Ships from Chennai in 3–5 working days."
+    "lead": "Ships from Chennai in 3–5 working days.",
+    "featured": true
   },
   {
     "id": "pash-pure-pashmina-soozni-shawl",
@@ -2458,25 +2461,25 @@
     "craft": "Sozni",
     "price": 6850,
     "image": {
-      "src": "/theexstudio001-yra.github.io/assets/opt/pure-pashmina-soozni-shawl-1.jpeg",
-      "alt": ""
+      "src": "/theexstudio001-yra.github.io/assets/img/pure-pashmina-soozni-shawl-1-800.webp",
+      "alt": "An ivory striped pure pashmina shawl with a colourful sozni floral border, draped on a mannequin."
     },
     "gallery": [
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/pure-pashmina-soozni-shawl-1.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/pure-pashmina-soozni-shawl-1-800.webp",
+        "alt": "An ivory striped pure pashmina shawl with a colourful sozni floral border, draped on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/pure-pashmina-soozni-shawl-2.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/pure-pashmina-soozni-shawl-2-800.webp",
+        "alt": "Side view of the ivory striped soozni pure pashmina shawl hanging long on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/pure-pashmina-soozni-shawl-3.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/pure-pashmina-soozni-shawl-3-800.webp",
+        "alt": "Close-up of the striped weave and multicolour sozni embroidery on the pure pashmina shawl."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/pure-pashmina-soozni-shawl-4.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/pure-pashmina-soozni-shawl-4-800.webp",
+        "alt": "Close-up of the colourful sozni floral border in pink, blue and green on the ivory shawl."
       }
     ],
     "meta": "Kashmir, sozni hand embroidery",
@@ -2517,21 +2520,21 @@
     "craft": "Kani",
     "price": 6850,
     "image": {
-      "src": "/theexstudio001-yra.github.io/assets/opt/pure-pashmina-kani-border-shawl-1.jpeg",
-      "alt": ""
+      "src": "/theexstudio001-yra.github.io/assets/img/pure-pashmina-kani-border-shawl-1-800.webp",
+      "alt": "An ivory pure pashmina shawl with a Kani woven paisley border in grey, pink and green, draped on a mannequin."
     },
     "gallery": [
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/pure-pashmina-kani-border-shawl-1.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/pure-pashmina-kani-border-shawl-1-800.webp",
+        "alt": "An ivory pure pashmina shawl with a Kani woven paisley border in grey, pink and green, draped on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/pure-pashmina-kani-border-shawl-2.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/pure-pashmina-kani-border-shawl-2-800.webp",
+        "alt": "Side view of the ivory Kani border pure pashmina shawl hanging long on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/pure-pashmina-kani-border-shawl-3.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/pure-pashmina-kani-border-shawl-3-800.webp",
+        "alt": "Close-up of the Kani woven paisley pattern in grey, pink and olive on the ivory pashmina."
       }
     ],
     "meta": "Kashmir, Kani weave",
@@ -2572,25 +2575,25 @@
     "craft": "Embroidery",
     "price": 24500,
     "image": {
-      "src": "/theexstudio001-yra.github.io/assets/opt/pure-pashmina-border-shawl-1.jpeg",
-      "alt": ""
+      "src": "/theexstudio001-yra.github.io/assets/img/pure-pashmina-border-shawl-1-800.webp",
+      "alt": "A mustard pure pashmina shawl with a white paisley buti print and an embroidered floral border, draped on a mannequin."
     },
     "gallery": [
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/pure-pashmina-border-shawl-1.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/pure-pashmina-border-shawl-1-800.webp",
+        "alt": "A mustard pure pashmina shawl with a white paisley buti print and an embroidered floral border, draped on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/pure-pashmina-border-shawl-2.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/pure-pashmina-border-shawl-2-800.webp",
+        "alt": "Side view of the mustard pure pashmina border shawl hanging long on a mannequin."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/pure-pashmina-border-shawl-3.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/pure-pashmina-border-shawl-3-800.webp",
+        "alt": "Close-up of the embroidered floral border in pink, blue and green along the mustard pashmina edge."
       },
       {
-        "src": "/theexstudio001-yra.github.io/assets/opt/pure-pashmina-border-shawl-4.jpeg",
-        "alt": ""
+        "src": "/theexstudio001-yra.github.io/assets/img/pure-pashmina-border-shawl-4-800.webp",
+        "alt": "Close-up of the white paisley buti print on the mustard pure pashmina ground."
       }
     ],
     "meta": "Kashmir, hand embroidery",
@@ -2621,6 +2624,7 @@
     "variants": [
       "Mustard Border"
     ],
-    "lead": "Ships from Chennai in 3–5 working days."
+    "lead": "Ships from Chennai in 3–5 working days.",
+    "featured": true
   }
 ]

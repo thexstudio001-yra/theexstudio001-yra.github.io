@@ -14,6 +14,7 @@ import { registerContactRoutes } from './_lib/contact.ts';
 import { registerCouponRoutes } from './_lib/coupons.ts';
 import { registerCreditRoutes } from './_lib/credits.ts';
 import { registerInventoryRoutes } from './_lib/inventory.ts';
+import { registerJobRoutes } from './_lib/jobs.ts';
 import { registerNotificationRoutes } from './_lib/notifications.ts';
 import { registerOrderRoutes } from './_lib/orders.ts';
 import { registerPageRoutes } from './_lib/pages.ts';
@@ -65,6 +66,9 @@ registerReportRoutes(router);
 
 // Admin API management
 registerSystemRoutes(router);
+
+// Scheduled maintenance (cron / service-role only)
+registerJobRoutes(router);
 
 router.get('/health', (c: Ctx) =>
   json(

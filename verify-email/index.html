@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verify your email | Kashmir Emporium</title>
+  <meta name="description" content="Confirm the email address on your Kashmir Emporium account.">
+  <meta name="robots" content="noindex,follow">
+  <meta name="theme-color" content="#6e2b26">
+  <link rel="icon" href="/theexstudio001-yra.github.io/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/theexstudio001-yra.github.io/css/style.css">
+  <style>
+    .ke-verify-page { margin: 0; background: #f6f1e8; color: #2b1d18; }
+    .ke-verify { min-height: 82vh; display: grid; place-items: center; padding: 56px 20px; box-sizing: border-box; }
+    .ke-verify__inner { width: 100%; max-width: 620px; text-align: center; }
+    .ke-verify__logo { display: inline-block; margin-bottom: 30px; }
+    .ke-verify__logo img { display: block; width: 170px; height: auto; }
+    .ke-verify__eyebrow { margin: 0 0 12px; font: 600 12px/1.4 "Manrope", system-ui, sans-serif; letter-spacing: .18em; text-transform: uppercase; color: #8a5a2b; }
+    .ke-verify__card { padding: 34px 28px 30px; border: 1px solid #d9c9b6; border-top: 3px solid #8a5a2b; border-radius: 6px; background: #fffaf2; box-shadow: 0 18px 44px rgba(43, 29, 24, 0.08); }
+    .ke-verify__card[data-state="success"] { border-top-color: #3e6a4b; }
+    .ke-verify__card[data-state="error"] { border-top-color: #9a3328; }
+    .ke-verify h1 { margin: 0 0 14px; font-family: "Fraunces", Georgia, serif; font-size: clamp(30px, 5vw, 42px); font-weight: 500; line-height: 1.1; }
+    .ke-verify__message { margin: 0 auto; max-width: 46ch; font: 400 16px/1.65 "Manrope", system-ui, sans-serif; color: #55453d; }
+    .ke-verify__actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 26px; }
+    .ke-verify__actions[hidden] { display: none; }
+    .ke-verify__btn { display: inline-block; padding: 12px 20px; border: 1px solid #6e2b26; border-radius: 999px; font: 600 13px/1 "Manrope", system-ui, sans-serif; letter-spacing: .04em; text-decoration: none; color: #6e2b26; }
+    .ke-verify__btn--dark { background: #6e2b26; color: #fff8ee; }
+  </style>
+  <script src="/theexstudio001-yra.github.io/assets/ke-config.js"></script>
+  <script src="/theexstudio001-yra.github.io/assets/verify-email.js" defer></script>
+</head>
+<body class="ke-verify-page">
+  <main class="ke-verify" id="main">
+    <div class="ke-verify__inner">
+      <a class="ke-verify__logo" href="/theexstudio001-yra.github.io/" aria-label="Kashmir Emporium home">
+        <img src="/theexstudio001-yra.github.io/assets/img/ke-logo-mark-320.webp" width="320" height="148" alt="Kashmir Emporium">
+      </a>
+      <p class="ke-verify__eyebrow">Kashmir Emporium account</p>
+      <section class="ke-verify__card" data-verify-card data-state="loading" aria-labelledby="ke-verify-title">
+        <h1 id="ke-verify-title" data-verify-title>Verifying your email&hellip;</h1>
+        <p class="ke-verify__message" data-verify-message role="status" aria-live="polite">Please wait while we confirm your email address.</p>
+        <div class="ke-verify__actions" data-verify-actions hidden>
+          <a class="ke-verify__btn ke-verify__btn--dark" href="/theexstudio001-yra.github.io/">Return to the shop</a>
+          <a class="ke-verify__btn" href="/theexstudio001-yra.github.io/contact/">Contact us</a>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

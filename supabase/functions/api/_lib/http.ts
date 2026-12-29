@@ -6,13 +6,15 @@ export class ApiError extends Error {
   status: number;
   code: string;
   details?: unknown;
+  headers?: Record<string, string>;
 
-  constructor(status: number, message: string, code = 'error', details?: unknown) {
+  constructor(status: number, message: string, code = 'error', details?: unknown, headers?: Record<string, string>) {
     super(message);
     this.name = 'ApiError';
     this.status = status;
     this.code = code;
     this.details = details;
+    this.headers = headers;
   }
 }
 
@@ -36,7 +38,7 @@ export function corsHeaders(req: Request): Headers {
     headers.set('Vary', 'Origin');
   }
   headers.set('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE, OPTIONS');
-  headers.set('Access-Control-Allow-Headers', 'authorization, x-client-info, apikey, content-type');
+  headers.set('Access-Control-Allow-Headers', 'authorization, x-client-info, apikey, content-type, cf-turnstile-response, x-turnstile-token');
   headers.set('Access-Control-Max-Age', '86400');
   return headers;
 }
@@ -67,7 +69,7 @@ export function errorResponse(err: unknown, req: Request): Response {
   if (err instanceof ApiError) {
     const body: Record<string, unknown> = { error: err.message, code: err.code };
     if (err.details !== undefined) body.details = err.details;
-    return json(body, err.status, req);
+    return json(body, err.status, req, err.headers);
   }
   console.error('Unhandled error:', err);
   return json({ error: 'Something went wrong on our side. Please try again.', code: 'internal_error' }, 500, req);

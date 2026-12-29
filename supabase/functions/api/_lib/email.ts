@@ -225,7 +225,7 @@ export async function sendOrderPlacedEmail(
       ? `<div style="margin-top:12px;padding:14px 16px;background:#f6efe6;border-radius:6px">${instructionsHtml}</div>`
       : '',
     order.payment_method === 'cod'
-      ? '<p style="margin-top:16px">Pay in cash when your order arrives. We will email you again when it is dispatched.</p>'
+      ? '<p style="margin-top:16px">Pay in cash when your order arrives. Our team will call or WhatsApp you to confirm the order; unconfirmed COD orders are released automatically after the reservation window.</p>'
       : '<p style="margin-top:16px">We will email you again as soon as your payment is verified.</p>',
   ].join(''));
   await sendEmail(sb, {
@@ -384,6 +384,27 @@ export async function sendPasswordResetEmail(
     subject: 'Reset your Kashmir Emporium password',
     html,
     template: 'password_reset',
+  });
+}
+
+export async function sendVerificationEmail(
+  sb: SupabaseClient,
+  params: { to: string; name?: string; link: string },
+): Promise<void> {
+  const html = layout('Verify your email', [
+    `<p>Dear ${escapeHtml(params.name || 'customer')},</p>`,
+    '<p>Thank you for creating a Kashmir Emporium account. Please confirm your email address to activate sign-in. This link can only be used once and expires in 24 hours.</p>',
+    `<p style="margin:20px 0"><a href="${escapeHtml(params.link)}" style="background:#6e2b26;color:#fffdf9;padding:12px 20px;border-radius:6px;text-decoration:none">Verify my email</a></p>`,
+    '<p style="font-size:13px;color:#7a6a5c">If the button does not work, copy this link into your browser:<br><span style="word-break:break-all">' +
+      escapeHtml(params.link) +
+      '</span></p>',
+    '<p style="font-size:13px;color:#7a6a5c">If you did not create this account, you can ignore this email.</p>',
+  ].join(''));
+  await sendEmail(sb, {
+    to: params.to,
+    subject: 'Verify your email — Kashmir Emporium',
+    html,
+    template: 'email_verification',
   });
 }
 

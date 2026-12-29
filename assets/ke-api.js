@@ -15,6 +15,8 @@
   };
 
   var ADMIN_SESSION_KEY = 'ke_admin_session';
+  var CUSTOMER_SESSION_KEY = 'ke_customer_session';
+  var CART_TOKEN_KEY = 'ke_cart_token';
 
   var PAYMENT_LABELS = {
     cod: 'Cash on delivery',
@@ -164,6 +166,124 @@
     return data;
   }
 
+  var TURNSTILE_SITE_KEY = String(cfg.turnstileSiteKey || cfg.turnstileKey || '').trim();
+  var TURNSTILE_FORMS = [
+    { selector: 'form[data-contact-form]', action: 'contact' },
+    { selector: 'form[data-order-form]', action: 'order_lookup' },
+    { selector: 'form.ke-co-form', action: 'checkout' },
+    { selector: 'form[data-ke-turnstile-form="login"]', action: 'login' },
+    { selector: 'form[data-ke-turnstile-form="register"]', action: 'register' },
+    { selector: 'form[data-ke-turnstile-form="forgot_password"]', action: 'forgot_password' },
+    { selector: 'form[data-ke-turnstile-form="resend_verification"]', action: 'resend_verification' }
+  ];
+  var turnstileWidgets = {};
+  var turnstileLoader = null;
+  var turnstileLoading = false;
+  var turnstileFailed = false;
+
+  function loadTurnstile() {
+    if (!TURNSTILE_SITE_KEY || turnstileFailed) return Promise.resolve(false);
+    if (window.turnstile && typeof window.turnstile.render === 'function') return Promise.resolve(true);
+    if (turnstileLoader) return turnstileLoader;
+    turnstileLoader = new Promise(function (resolve) {
+      var script = document.querySelector('script[data-ke-turnstile-script]');
+      function loaded() {
+        var ok = !!(window.turnstile && typeof window.turnstile.render === 'function');
+        if (!ok) turnstileFailed = true;
+        resolve(ok);
+      }
+      function failed() {
+        turnstileFailed = true;
+        resolve(false);
+      }
+      if (!script) {
+        script = document.createElement('script');
+        script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+        script.async = true;
+        script.defer = true;
+        script.setAttribute('data-ke-turnstile-script', '');
+        script.addEventListener('load', loaded);
+        script.addEventListener('error', failed);
+        (document.head || document.documentElement).appendChild(script);
+      } else {
+        script.addEventListener('load', loaded);
+        script.addEventListener('error', failed);
+      }
+    });
+    return turnstileLoader;
+  }
+
+  function setTurnstileToken(action, token) {
+    if (!turnstileWidgets[action]) turnstileWidgets[action] = { id: null, token: '' };
+    turnstileWidgets[action].token = token || '';
+  }
+
+  function ensureTurnstileWidgets() {
+    if (window.__KE_PRERENDER__) return;
+    if (!TURNSTILE_SITE_KEY || turnstileFailed) return;
+    if (!(window.turnstile && typeof window.turnstile.render === 'function')) {
+      if (turnstileLoading) return;
+      turnstileLoading = true;
+      loadTurnstile().then(function (ok) {
+        turnstileLoading = false;
+        if (ok) ensureTurnstileWidgets();
+      });
+      return;
+    }
+    TURNSTILE_FORMS.forEach(function (spec) {
+      var forms = document.querySelectorAll(spec.selector);
+      for (var i = 0; i < forms.length; i += 1) {
+        var form = forms[i];
+        var holder = form.querySelector('[data-ke-turnstile="' + spec.action + '"]');
+        if (holder && holder.getAttribute('data-ke-turnstile-ready') === '1') continue;
+        if (!holder) {
+          holder = document.createElement('div');
+          holder.className = 'ke-turnstile';
+          holder.setAttribute('data-ke-turnstile', spec.action);
+          var submit = form.querySelector('button[type="submit"], button.ke-co-submit');
+          if (submit && submit.parentNode) submit.parentNode.insertBefore(holder, submit);
+          else form.appendChild(holder);
+        }
+        holder.setAttribute('data-ke-turnstile-ready', '1');
+        turnstileWidgets[spec.action] = { id: null, token: '' };
+        try {
+          var widgetId = window.turnstile.render(holder, {
+            sitekey: TURNSTILE_SITE_KEY,
+            action: spec.action,
+            size: 'flexible',
+            callback: function (token) { setTurnstileToken(spec.action, token || ''); },
+            'expired-callback': function () { setTurnstileToken(spec.action, ''); },
+            'error-callback': function () { setTurnstileToken(spec.action, ''); }
+          });
+          if (turnstileWidgets[spec.action]) turnstileWidgets[spec.action].id = widgetId;
+        } catch (e) {
+          holder.setAttribute('data-ke-turnstile-ready', '0');
+          turnstileWidgets[spec.action] = null;
+        }
+      }
+    });
+  }
+
+  function takeTurnstileToken(action) {
+    if (!TURNSTILE_SITE_KEY) return { ok: true, token: '' };
+    var widget = turnstileWidgets[action];
+    var token = widget && widget.token ? String(widget.token) : '';
+    if (!token) return { ok: false, token: '' };
+    widget.token = '';
+    return { ok: true, token: token };
+  }
+
+  function resetTurnstile(action) {
+    var widget = turnstileWidgets[action];
+    if (!widget) return;
+    widget.token = '';
+    if (widget.id !== null && widget.id !== undefined && window.turnstile && typeof window.turnstile.reset === 'function') {
+      try { window.turnstile.reset(widget.id); } catch (e) {}
+    }
+  }
+
+  var TURNSTILE_REQUIRED_MESSAGE = 'Please complete the human verification check and try again.';
+
   var adminListeners = [];
 
   function readSession() {
@@ -260,6 +380,356 @@
       if (next && next.access_token) res = await rawAdminFetch(path, opts, next.access_token);
     }
     return res;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Customer accounts, server cart, wishlist and order helpers
+  // ---------------------------------------------------------------------------
+  var customerListeners = [];
+  var customerRefreshPromise = null;
+
+  function readCustomerSession() {
+    try {
+      var raw = localStorage.getItem(CUSTOMER_SESSION_KEY);
+      var parsed = raw ? JSON.parse(raw) : null;
+      return parsed && parsed.access_token ? parsed : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function writeCustomerSession(session) {
+    try {
+      if (session && session.access_token) localStorage.setItem(CUSTOMER_SESSION_KEY, JSON.stringify(session));
+      else localStorage.removeItem(CUSTOMER_SESSION_KEY);
+    } catch (e) {}
+    customerListeners.slice().forEach(function (fn) {
+      try { fn(session || null); } catch (e) {}
+    });
+    try { dispatch('ke:auth'); } catch (e) {}
+  }
+
+  function onCustomerSession(fn) {
+    customerListeners.push(fn);
+    return function () {
+      var i = customerListeners.indexOf(fn);
+      if (i !== -1) customerListeners.splice(i, 1);
+    };
+  }
+
+  function sessionFromAuth(data, previous) {
+    var s = data && data.session;
+    if (!s || !s.access_token) return null;
+    var prev = previous || {};
+    var expires = Number(s.expires_at || 0);
+    if (!expires && s.expires_in) expires = Math.floor(Date.now() / 1000) + Number(s.expires_in);
+    return {
+      access_token: s.access_token,
+      refresh_token: s.refresh_token || prev.refresh_token || '',
+      expires_at: expires,
+      user: data.user || prev.user || {},
+      profile: data.profile || prev.profile || null
+    };
+  }
+
+  function saveCustomerAuth(data, previous) {
+    var next = sessionFromAuth(data, previous);
+    if (next) writeCustomerSession(next);
+    return next;
+  }
+
+  async function refreshCustomerSession() {
+    if (customerRefreshPromise) return customerRefreshPromise;
+    var current = readCustomerSession();
+    if (!current || !current.refresh_token) return null;
+    customerRefreshPromise = request('/auth/refresh', { method: 'POST', body: { refresh_token: current.refresh_token } }).then(
+      function (data) {
+        var next = sessionFromAuth(data, current);
+        if (!next) throw apiError('Your session has expired. Please sign in again.', 'unauthorized', 401);
+        writeCustomerSession(next);
+        return next;
+      }
+    ).catch(function () {
+      writeCustomerSession(null);
+      return null;
+    }).then(function (result) {
+      customerRefreshPromise = null;
+      return result;
+    });
+    return customerRefreshPromise;
+  }
+
+  async function customerRequest(path, opts) {
+    opts = opts || {};
+    var session = readCustomerSession();
+    var expires = session ? Number(session.expires_at || 0) : 0;
+    if (session && session.refresh_token && expires && expires * 1000 < Date.now() + 20000) {
+      session = await refreshCustomerSession();
+    }
+    var token = session && session.access_token;
+    var callOpts = Object.assign({}, opts);
+    delete callOpts._keRetried;
+    if (token) callOpts.token = token;
+    else delete callOpts.token;
+    try {
+      return await request(path, callOpts);
+    } catch (err) {
+      if (err && err.status === 401 && session && session.refresh_token && !opts._keRetried) {
+        var next = await refreshCustomerSession();
+        if (next && next.access_token) {
+          var retry = Object.assign({}, opts, { token: next.access_token, _keRetried: true });
+          return request(path, retry);
+        }
+      }
+      throw err;
+    }
+  }
+
+  async function customerLogin(emailValue, password, turnstileToken) {
+    var email = String(emailValue || '').trim();
+    if (!email || !password) throw apiError('Enter your email and password.', 'validation_error', 0);
+    var body = { email: email, password: password };
+    if (turnstileToken) body.turnstile_token = turnstileToken;
+    var data = await request('/auth/login', { method: 'POST', body: body });
+    var next = saveCustomerAuth(data, readCustomerSession());
+    if (!next) throw apiError('Sign in failed. Please try again.', 'login_failed', 0);
+    return next;
+  }
+
+  async function customerRegister(payload, turnstileToken) {
+    var body = Object.assign({}, payload || {});
+    if (turnstileToken) body.turnstile_token = turnstileToken;
+    return request('/auth/register', { method: 'POST', body: body });
+  }
+
+  async function customerForgotPassword(emailValue, turnstileToken) {
+    var body = { email: String(emailValue || '').trim() };
+    if (turnstileToken) body.turnstile_token = turnstileToken;
+    return request('/auth/forgot-password', { method: 'POST', body: body });
+  }
+
+  async function customerResendVerification(emailValue, turnstileToken) {
+    var body = { email: String(emailValue || '').trim() };
+    if (turnstileToken) body.turnstile_token = turnstileToken;
+    return request('/auth/resend-verification', { method: 'POST', body: body });
+  }
+
+  async function customerResetPassword(accessToken, password) {
+    if (!accessToken) throw apiError('This password reset link is incomplete. Please request a new one.', 'reset_token_missing', 0);
+    return request('/auth/reset-password', { method: 'POST', token: accessToken, body: { password: password } });
+  }
+
+  async function customerLogout() {
+    var current = readCustomerSession();
+    writeCustomerSession(null);
+    if (current && current.access_token && CONFIGURED) {
+      try { await request('/auth/logout', { method: 'POST', token: current.access_token }); } catch (e) {}
+    }
+    return true;
+  }
+
+  async function hydrateCustomerSession() {
+    if (!CONFIGURED) return readCustomerSession();
+    var current = readCustomerSession();
+    if (!current) return null;
+    try {
+      var data = await customerRequest('/auth/me');
+      var latest = readCustomerSession() || current;
+      var next = Object.assign({}, latest, {
+        user: data.user || latest.user || {},
+        profile: data.profile || latest.profile || null
+      });
+      writeCustomerSession(next);
+      return next;
+    } catch (err) {
+      if (err && (err.status === 401 || err.status === 403)) {
+        writeCustomerSession(null);
+        return null;
+      }
+      return current;
+    }
+  }
+
+  async function customerUpdateMe(payload) {
+    var data = await customerRequest('/auth/me', { method: 'PATCH', body: payload || {} });
+    var latest = readCustomerSession();
+    if (latest && data && data.profile) {
+      writeCustomerSession(Object.assign({}, latest, { profile: data.profile }));
+    }
+    return data;
+  }
+
+  async function customerChangePassword(currentPassword, newPassword) {
+    return customerRequest('/auth/change-password', {
+      method: 'POST',
+      body: { current_password: currentPassword, new_password: newPassword }
+    });
+  }
+
+  async function wishlistLoad() {
+    var data = await customerRequest('/wishlist');
+    return Array.isArray(data && data.items) ? data.items : [];
+  }
+
+  async function wishlistAdd(productId) {
+    return customerRequest('/wishlist', { method: 'POST', body: { product_id: productId } });
+  }
+
+  async function wishlistRemove(productId) {
+    return customerRequest('/wishlist/' + encodeURIComponent(productId), { method: 'DELETE' });
+  }
+
+  async function addressesLoad() {
+    var data = await customerRequest('/addresses');
+    return Array.isArray(data && data.addresses) ? data.addresses : [];
+  }
+
+  async function addressCreate(payload) {
+    return customerRequest('/addresses', { method: 'POST', body: payload || {} });
+  }
+
+  async function addressUpdate(id, payload) {
+    return customerRequest('/addresses/' + encodeURIComponent(id), { method: 'PATCH', body: payload || {} });
+  }
+
+  async function addressRemove(id) {
+    return customerRequest('/addresses/' + encodeURIComponent(id), { method: 'DELETE' });
+  }
+
+  async function validateCoupon(codeValue, subtotalValue) {
+    return customerRequest('/coupons/validate', {
+      method: 'POST',
+      body: { code: String(codeValue || '').trim().toUpperCase(), subtotal: Number(subtotalValue) || 0 }
+    });
+  }
+
+  async function ordersLoad() {
+    var data = await customerRequest('/orders');
+    return Array.isArray(data && data.orders) ? data.orders : [];
+  }
+
+  async function orderGet(id) {
+    return customerRequest('/orders/' + encodeURIComponent(id));
+  }
+
+  async function orderCancel(id, reason) {
+    return customerRequest('/orders/' + encodeURIComponent(id) + '/cancel', {
+      method: 'POST',
+      body: { reason: reason || '' }
+    });
+  }
+
+  async function returnsLoad() {
+    var data = await customerRequest('/returns');
+    return Array.isArray(data && data.returns) ? data.returns : [];
+  }
+
+  async function returnCreate(payload) {
+    return customerRequest('/returns', { method: 'POST', body: payload || {} });
+  }
+
+  async function returnGet(id) {
+    return customerRequest('/returns/' + encodeURIComponent(id));
+  }
+
+  function readCartToken() {
+    try { return String(localStorage.getItem(CART_TOKEN_KEY) || ''); } catch (e) { return ''; }
+  }
+
+  function writeCartToken(token) {
+    try {
+      if (token) localStorage.setItem(CART_TOKEN_KEY, token);
+      else localStorage.removeItem(CART_TOKEN_KEY);
+    } catch (e) {}
+  }
+
+  function newCartToken() {
+    var random = '';
+    try {
+      if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+        random = window.crypto.randomUUID().replace(/-/g, '');
+      } else if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
+        var bytes = new Uint8Array(16);
+        window.crypto.getRandomValues(bytes);
+        random = Array.prototype.map.call(bytes, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+      }
+    } catch (e) {}
+    if (!random) random = String(Date.now()) + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
+    return 'cart_' + random.slice(0, 48);
+  }
+
+  function ensureCartToken() {
+    var token = readCartToken();
+    if (!token) {
+      token = newCartToken();
+      writeCartToken(token);
+    }
+    return token;
+  }
+
+  function rotateCartToken() {
+    var token = newCartToken();
+    writeCartToken(token);
+    return token;
+  }
+
+  function rememberCartToken(data) {
+    if (!data) return;
+    var token = data.token || (data.cart && data.cart.token) || '';
+    if (token) writeCartToken(token);
+  }
+
+  async function cartLoad() {
+    var token = readCartToken();
+    var data = await customerRequest('/cart' + (token ? '?token=' + encodeURIComponent(token) : ''));
+    rememberCartToken(data);
+    return (data && data.cart) || null;
+  }
+
+  async function cartAdd(productId, variant, qty) {
+    var token = ensureCartToken();
+    var data = await customerRequest('/cart/items', {
+      method: 'POST',
+      body: { product_id: productId, variant: variant || '', qty: Number(qty) || 1, token: token }
+    });
+    rememberCartToken(data);
+    return data;
+  }
+
+  async function cartUpdate(itemId, qty) {
+    var token = ensureCartToken();
+    var data = await customerRequest('/cart/items/' + encodeURIComponent(itemId), {
+      method: 'PATCH',
+      body: { qty: Number(qty) || 1, token: token }
+    });
+    rememberCartToken(data);
+    return data;
+  }
+
+  async function cartRemove(itemId) {
+    var token = readCartToken();
+    var data = await customerRequest(
+      '/cart/items/' + encodeURIComponent(itemId) + (token ? '?token=' + encodeURIComponent(token) : ''),
+      { method: 'DELETE' }
+    );
+    rememberCartToken(data);
+    return data;
+  }
+
+  async function cartClear() {
+    var token = readCartToken();
+    var data = await customerRequest('/cart' + (token ? '?token=' + encodeURIComponent(token) : ''), { method: 'DELETE' });
+    rememberCartToken(data);
+    return data;
+  }
+
+  async function cartClearGuest(token) {
+    if (!token) return null;
+    try {
+      return await request('/cart?token=' + encodeURIComponent(token), { method: 'DELETE' });
+    } catch (e) {
+      return null;
+    }
   }
 
   var gateCache = null;
@@ -730,15 +1200,23 @@
       fail('Online order tracking is not connected yet. Call or WhatsApp ' + CONTACT.phone + ' with your order number and we will check it for you.');
       return;
     }
+    var human = takeTurnstileToken('order_lookup');
+    if (!human.ok) {
+      fail(TURNSTILE_REQUIRED_MESSAGE);
+      return;
+    }
+    var lookupBody = { order_no: orderNo, email: email };
+    if (human.token) lookupBody.turnstile_token = human.token;
 
     var label = btn ? btn.textContent : '';
     if (btn) { btn.disabled = true; btn.textContent = 'CHECKING\u2026'; }
     try {
-      var detail = await request('/orders/lookup', { method: 'POST', body: { order_no: orderNo, email: email } });
+      var detail = await request('/orders/lookup', { method: 'POST', body: lookupBody });
       renderOrderResult(card, detail);
     } catch (err) {
       fail(err && err.message ? err.message : 'We could not find that order. Please check the details and try again.');
     } finally {
+      resetTurnstile('order_lookup');
       if (btn) { btn.disabled = false; btn.textContent = label || 'TRACK ORDER'; }
     }
   }
@@ -1388,7 +1866,34 @@
     if (warning && !instructions) html += '<p class="order-warning" role="alert">' + esc(warning) + '</p>';
     if (payload.razorpay && !paid) html += '<p class="order-hint">Complete your payment in the secure Razorpay window. If the window did not open, you can retry from checkout or contact us.</p>';
     html += '<p class="order-hint">Need help with this order? <a href="' + BASE + '/contact">Contact us</a> with order number <strong>' + esc(order.order_no || '') + '</strong> and your email address.</p>';
+    html += '<div class="order-result-actions"><a class="btn btn--outline" href="' + BASE + '/orders">View your orders</a><a class="text-link" href="' + BASE + '/order">Track this order</a></div>';
     return html;
+  }
+
+  function persistLastOrder(payload) {
+    try {
+      if (!payload || !payload.order) return;
+      var saved = {
+        order: payload.order,
+        items: payload.items || [],
+        payment: payload.payment || null,
+        instructions: payload.instructions || null,
+        warning: payload.warning || '',
+        saved_at: Date.now()
+      };
+      localStorage.setItem('ke_last_order', JSON.stringify(saved));
+    } catch (e) {}
+  }
+
+  function readLastOrder() {
+    try {
+      var raw = localStorage.getItem('ke_last_order');
+      if (!raw) return null;
+      var saved = JSON.parse(raw);
+      return saved && saved.order ? saved : null;
+    } catch (e) {
+      return null;
+    }
   }
 
   function demoOrderTotal(items, cart) {
@@ -1465,6 +1970,7 @@
     };
     var checked = form.querySelector('input[name="payment_method"]:checked');
     var method = checked ? checked.value : '';
+    var couponCode = String(fd.get('coupon_code') || '').trim().toUpperCase();
     if (!method) {
       if (state.settings && state.settings.payment_methods) {
         if (setStatus) setStatus('Online ordering is not available right now. Call or WhatsApp ' + CONTACT.phone + ' to place your order.');
@@ -1480,18 +1986,38 @@
       if (setStatus) setStatus('Your bag is empty. Add a piece before placing an order.');
       return;
     }
+    var human = CONFIGURED ? takeTurnstileToken('checkout') : { ok: true, token: '' };
+    if (!human.ok) {
+      if (setStatus) setStatus(TURNSTILE_REQUIRED_MESSAGE);
+      return;
+    }
     var btn = form.querySelector('button[type="submit"]');
     var label = btn ? btn.textContent : '';
     if (btn) { btn.disabled = true; btn.textContent = 'Placing order\u2026'; }
     try {
-      var payload = CONFIGURED
-        ? await request('/orders', { method: 'POST', body: Object.assign({ items: items, payment_method: method }, contact) })
-        : demoOrderPayload(method, items, cart, contact);
+      var payload;
+      if (CONFIGURED) {
+        var orderBody = Object.assign({ items: items, payment_method: method }, contact);
+        if (couponCode) orderBody.coupon_code = couponCode;
+        if (human.token) orderBody.turnstile_token = human.token;
+        var activeCartToken = readCartToken();
+        if (activeCartToken) orderBody.cart_token = activeCartToken;
+        payload = await customerRequest('/orders', { method: 'POST', body: orderBody });
+      } else {
+        payload = demoOrderPayload(method, items, cart, contact);
+        if (couponCode && payload.order) {
+          payload.order.coupon_code = couponCode;
+        }
+      }
+      persistLastOrder(payload);
       if (cart.clear) cart.clear();
       if (setPlaced) setPlaced(true);
       if (resultEl) {
         resultEl.className = 'order-result is-visible';
-        var render = function (p) { resultEl.innerHTML = checkoutSuccessHtml(p); };
+        var render = function (p) {
+          persistLastOrder(p);
+          resultEl.innerHTML = checkoutSuccessHtml(p);
+        };
         render(payload);
         if (payload.razorpay) {
           openRazorpay(payload.razorpay, payload.order, contact, function (ok, warnMessage) {
@@ -1513,6 +2039,8 @@
     } catch (err) {
       if (btn) { btn.disabled = false; btn.textContent = label || 'Place order'; }
       if (setStatus) setStatus(err && err.message ? err.message : 'We could not place your order. Please try again or call the counter.');
+    } finally {
+      resetTurnstile('checkout');
     }
   }
 
@@ -1539,9 +2067,15 @@
       show('Online messages are not connected yet. Please call or WhatsApp ' + CONTACT.phone + ' or email ' + CONTACT.email + '.', false);
       return;
     }
+    var human = takeTurnstileToken('contact');
+    if (!human.ok) {
+      show(TURNSTILE_REQUIRED_MESSAGE, false);
+      return;
+    }
     var body = { name: name, message: message };
     if (reach.indexOf('@') !== -1) body.email = reach;
     else body.phone = reach;
+    if (human.token) body.turnstile_token = human.token;
     var btn = form.querySelector('button[type="submit"]');
     var label = btn ? btn.textContent : '';
     if (btn) { btn.disabled = true; btn.textContent = 'Sending\u2026'; }
@@ -1552,6 +2086,7 @@
     } catch (err) {
       show(err && err.message ? err.message : 'Your message could not be sent. Please call or WhatsApp ' + CONTACT.phone + '.', false);
     } finally {
+      resetTurnstile('contact');
       if (btn) { btn.disabled = false; btn.textContent = label || 'Send message'; }
     }
   }
@@ -1575,6 +2110,7 @@
   var enhanceQueued = false;
 
   function enhance() {
+    ensureTurnstileWidgets();
     var boxes = document.querySelectorAll('[data-ke-payment]');
     if (!boxes.length) return;
     var version = CONFIGURED ? (state.version + ':' + (state.settings ? 's' : '-')) : 'off';
@@ -1634,16 +2170,55 @@
   window.KEAPI = {
     configured: CONFIGURED,
     api: request,
+    customerApi: customerRequest,
     hydrate: hydrate,
     state: state,
     pageHtml: pageHtml,
     checkoutSubmit: checkoutSubmit,
+    checkoutSuccessHtml: checkoutSuccessHtml,
+    readLastOrder: readLastOrder,
+    takeTurnstileToken: takeTurnstileToken,
+    resetTurnstile: resetTurnstile,
     fetchAdmin: fetchAdmin,
     gateAdmin: gateAdmin,
     adminLogin: adminLogin,
     adminLogout: adminLogout,
     getAdminSession: readSession,
-    onAdminSession: onAdminSession
+    onAdminSession: onAdminSession,
+    getCustomerSession: readCustomerSession,
+    onCustomerSession: onCustomerSession,
+    hydrateCustomerSession: hydrateCustomerSession,
+    customerLogin: customerLogin,
+    customerRegister: customerRegister,
+    customerLogout: customerLogout,
+    customerForgotPassword: customerForgotPassword,
+    customerResendVerification: customerResendVerification,
+    customerResetPassword: customerResetPassword,
+    customerUpdateMe: customerUpdateMe,
+    customerChangePassword: customerChangePassword,
+    wishlistLoad: wishlistLoad,
+    wishlistAdd: wishlistAdd,
+    wishlistRemove: wishlistRemove,
+    addressesLoad: addressesLoad,
+    addressCreate: addressCreate,
+    addressUpdate: addressUpdate,
+    addressRemove: addressRemove,
+    validateCoupon: validateCoupon,
+    ordersLoad: ordersLoad,
+    orderGet: orderGet,
+    orderCancel: orderCancel,
+    returnsLoad: returnsLoad,
+    returnCreate: returnCreate,
+    returnGet: returnGet,
+    getCartToken: readCartToken,
+    ensureCartToken: ensureCartToken,
+    rotateCartToken: rotateCartToken,
+    cartLoad: cartLoad,
+    cartAdd: cartAdd,
+    cartUpdate: cartUpdate,
+    cartRemove: cartRemove,
+    cartClear: cartClear,
+    cartClearGuest: cartClearGuest
   };
 
   if (document.readyState === 'loading') {

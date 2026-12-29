@@ -20,62 +20,97 @@ const MIME = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8',
+  '.txt': 'text/plain; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
   '.webp': 'image/webp',
+  '.avif': 'image/avif',
+  '.gif': 'image/gif',
+  '.ico': 'image/x-icon',
   '.woff2': 'font/woff2',
-  '.ico': 'image/x-icon'
+  '.woff': 'font/woff'
 };
 
-function plain(res, status, text) {
-  res.writeHead(status, { 'Content-Type': 'text/plain' });
+function plain(res, status, text, extra) {
+  res.writeHead(status, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-cache', ...(extra || {}) });
   res.end(text);
 }
 
-function sendFile(res, file, stat) {
-  res.writeHead(200, {
+function redirect(res, location) {
+  res.writeHead(302, { Location: location, 'Cache-Control': 'no-cache' });
+  res.end();
+}
+
+function sendFile(req, res, file, stat, status = 200) {
+  const headers = {
     'Content-Type': MIME[path.extname(file).toLowerCase()] || 'application/octet-stream',
     'Content-Length': stat.size,
     'Cache-Control': 'no-cache'
-  });
+  };
+  res.writeHead(status, headers);
+  if (req.method === 'HEAD') return res.end();
   fs.createReadStream(file).pipe(res);
 }
 
+function statFile(file, cb) {
+  fs.stat(file, (err, stat) => cb(!err && stat.isFile() ? stat : null));
+}
+
+function sendStatus(req, res, status, fallbackText) {
+  const page = path.join(ROOT, '404.html');
+  statFile(page, (stat) => {
+    if (stat) return sendFile(req, res, page, stat, status);
+    plain(res, status, fallbackText);
+  });
+}
+
 const server = http.createServer((req, res) => {
+  if (req.method !== 'GET' && req.method !== 'HEAD') {
+    res.writeHead(405, { Allow: 'GET, HEAD' });
+    return res.end('Method not allowed');
+  }
+
+  let url;
+  try {
+    url = new URL(req.url, 'http://127.0.0.1');
+  } catch {
+    return plain(res, 400, 'Bad request');
+  }
   let urlPath;
   try {
-    urlPath = decodeURIComponent(new URL(req.url, 'http://127.0.0.1').pathname);
+    urlPath = decodeURIComponent(url.pathname);
   } catch {
     return plain(res, 400, 'Bad request');
   }
 
   if (urlPath === '/' || urlPath === BASE) {
-    res.writeHead(302, { Location: BASE + '/' });
-    return res.end();
+    return redirect(res, BASE + '/');
   }
   if (!urlPath.startsWith(BASE + '/')) return plain(res, 404, 'Not found');
 
-  const rel = urlPath.slice(BASE.length + 1) || 'index.html';
-  let file = path.resolve(ROOT, rel);
+  const relRaw = urlPath.slice(BASE.length + 1);
+  const rel = relRaw || 'index.html';
+  const file = path.resolve(ROOT, rel);
   if (file !== ROOT && !file.startsWith(ROOT + path.sep)) return plain(res, 403, 'Forbidden');
 
   fs.stat(file, (err, stat) => {
-    if (err || !stat.isFile()) {
-      const fallback = path.join(ROOT, 'index.html');
-      return fs.stat(fallback, (err2, stat2) => {
-        if (err2 || !stat2.isFile()) return plain(res, 404, 'Not found');
-        res.writeHead(200, {
-          'Content-Type': 'text/html; charset=utf-8',
-          'Content-Length': stat2.size,
-          'Cache-Control': 'no-cache'
-        });
-        fs.createReadStream(fallback).pipe(res);
+    if (!err && stat.isFile()) return sendFile(req, res, file, stat);
+    if (!err && stat.isDirectory()) {
+      if (!urlPath.endsWith('/')) return redirect(res, url.pathname + '/' + url.search);
+      const index = path.join(file, 'index.html');
+      return statFile(index, (indexStat) => {
+        if (indexStat) return sendFile(req, res, index, indexStat);
+        return sendStatus(req, res, 404, 'Not found');
       });
     }
-    sendFile(res, file, stat);
+
+    return sendStatus(req, res, 404, 'Not found');
   });
 });
 
@@ -89,4 +124,5 @@ server.on('error', (err) => {
 
 server.listen(PORT, '127.0.0.1', () => {
   console.log(`[dev-site] http://127.0.0.1:${PORT}${BASE}/`);
+  console.log(`[dev-site] admin: http://127.0.0.1:${PORT}${BASE}/admin/`);
 });

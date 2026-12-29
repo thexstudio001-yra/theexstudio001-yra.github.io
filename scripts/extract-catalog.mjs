@@ -30,6 +30,20 @@ function scanTemplateEnd(text, openIdx) {
   throw new Error('unterminated template literal');
 }
 
+// Find the closing quote of a single- or double-quoted string literal.
+function scanStringEnd(text, openIdx) {
+  const quote = text[openIdx];
+  for (let i = openIdx + 1; i < text.length; i++) {
+    const ch = text[i];
+    if (ch === '\\') {
+      i += 1;
+      continue;
+    }
+    if (ch === quote) return i;
+  }
+  throw new Error('unterminated string literal');
+}
+
 // Evaluate a raw JS template literal body the same way the browser would.
 function evalTemplateBody(raw) {
   if (raw.includes('${')) throw new Error('template literal contains interpolation');
@@ -149,11 +163,13 @@ function writeJson(name, data) {
 const catMarker = 'const Oy=JSON.parse(';
 const catMarkerIdx = src.indexOf(catMarker);
 if (catMarkerIdx === -1) fail('catalog marker not found in bundle');
-const catExprStart = catMarkerIdx + 'const Oy='.length;
-const catOpen = src.indexOf(BT, catExprStart);
-const catClose = scanTemplateEnd(src, catOpen);
-const catExpr = src.slice(catExprStart, catClose + 2); // JSON.parse(`...`)
-if (catExpr[catExpr.length - 1] !== ')') fail('unexpected catalog expression ending');
+const catLiteralStart = catMarkerIdx + catMarker.length;
+const catQuote = src[catLiteralStart];
+let catLiteralEnd;
+if (catQuote === BT) catLiteralEnd = scanTemplateEnd(src, catLiteralStart);
+else if (catQuote === '"' || catQuote === "'") catLiteralEnd = scanStringEnd(src, catLiteralStart);
+else fail('unexpected catalog literal delimiter: ' + JSON.stringify(catQuote));
+const catExpr = 'JSON.parse(' + src.slice(catLiteralStart, catLiteralEnd + 1) + ')';
 let rawProducts;
 try {
   rawProducts = new Function('"use strict"; return (' + catExpr + ');')();

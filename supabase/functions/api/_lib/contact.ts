@@ -4,6 +4,7 @@ import type { SupabaseClient } from 'jsr:@supabase/supabase-js@2';
 import { sendContactAdminEmail } from './email.ts';
 import { badRequest, json, notFound, translateDbError } from './http.ts';
 import { requireAdmin } from './supabase.ts';
+import { clientIp, enforceRateLimits, verifyHuman } from './abuse.ts';
 import type { ContactMessageRow } from './types.ts';
 import { isUuid, optionalEmail, optionalPhone, optionalStr, pagination, requireStr, str } from './validation.ts';
 
@@ -43,6 +44,13 @@ async function submitContact(c: Ctx): Promise<Response> {
   }
   const subject = optionalStr(body.subject, 'Subject', 200);
   const message = requireStr(body.message, 'Message', { min: 2, max: 4000 });
+
+  const ip = clientIp(c.req);
+  await enforceRateLimits(c, [
+    { bucket: 'contact_ip', key: ip, limit: 5, windowSeconds: 600 },
+    { bucket: 'contact_ip_day', key: ip, limit: 20, windowSeconds: 86400 },
+  ]);
+  await verifyHuman(c, body, 'contact');
 
   const { data, error } = await c.sb
     .from('contact_messages')

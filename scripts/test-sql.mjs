@@ -102,7 +102,7 @@ check('141 products seeded', counts.products === 141, JSON.stringify(counts));
 check('4 categories seeded', counts.categories === 4, JSON.stringify(counts));
 check('22 FAQs seeded across six sections', counts.faqs === 22, JSON.stringify(counts));
 check('2 collections seeded', counts.collections === 2, JSON.stringify(counts));
-check('starter collection membership seeded', counts.collection_products === 11, JSON.stringify(counts));
+check('starter collection membership seeded', counts.collection_products === 12, JSON.stringify(counts));
 check('3 settings documents seeded', counts.settings === 3, JSON.stringify(counts));
 
 const rls = await one(`
@@ -435,6 +435,23 @@ await expectError('payments provider constraint rejects an unknown provider', /p
 );
 
 // ---------------------------------------------------------------------------
+section('Featured and Best Collection sync (000013)');
+
+const featuredIds = ['pash-moon-light-stole', 'pash-pashmina-jali-red', 'pash-pure-pashmina-border-shawl', 'pash-soozni-work-pure-pashmina'];
+const featuredRows = await all(`select id from public.products where featured = true order by id`);
+check(
+  'exactly the four curated products are featured',
+  featuredRows.map((r) => r.id).join(',') === featuredIds.join(','),
+  JSON.stringify(featuredRows),
+);
+const bestRows = await all(`select product_id, sort_order from public.collection_products where collection_slug = 'best-collection' order by sort_order`);
+check(
+  'best-collection contains the four featured products in order',
+  bestRows.map((r) => r.product_id).join(',') === ['pash-pashmina-jali-red', 'pash-moon-light-stole', 'pash-soozni-work-pure-pashmina', 'pash-pure-pashmina-border-shawl'].join(','),
+  JSON.stringify(bestRows),
+);
+
+// ---------------------------------------------------------------------------
 section('Catalogue replacement (PUT /api/products compatibility)');
 
 const allProducts = await all(`select * from public.products order by position`);
@@ -558,8 +575,28 @@ check(
   JSON.stringify(privacy.blocks?.length),
 );
 
-const creditThumbs = await one(`select count(*)::int as n from public.image_credits where thumb_url like '/theexstudio001-yra.github.io/assets/opt/%' and sort_order between 0 and 12`);
+const creditsPage = await one(`select description, intro, blocks from public.site_pages where slug = 'credits'`);
+const creditsText = JSON.stringify(creditsPage);
+check(
+  'credits page uses production copy, not design-prototype placeholder wording',
+  /Image credits, licences and sources/.test(creditsPage.description) &&
+    /Reference images on this site show the kind of object the shop carries/.test(creditsPage.intro) &&
+    !/design prototype|will be replaced/i.test(creditsText),
+  creditsText.slice(0, 200),
+);
+
+const creditThumbs = await one(`select count(*)::int as n from public.image_credits where thumb_url like '/theexstudio001-yra.github.io/assets/img/%' and sort_order between 0 and 12`);
 check('every image credit has a mapped thumb and ordered position', creditThumbs.n === 12, JSON.stringify(creditThumbs));
+const migratedImages = await one(`
+  select
+    (select count(*)::int from public.products where image->>'src' like '%/assets/img/%' and gallery::text not like '%assets/opt/%') as products,
+    (select count(*)::int from public.image_credits where thumb_url like '%assets/opt/%') as credits
+`);
+check(
+  '46 catalogue products and 12 credits use responsive assets/img paths',
+  migratedImages.products === 46 && migratedImages.credits === 0,
+  JSON.stringify(migratedImages),
+);
 
 await db.query(`
   insert into public.site_pages (slug, title, heading) values ('test-page', 'Original', 'Heading')
@@ -804,7 +841,7 @@ const shipCounts = await one(
 check('shipping view mirrors shipments', shipCounts.v === shipCounts.s, JSON.stringify(shipCounts));
 
 // Privileges and RLS for every new table
-const newTables = ['product_images', 'product_variants', 'addresses', 'carts', 'cart_items', 'wishlists', 'refunds', 'showrooms', 'stories'];
+const newTables = ['product_images', 'product_variants', 'addresses', 'carts', 'cart_items', 'wishlists', 'refunds', 'showrooms', 'stories', 'rate_limits', 'email_verifications'];
 const privRows = await all(
   `select c.relname,
           has_table_privilege('anon', 'public.' || c.relname, 'select') as anon_sel,
@@ -844,6 +881,55 @@ check(
   fnPrivs.anon_exec === false && fnPrivs.sync_anon_exec === false && fnPrivs.svc_exec === true && fnPrivs.sync_svc_exec === true,
   JSON.stringify(fnPrivs),
 );
+
+// Abuse resistance + COD reservations (000010)
+const rl1 = (await one(`select public.hit_rate_limit('test_bucket', 'k1', 2, 600) as v`)).v;
+const rl2 = (await one(`select public.hit_rate_limit('test_bucket', 'k1', 2, 600) as v`)).v;
+const rl3 = (await one(`select public.hit_rate_limit('test_bucket', 'k1', 2, 600) as v`)).v;
+check(
+  'hit_rate_limit allows up to the limit then blocks with retry_after',
+  rl1.allowed === true && rl1.hits === 1 && rl2.allowed === true && rl2.hits === 2 && rl3.allowed === false && rl3.hits === 3 && rl3.retry_after > 0,
+  JSON.stringify({ rl1, rl2, rl3 }),
+);
+
+const codProd = await one(
+  `select * from public.products where id <> $1 and price is not null and jsonb_array_length(variants) > 0 order by id limit 1`,
+  [prod.id],
+);
+const codVariant = codProd.variants[0];
+await db.query(`insert into public.inventory (product_id, variant, stock) values ($1, $2, 2)
+  on conflict (product_id, variant) do update set stock = 2`, [codProd.id, codVariant]);
+const codCustomer = { ...baseCustomer, email: 'cod-reserve@example.com' };
+const codOrder = (await one(`select public.create_order($1::jsonb) as v`, [
+  orderPayload({ payment_method: 'cod', coupon_code: null, customer: codCustomer, items: [{ product_id: codProd.id, variant: codVariant, qty: 1 }] }),
+])).v;
+check(
+  'COD order reserves stock with an expiry and decrements inventory',
+  Boolean(codOrder.order?.stock_reserved_until) &&
+    (await one(`select stock from public.inventory where product_id = $1 and variant = $2`, [codProd.id, codVariant])).stock === 1,
+  JSON.stringify({ reserved: codOrder.order?.stock_reserved_until }),
+);
+const confirmed = (await one(`select public.set_order_status($1::uuid, 'confirmed', null) as v`, [codOrder.order.id])).v;
+check('confirming a COD order clears the stock reservation', confirmed.order?.stock_reserved_until === null && confirmed.order?.status === 'confirmed');
+
+const codOrder2 = (await one(`select public.create_order($1::jsonb) as v`, [
+  orderPayload({ payment_method: 'cod', coupon_code: null, customer: codCustomer, items: [{ product_id: codProd.id, variant: codVariant, qty: 1 }] }),
+])).v;
+await db.query(`update public.orders set stock_reserved_until = now() - interval '1 minute' where id = $1`, [codOrder2.order.id]);
+const expired = (await one(`select public.expire_stale_cod_reservations(10) as v`)).v;
+const stale = await one(`select o.status, o.payment_status, o.stock_reserved_until, p.status as pay_status from public.orders o join public.payments p on p.order_id = o.id where o.id = $1`, [codOrder2.order.id]);
+const stockBack = (await one(`select stock from public.inventory where product_id = $1 and variant = $2`, [codProd.id, codVariant])).stock;
+check(
+  'expire_stale_cod_reservations cancels the order, cancels payment and restores stock',
+  expired.expired >= 1 && stale.status === 'cancelled' && stale.pay_status === 'cancelled' && stale.stock_reserved_until === null && stockBack === 1,
+  JSON.stringify({ expired, stale, stockBack }),
+);
+
+const abusePrivs = await one(`
+  select has_function_privilege('anon', 'public.hit_rate_limit(text, text, integer, integer)', 'execute') as anon_exec,
+         has_function_privilege('service_role', 'public.hit_rate_limit(text, text, integer, integer)', 'execute') as svc_exec
+`);
+check('hit_rate_limit executes only as service_role', abusePrivs.anon_exec === false && abusePrivs.svc_exec === true, JSON.stringify(abusePrivs));
 
 // ---------------------------------------------------------------------------
 console.log('\n' + '-'.repeat(60));

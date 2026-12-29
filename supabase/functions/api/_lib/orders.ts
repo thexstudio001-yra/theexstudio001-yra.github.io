@@ -21,12 +21,16 @@ import {
   fetchOrder,
   fetchShipment,
   getPaymentMethods,
+  getShippingSettings,
   instructionsFor,
+  isOrderOwner,
+  maskedOrder,
   orderDetail,
   publicOrder,
   publicPayment,
   type PaymentInstructions,
 } from './order-common.ts';
+import { clientIp, enforceRateLimits, verifyHuman } from './abuse.ts';
 import {
   isOnlinePaymentMethod,
   startRazorpayPayment,
@@ -162,6 +166,18 @@ async function checkout(c: Ctx): Promise<Response> {
   const paymentMethod = PAYMENT_METHOD_ALIASES[rawPaymentMethod] ?? rawPaymentMethod;
   const couponCode = str(body.coupon_code ?? body.couponCode ?? body.coupon).toUpperCase();
 
+  const ip = clientIp(c.req);
+  const emailKey = customer.email.trim().toLowerCase();
+  const phoneKey = digits(customer.phone).slice(-10);
+  const checkoutRules = [
+    { bucket: 'checkout_ip', key: ip, limit: 8, windowSeconds: 600 },
+    { bucket: 'checkout_ip_day', key: ip, limit: 30, windowSeconds: 86400 },
+  ];
+  if (emailKey) checkoutRules.push({ bucket: 'checkout_email_hour', key: emailKey, limit: 5, windowSeconds: 3600 });
+  if (phoneKey) checkoutRules.push({ bucket: 'checkout_phone_hour', key: phoneKey, limit: 5, windowSeconds: 3600 });
+  await enforceRateLimits(c, checkoutRules);
+  await verifyHuman(c, body, 'checkout');
+
   const cfg = await getPaymentMethods(c.sb);
   if (!['cod', 'upi', 'card', 'razorpay', 'bank_transfer'].includes(paymentMethod)) {
     throw badRequest(
@@ -240,7 +256,7 @@ async function checkout(c: Ctx): Promise<Response> {
     payment = paidPay as PaymentRow;
     const { data: paidOrder, error: orderError } = await c.sb
       .from('orders')
-      .update({ payment_status: 'paid', status: order.status === 'placed' ? 'confirmed' : order.status })
+      .update({ payment_status: 'paid', status: order.status === 'placed' ? 'confirmed' : order.status, stock_reserved_until: null })
       .eq('id', order.id)
       .select('*')
       .single();
@@ -267,7 +283,8 @@ async function checkout(c: Ctx): Promise<Response> {
       };
     }
   } else {
-    instructions = instructionsFor(paymentMethod, cfg, order);
+    const codHours = paymentMethod === 'cod' ? (await getShippingSettings(c.sb)).cod_reserve_hours : 24;
+    instructions = instructionsFor(paymentMethod, cfg, order, codHours);
   }
 
   await sendOrderPlacedEmail(c.sb, order, orderItems, instructions.html);
@@ -311,6 +328,14 @@ async function lookupOrder(c: Ctx): Promise<Response> {
   if (!orderNo || (!email && !phone)) {
     throw badRequest('Order number and email or phone are required.', 'validation_error');
   }
+
+  const ip = clientIp(c.req);
+  await enforceRateLimits(c, [
+    { bucket: 'lookup_ip', key: ip, limit: 10, windowSeconds: 600 },
+    { bucket: 'lookup_ip_day', key: ip, limit: 40, windowSeconds: 86400 },
+  ]);
+  await verifyHuman(c, body, 'order_lookup');
+
   const { data, error } = await c.sb.from('orders').select('*').eq('order_no', orderNo).maybeSingle();
   if (error) throw translateDbError(error);
   const order = data as OrderRow | null;
@@ -319,7 +344,8 @@ async function lookupOrder(c: Ctx): Promise<Response> {
   if (!order || (!emailOk && !phoneOk)) {
     throw notFound('No order found with that number and contact details.');
   }
-  return json(await orderDetail(c.sb, order, { admin: false }), 200, c.req);
+  // Guest tracking never reveals the full address, contact details or notes.
+  return json(await orderDetail(c.sb, order, { admin: false, mask: true }), 200, c.req);
 }
 
 // ---------------------------------------------------------------------------
@@ -374,9 +400,17 @@ async function listOrders(c: Ctx): Promise<Response> {
 // ---------------------------------------------------------------------------
 async function getOrder(c: Ctx): Promise<Response> {
   const auth = await c.auth();
+  if (!auth.isAdmin) {
+    const ip = clientIp(c.req);
+    await enforceRateLimits(c, [
+      { bucket: 'order_get_ip', key: ip, limit: 30, windowSeconds: 600 },
+      { bucket: 'order_get_ip_day', key: ip, limit: 100, windowSeconds: 86400 },
+    ]);
+  }
   const order = await fetchOrder(c.sb, c.params.id);
   assertCanViewOrder(order, auth, c.url.searchParams.get('email'));
-  return json(await orderDetail(c.sb, order, { admin: auth.isAdmin }), 200, c.req);
+  const owned = isOrderOwner(order, auth);
+  return json(await orderDetail(c.sb, order, { admin: auth.isAdmin, mask: !auth.isAdmin && !owned }), 200, c.req);
 }
 
 // ---------------------------------------------------------------------------
@@ -435,11 +469,20 @@ async function setOrderStatusRoute(c: Ctx): Promise<Response> {
 // ---------------------------------------------------------------------------
 async function cancelOrder(c: Ctx): Promise<Response> {
   const auth = await c.auth();
+  if (!auth.isAdmin) {
+    const ip = clientIp(c.req);
+    await enforceRateLimits(c, [
+      { bucket: 'order_cancel_ip', key: ip, limit: 20, windowSeconds: 600 },
+      { bucket: 'order_cancel_ip_day', key: ip, limit: 50, windowSeconds: 86400 },
+    ]);
+  }
   const body = await c.body();
   const order = await fetchOrder(c.sb, c.params.id);
   assertCanViewOrder(order, auth, str(body.email ?? c.url.searchParams.get('email')));
+  const owned = isOrderOwner(order, auth);
+  const customerView = (row: OrderRow) => (auth.isAdmin ? row : owned ? publicOrder(row) : maskedOrder(row));
   if (order.status === 'cancelled') {
-    return json({ ok: true, changed: false, order: auth.isAdmin ? order : publicOrder(order) }, 200, c.req);
+    return json({ ok: true, changed: false, order: customerView(order) }, 200, c.req);
   }
   if (['shipped', 'delivered', 'returned'].includes(order.status)) {
     throw conflict('This order has already shipped. Please request a return instead.', 'invalid_transition');
@@ -458,7 +501,7 @@ async function cancelOrder(c: Ctx): Promise<Response> {
   const fresh = result.order ?? order;
   if (result.changed) await sendOrderStatusEmail(c.sb, fresh, null);
   return json(
-    { ok: true, changed: result.changed === true, order: auth.isAdmin ? fresh : publicOrder(fresh) },
+    { ok: true, changed: result.changed === true, order: customerView(fresh) },
     200,
     c.req,
   );

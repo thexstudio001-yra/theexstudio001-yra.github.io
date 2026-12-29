@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+Disallow: /theexstudio001-yra.github.io/admin/
+Disallow: /theexstudio001-yra.github.io/wishlist/
+Disallow: /theexstudio001-yra.github.io/checkout/
+Disallow: /theexstudio001-yra.github.io/verify-email/
+Disallow: /theexstudio001-yra.github.io/reset-password/
+Disallow: /theexstudio001-yra.github.io/login/
+Disallow: /theexstudio001-yra.github.io/register/
+Disallow: /theexstudio001-yra.github.io/forgot-password/
+Disallow: /theexstudio001-yra.github.io/account/
+Disallow: /theexstudio001-yra.github.io/orders/
+
+Sitemap: https://thexstudio001-yra.github.io/theexstudio001-yra.github.io/sitemap.xml
