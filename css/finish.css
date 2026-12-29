@@ -2608,3 +2608,36 @@ html.js .hero-plate.reveal {
 html.js main .hero-plate.is-visible {
   opacity: 1 !important;
 }
+/* ---------- 22. hero: shawls only, white bg -> site cream ---------- */
+html.js .hero-stack,
+.hero-stack {
+  background: #fbf8f5 !important;
+  background-color: #fbf8f5 !important;
+}
+html.js .hero-stack-card,
+.hero-plate .hero-stack .hero-stack-card,
+.hero--editorial .hero-plate .hero-stack .hero-stack-card {
+  background: #fbf8f5 !important;
+  mix-blend-mode: multiply !important;
+  padding: 10px !important;
+}
+/* 6 shawls only: 10s / 6 ≈ 1.67s stagger */
+html.js .hero-plate .hero-stack .hero-stack-card:nth-child(1),
+.hero-plate .hero-stack .hero-stack-card:nth-child(1) { animation-delay: 0s !important; }
+html.js .hero-plate .hero-stack .hero-stack-card:nth-child(2),
+.hero-plate .hero-stack .hero-stack-card:nth-child(2) { animation-delay: -1.67s !important; }
+html.js .hero-plate .hero-stack .hero-stack-card:nth-child(3),
+.hero-plate .hero-stack .hero-stack-card:nth-child(3) { animation-delay: -3.34s !important; }
+html.js .hero-plate .hero-stack .hero-stack-card:nth-child(4),
+.hero-plate .hero-stack .hero-stack-card:nth-child(4) { animation-delay: -5.01s !important; }
+html.js .hero-plate .hero-stack .hero-stack-card:nth-child(5),
+.hero-plate .hero-stack .hero-stack-card:nth-child(5) { animation-delay: -6.68s !important; }
+html.js .hero-plate .hero-stack .hero-stack-card:nth-child(6),
+.hero-plate .hero-stack .hero-stack-card:nth-child(6) { animation-delay: -8.35s !important; }
+html.js .hero-plate .hero-stack .hero-stack-card:nth-child(7),
+.hero-plate .hero-stack .hero-stack-card:nth-child(7) { display: none !important; }
+/* circle ring stays site colors */
+html.js .hero-stack,
+.hero-stack {
+  box-shadow: 0 20px 50px rgba(94, 58, 77, 0.16), 0 0 0 10px #f4e1d2, 0 0 0 12px rgba(199, 116, 134, 0.5) !important;
+}
