@@ -2211,12 +2211,12 @@ html.js main .category-card:not(.is-visible) .category-media img {
   animation: hero-fast-swipe 2.8s linear infinite !important;
 }
 .hero-stack-card:nth-child(1) { animation-delay: 0s !important; z-index: 7; }
-.hero-stack-card:nth-child(2) { animation-delay: -2.4s !important; z-index: 6; }
-.hero-stack-card:nth-child(3) { animation-delay: -2s !important; z-index: 5; }
-.hero-stack-card:nth-child(4) { animation-delay: -1.6s !important; z-index: 4; }
-.hero-stack-card:nth-child(5) { animation-delay: -1.2s !important; z-index: 3; }
-.hero-stack-card:nth-child(6) { animation-delay: -0.8s !important; z-index: 2; }
-.hero-stack-card:nth-child(7) { animation-delay: -0.4s !important; z-index: 1; }
+.hero-stack-card:nth-child(2) { animation-delay: -0.4s !important; z-index: 6; }
+.hero-stack-card:nth-child(3) { animation-delay: -0.8s !important; z-index: 5; }
+.hero-stack-card:nth-child(4) { animation-delay: -1.2s !important; z-index: 4; }
+.hero-stack-card:nth-child(5) { animation-delay: -1.6s !important; z-index: 3; }
+.hero-stack-card:nth-child(6) { animation-delay: -2s !important; z-index: 2; }
+.hero-stack-card:nth-child(7) { animation-delay: -2.4s !important; z-index: 1; }
 
 @keyframes hero-fast-swipe {
   0% {
@@ -2245,10 +2245,7 @@ html.js main .category-card:not(.is-visible) .category-media img {
   }
 }
 
-/* hide old full-swipe override on stacked cards */
-.hero-stack-card {
-  animation-name: hero-fast-swipe !important;
-}
+
 
 @media (max-width: 640px) {
   .hero-stack {
@@ -2267,3 +2264,15 @@ html.js main .category-card:not(.is-visible) .category-media img {
     opacity: 1 !important;
   }
 }
+/* hard override: correct stagger for all 7 */
+.hero-plate .hero-stack .hero-stack-card,
+.hero--editorial .hero-plate .hero-stack .hero-stack-card {
+  animation: hero-fast-swipe 2.8s linear infinite !important;
+}
+.hero-plate .hero-stack .hero-stack-card:nth-child(1) { animation-delay: 0s !important; }
+.hero-plate .hero-stack .hero-stack-card:nth-child(2) { animation-delay: -0.4s !important; }
+.hero-plate .hero-stack .hero-stack-card:nth-child(3) { animation-delay: -0.8s !important; }
+.hero-plate .hero-stack .hero-stack-card:nth-child(4) { animation-delay: -1.2s !important; }
+.hero-plate .hero-stack .hero-stack-card:nth-child(5) { animation-delay: -1.6s !important; }
+.hero-plate .hero-stack .hero-stack-card:nth-child(6) { animation-delay: -2s !important; }
+.hero-plate .hero-stack .hero-stack-card:nth-child(7) { animation-delay: -2.4s !important; }
