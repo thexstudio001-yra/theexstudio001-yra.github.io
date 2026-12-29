@@ -2729,3 +2729,237 @@ html.js img {
 html.js .hero-stack-card {
   transition: none !important;
 }
+
+/* ---------- 26. pre-open intro polish (protect from force-visible) ---------- */
+html.js img.ke-intro-shawl {
+  opacity: 0;
+  transform: translate(-40vw, 30vh) rotate(-28deg) scale(0.55);
+  transition: none !important;
+  animation: shawl-fly 4.2s cubic-bezier(0.4, 0, 0.2, 1) forwards !important;
+  visibility: visible !important;
+}
+html.js .ke-intro,
+html.js .ke-intro * {
+  transform-origin: center center;
+}
+/* shawl as side accent - not over the title */
+html.js .ke-intro-shawl,
+.ke-intro-shawl {
+  position: absolute;
+  right: max(4vw, 24px);
+  top: 50%;
+  left: auto;
+  width: min(28vw, 220px);
+  height: auto;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 14px;
+  z-index: 3;
+  box-shadow: 0 30px 80px -30px rgba(94, 58, 77, 0.55), 0 0 0 1px rgba(199, 116, 134, 0.25);
+  animation: shawl-side 4.2s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+  pointer-events: none;
+  mix-blend-mode: normal;
+  background: #fbf8f5;
+}
+@keyframes shawl-side {
+  0% {
+    opacity: 0;
+    transform: translate(40vw, -40%) rotate(18deg) scale(0.7);
+  }
+  22% {
+    opacity: 1;
+    transform: translate(0, -50%) rotate(-4deg) scale(1);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(0, -50%) rotate(2deg) scale(1.02);
+  }
+  88% {
+    opacity: 0.5;
+    transform: translate(18vw, -60%) rotate(12deg) scale(0.9);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(50vw, -80%) rotate(28deg) scale(0.75);
+  }
+}
+/* second shawl peek from left */
+.ke-intro-shawl-2 {
+  position: absolute;
+  left: max(5vw, 28px);
+  top: 50%;
+  width: min(22vw, 170px);
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 12px;
+  z-index: 2;
+  opacity: 0;
+  box-shadow: 0 24px 60px -28px rgba(94, 58, 77, 0.5);
+  transform: translate(-30vw, -40%) rotate(-16deg) scale(0.75);
+  animation: shawl-side-l 4.2s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+  pointer-events: none;
+  background: #fbf8f5;
+}
+@keyframes shawl-side-l {
+  0% {
+    opacity: 0;
+    transform: translate(-30vw, -40%) rotate(-16deg) scale(0.75);
+  }
+  28% {
+    opacity: 1;
+    transform: translate(0, -50%) rotate(5deg) scale(1);
+  }
+  72% {
+    opacity: 1;
+    transform: translate(0, -50%) rotate(1deg) scale(1.01);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-40vw, -70%) rotate(-24deg) scale(0.8);
+  }
+}
+/* center logo monogram */
+.ke-intro-mark {
+  position: absolute;
+  top: 18%;
+  left: 50%;
+  width: min(18vw, 88px);
+  height: min(18vw, 88px);
+  transform: translate(-50%, -12px) scale(0.7);
+  opacity: 0;
+  z-index: 5;
+  filter: drop-shadow(0 12px 28px rgba(94, 58, 77, 0.28));
+  animation: mark-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+  pointer-events: none;
+}
+@keyframes mark-in {
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+/* copy sits lower so shawls don't cover it */
+.ke-intro-copy {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+  padding: 24px;
+  padding-top: clamp(72px, 14vh, 120px);
+  max-width: min(88vw, 640px);
+  color: #5e3a4d;
+}
+/* soft radial glow behind copy */
+.ke-intro::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(90vw, 720px);
+  height: min(70vh, 480px);
+  transform: translate(-50%, -46%);
+  background: radial-gradient(ellipse at center, rgba(251, 248, 245, 0.95) 0%, rgba(251, 248, 245, 0.55) 45%, transparent 72%);
+  z-index: 1;
+  pointer-events: none;
+  animation: glow-breathe 4.2s ease-in-out infinite;
+}
+@keyframes glow-breathe {
+  0%, 100% { opacity: 0.85; transform: translate(-50%, -46%) scale(1); }
+  50% { opacity: 1; transform: translate(-50%, -46%) scale(1.04); }
+}
+/* progress hairline under place */
+.ke-intro-progress {
+  position: absolute;
+  left: 50%;
+  bottom: 48px;
+  transform: translateX(-50%);
+  width: min(42vw, 180px);
+  height: 2px;
+  background: rgba(94, 58, 77, 0.12);
+  border-radius: 999px;
+  overflow: hidden;
+  z-index: 6;
+  opacity: 0;
+  animation: copy-in 0.5s ease 1.5s forwards;
+}
+.ke-intro-progress span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #c77486, #a7b0d6, #f4e1d2);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: progress-fill 4.2s linear 0.1s forwards;
+}
+@keyframes progress-fill {
+  to { transform: scaleX(1); }
+}
+/* smoother exit */
+.ke-intro--out {
+  animation: ke-intro-out 0.9s cubic-bezier(0.4, 0, 0.2, 1) forwards !important;
+  pointer-events: none;
+}
+/* mobile: stack shawls smaller, keep clear of title */
+@media (max-width: 720px) {
+  .ke-intro-shawl {
+    width: min(34vw, 130px);
+    right: 2vw;
+    opacity: 0.95;
+  }
+  .ke-intro-shawl-2 {
+    width: min(28vw, 110px);
+    left: 2vw;
+  }
+  .ke-intro-mark {
+    top: 12%;
+    width: 64px;
+    height: 64px;
+  }
+  .ke-intro-copy {
+    padding-top: clamp(64px, 12vh, 96px);
+  }
+  .ke-intro-title {
+    font-size: clamp(32px, 9vw, 48px);
+  }
+}
+/* reduced motion: still show brief static intro, no fly */
+@media (prefers-reduced-motion: reduce) {
+  html.js .ke-intro-shawl,
+  .ke-intro-shawl,
+  .ke-intro-shawl-2,
+  .ke-intro-mark,
+  .ke-intro-progress,
+  .ke-intro-progress span,
+  .ke-intro::before {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .ke-intro-shawl {
+    top: 50%;
+    transform: translateY(-50%) !important;
+    right: 6vw;
+  }
+  .ke-intro-shawl-2 {
+    top: 50%;
+    left: 6vw;
+    transform: translateY(-50%) !important;
+  }
+  .ke-intro-mark {
+    transform: translate(-50%, 0) !important;
+  }
+}
+/* protect all intro images from section 25 force-visible */
+html.js .ke-intro img {
+  transition: none !important;
+}
+html.js img.ke-intro-mark {
+  visibility: visible !important;
+}
+html.js img.ke-intro-shawl-2 {
+  opacity: 0;
+  visibility: visible !important;
+  transform: translate(-30vw, -40%) rotate(-16deg) scale(0.75);
+  animation: shawl-side-l 4.2s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards !important;
+}
