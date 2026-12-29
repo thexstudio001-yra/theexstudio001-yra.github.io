@@ -3149,3 +3149,72 @@ html.js .ke-intro-shawl,
     opacity: 0 !important;
   }
 }
+
+/* ---------- 30. shawl soars high in the air ---------- */
+html.js .ke-intro-shawl,
+.ke-intro-shawl {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  right: auto;
+  width: min(40vw, 260px);
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 14px;
+  opacity: 0;
+  z-index: 4;
+  background: transparent;
+  box-shadow: 0 40px 90px -30px rgba(94, 58, 77, 0.55);
+  transform: translate(-50%, -50%);
+  animation: shawl-soar 4.2s cubic-bezier(0.45, 0.05, 0.35, 1) forwards !important;
+  pointer-events: none;
+  mix-blend-mode: normal;
+  will-change: transform, opacity;
+}
+@keyframes shawl-soar {
+  0% {
+    opacity: 0;
+    transform: translate(calc(-50% - 55vw), calc(-50% + 40vh)) rotate(-35deg) scale(0.45);
+  }
+  12% {
+    opacity: 1;
+    transform: translate(calc(-50% - 30vw), calc(-50% + 18vh)) rotate(-22deg) scale(0.7);
+  }
+  30% {
+    opacity: 1;
+    transform: translate(calc(-50% - 8vw), calc(-50% - 8vh)) rotate(-6deg) scale(1.05);
+  }
+  48% {
+    opacity: 1;
+    transform: translate(calc(-50% + 6vw), calc(-50% - 28vh)) rotate(10deg) scale(1.15);
+  }
+  68% {
+    opacity: 1;
+    transform: translate(calc(-50% + 28vw), calc(-50% - 48vh)) rotate(28deg) scale(0.95);
+  }
+  86% {
+    opacity: 0.7;
+    transform: translate(calc(-50% + 55vw), calc(-50% - 68vh)) rotate(48deg) scale(0.65);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + 95vw), calc(-50% - 95vh)) rotate(70deg) scale(0.35);
+  }
+}
+/* kill any freeze outside reduced-motion */
+html.js .ke-intro-shawl,
+.ke-intro-shawl {
+  transition: none !important;
+  visibility: visible !important;
+}
+/* reduced motion: brief static mid pose */
+@media (prefers-reduced-motion: reduce) {
+  html.js .ke-intro-shawl,
+  .ke-intro-shawl {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: translate(-50%, -50%) rotate(-8deg) !important;
+  }
+}
