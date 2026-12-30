@@ -3419,6 +3419,7 @@ html.js .ke-intro img.ke-intro-shawl,
   color: transparent !important;
   -webkit-text-fill-color: transparent !important;
   background: url("/theexstudio001-yra.github.io/assets/opt/ke-logo-mark.png") no-repeat left center / contain !important;
+  filter: invert(0.92) sepia(0.2) saturate(0.8) brightness(1.05) !important;
   background-clip: border-box !important;
   -webkit-background-clip: border-box !important;
   animation: none !important;
@@ -3507,4 +3508,35 @@ img.ke-intro-shawl {
     -webkit-animation: shawl-soar 4.2s cubic-bezier(0.45, 0.05, 0.35, 1) forwards !important;
     opacity: 1;
   }
+}
+
+/* ---------- 37. mega Kashmir always visible (belt-and-suspenders) ---------- */
+.footer-mega,
+a.footer-mega {
+  display: block !important;
+  height: auto !important;
+  min-height: 0.7em !important;
+  max-height: none !important;
+  overflow: visible !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  color: #f4e1d2 !important;
+  -webkit-text-fill-color: #f4e1d2 !important;
+  -webkit-text-stroke: 0 !important;
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  font-weight: 800 !important;
+  font-size: clamp(72px, 18vw, 220px) !important;
+  line-height: 0.95 !important;
+  text-align: center !important;
+  text-transform: capitalize !important;
+  white-space: nowrap !important;
+  margin: clamp(24px, 4vw, 48px) auto clamp(16px, 2vw, 24px) !important;
+  padding: 0 !important;
+  position: relative !important;
+  z-index: 2 !important;
+  transform: none !important;
+  animation: none !important;
+  text-decoration: none !important;
 }
