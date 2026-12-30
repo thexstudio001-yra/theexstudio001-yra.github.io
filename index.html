@@ -35,7 +35,7 @@
     var plate = document.querySelector('.hero--editorial .hero-plate');
     if (!plate || plate.querySelector('.hero-fan')) return false;
     var orig = plate.querySelector('img');
-    if (orig) orig.classList.add('ke-hero-orig');
+    if (orig) { orig.classList.add('ke-hero-orig'); orig.style.setProperty('display','none','important'); }
     var fan = document.createElement('div');
     fan.className = 'hero-fan';
     fan.setAttribute('aria-hidden', 'true');
@@ -48,7 +48,7 @@
       im.draggable = false;
       fan.appendChild(im);
     });
-    plate.appendChild(fan);
+    Array.prototype.forEach.call(plate.querySelectorAll('img'), function (im) { if (!im.classList.contains('hero-fan-card')) im.style.setProperty('display','none','important'); }); plate.appendChild(fan);
     return true;
   }
   if (mount()) return;
@@ -403,7 +403,7 @@
     '/assets/opt/soozni-work-pure-pashmina-1.jpeg'
   ];
   var orig = plate.querySelector(':scope > img');
-  if (orig) orig.classList.add('ke-hero-orig');
+  if (orig) { orig.classList.add('ke-hero-orig'); orig.style.setProperty('display','none','important'); }
   var fan = document.createElement('div');
   fan.className = 'hero-fan';
   fan.setAttribute('aria-hidden', 'true');
@@ -416,7 +416,7 @@
     im.draggable = false;
     fan.appendChild(im);
   });
-  plate.appendChild(fan);
+  Array.prototype.forEach.call(plate.querySelectorAll('img'), function (im) { if (!im.classList.contains('hero-fan-card')) im.style.setProperty('display','none','important'); }); plate.appendChild(fan);
 })();
 </script>
 </body>
