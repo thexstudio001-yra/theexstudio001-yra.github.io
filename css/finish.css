@@ -4194,3 +4194,78 @@ a.footer-mega {
 @media (prefers-reduced-motion: reduce) {
   .ke-intro.ke-intro--card { display: none !important; }
 }
+
+/* ---------- 46. hero only: spread-cards fan animation ---------- */
+.hero--editorial .hero-plate {
+  overflow: visible !important;
+}
+.hero--editorial .hero-plate > img.ke-hero-orig {
+  opacity: 0 !important;
+  animation: none !important;
+  pointer-events: none;
+}
+.hero-fan {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 2;
+}
+.hero-fan-card {
+  position: absolute;
+  width: clamp(68px, 17vw, 118px);
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 14px;
+  border: 3px solid #fff;
+  background: #f4e1d2;
+  box-shadow: 0 16px 36px -16px rgba(94, 58, 77, 0.45), 0 2px 8px rgba(94, 58, 77, 0.12);
+  transform-origin: center 165%;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: hero-fan-spread 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero-fan-card:nth-child(1) { --fr: -42deg; --fy: 6%; --fd: 0.05s; z-index: 1; }
+.hero-fan-card:nth-child(2) { --fr: -28deg; --fy: 2%; --fd: 0.1s; z-index: 2; }
+.hero-fan-card:nth-child(3) { --fr: -14deg; --fy: 0%; --fd: 0.15s; z-index: 3; }
+.hero-fan-card:nth-child(4) { --fr: 0deg; --fy: -2%; --fd: 0.2s; z-index: 7; }
+.hero-fan-card:nth-child(5) { --fr: 14deg; --fy: 0%; --fd: 0.15s; z-index: 5; }
+.hero-fan-card:nth-child(6) { --fr: 28deg; --fy: 2%; --fd: 0.1s; z-index: 4; }
+.hero-fan-card:nth-child(7) { --fr: 42deg; --fy: 6%; --fd: 0.05s; z-index: 2; }
+@keyframes hero-fan-spread {
+  0% {
+    opacity: 0;
+    transform: rotate(0deg) translateY(28%) scale(0.72);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(var(--fr, 0deg)) translateY(var(--fy, 0)) scale(1);
+  }
+}
+/* gentle idle sway after spread */
+.hero-fan-card {
+  animation:
+    hero-fan-spread 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--fd, 0s) forwards,
+    hero-fan-sway 4.5s ease-in-out calc(var(--fd, 0s) + 0.7s) infinite alternate;
+}
+@keyframes hero-fan-sway {
+  from { transform: rotate(var(--fr, 0deg)) translateY(var(--fy, 0)); }
+  to { transform: rotate(calc(var(--fr, 0deg) * 0.55)) translateY(calc(var(--fy, 0) + 2%)); }
+}
+@media (max-width: 640px) {
+  .hero-fan-card {
+    width: clamp(56px, 16vw, 88px);
+    border-radius: 10px;
+    border-width: 2px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-fan-card {
+    animation: hero-fan-spread 0.01s linear forwards !important;
+    opacity: 1;
+  }
+  .hero-fan-card:nth-child(n+2) { opacity: 0 !important; }
+}
