@@ -4078,8 +4078,7 @@ a.footer-mega {
   letter-spacing: 0.38em !important;
   text-transform: uppercase !important;
   color: #c77486 !important;
-  opacity: 0;
-  animation: ke-card-up 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.04s forwards !important;
+  animation: ke-card-up 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both !important;
 }
 .ke-intro-product-wrap {
   width: min(58vw, 180px);
@@ -4117,8 +4116,7 @@ a.footer-mega {
   letter-spacing: 0.16em !important;
   text-transform: uppercase !important;
   color: #5e3a4d !important;
-  opacity: 0;
-  animation: ke-card-up 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards !important;
+  animation: ke-card-up 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both !important;
 }
 .ke-intro-check {
   width: 52px;
@@ -4141,8 +4139,7 @@ a.footer-mega {
   line-height: 1.15 !important;
   letter-spacing: -0.01em !important;
   color: #5e3a4d !important;
-  opacity: 0;
-  animation: ke-card-up 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards !important;
+  animation: ke-card-up 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both !important;
 }
 .ke-intro-title em { color: #c77486 !important; }
 .ke-intro-sub {
@@ -4152,8 +4149,7 @@ a.footer-mega {
   letter-spacing: 0.14em !important;
   text-transform: uppercase !important;
   color: #8a6a78 !important;
-  opacity: 0;
-  animation: ke-card-up 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.24s forwards !important;
+  animation: ke-card-up 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both !important;
 }
 
 .ke-intro--card .ke-intro-skip {
@@ -4172,8 +4168,7 @@ a.footer-mega {
   padding: 10px 22px !important;
   border-radius: 999px !important;
   cursor: pointer !important;
-  opacity: 0;
-  animation: ke-card-up 0.4s ease 0.28s forwards !important;
+  animation: ke-card-up 0.4s ease 0.28s both !important;
   backdrop-filter: blur(6px) !important;
 }
 .ke-intro--card .ke-intro-skip:hover {
