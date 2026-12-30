@@ -4197,8 +4197,7 @@ a.footer-mega {
 
 /* ---------- 46. hero only: spread-cards fan animation ---------- */
 .hero--editorial .hero-plate { overflow: visible !important; }
-.hero--editorial .hero-plate > img.ke-hero-orig,
-.hero--editorial .hero-plate > img:not(.hero-fan-card) { display: none !important; }
+.hero--editorial .hero-plate img:not(.hero-fan-card) { display: none !important; }
 .hero-fan {
   position: absolute;
   inset: 0;
