@@ -373,5 +373,19 @@
   });
 })();
 </script>
+<script>
+setTimeout(function(){
+  var r=[];
+  ['ke-intro-kicker','ke-intro-name','ke-intro-title','ke-intro-sub','ke-intro-card'].forEach(function(c){
+    var el=document.querySelector('.'+c);
+    if(!el){r.push(c+':MISSING');return;}
+    var cs=getComputedStyle(el);
+    r.push(c+':op='+cs.opacity+',col='+cs.color+',disp='+cs.display+',vis='+cs.visibility+',h='+el.offsetHeight+',z='+cs.zIndex+',anim='+cs.animationName);
+  });
+  var intro=document.getElementById('ke-intro');
+  if(intro){var ics=getComputedStyle(intro);r.push('intro:op='+ics.opacity+',disp='+ics.display+',z='+ics.zIndex+',pos='+ics.position);}
+  document.title='DBG|'+r.join(';');
+},800);
+</script>
 </body>
 </html>
