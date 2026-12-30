@@ -48,7 +48,7 @@
       im.draggable = false;
       fan.appendChild(im);
     });
-    Array.prototype.forEach.call(plate.querySelectorAll('img'), function (im) { if (!im.classList.contains('hero-fan-card')) im.style.setProperty('display','none','important'); }); plate.appendChild(fan);
+    Array.prototype.slice.call(plate.querySelectorAll('img')).forEach(function (im) { if (!im.classList.contains('hero-fan-card') && im.parentNode) im.parentNode.removeChild(im); }); plate.appendChild(fan);
     return true;
   }
   if (mount()) return;
@@ -416,7 +416,7 @@
     im.draggable = false;
     fan.appendChild(im);
   });
-  Array.prototype.forEach.call(plate.querySelectorAll('img'), function (im) { if (!im.classList.contains('hero-fan-card')) im.style.setProperty('display','none','important'); }); plate.appendChild(fan);
+  Array.prototype.slice.call(plate.querySelectorAll('img')).forEach(function (im) { if (!im.classList.contains('hero-fan-card') && im.parentNode) im.parentNode.removeChild(im); }); plate.appendChild(fan);
 })();
 </script>
 </body>
