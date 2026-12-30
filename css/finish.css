@@ -3988,7 +3988,6 @@ a.footer-mega {
 /* ---------- 45. card intro (order-success style) fast 0.4s ---------- */
 .ke-intro.ke-intro--card {
   background: #f3efe9 !important;
-  animation: ke-card-bg 0.4s ease forwards !important;
   cursor: pointer;
   display: flex !important;
   align-items: center !important;
@@ -3998,10 +3997,6 @@ a.footer-mega {
   margin: 0 !important;
   padding: 0 !important;
   overflow: hidden !important;
-}
-@keyframes ke-card-bg {
-  from { background: #ebe6df; }
-  to { background: #f3efe9; }
 }
 .ke-intro--card .ke-intro-silk,
 .ke-intro--card .ke-intro-petal,
@@ -4015,16 +4010,16 @@ a.footer-mega {
   left: 50% !important;
   top: 50% !important;
   transform: translate(-50%, -52%) !important;
-  font-family: var(--display, "Playfair Display", serif) !important;
+  font-family: "Playfair Display", Georgia, serif !important;
   font-size: clamp(64px, 18vw, 220px) !important;
   font-weight: 600 !important;
   letter-spacing: 0.04em !important;
-  color: rgba(94, 58, 77, 0.07) !important;
+  color: rgba(94, 58, 77, 0.08) !important;
   white-space: nowrap !important;
   pointer-events: none !important;
   z-index: 1 !important;
   opacity: 1 !important;
-  animation: ke-card-fade 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.02s both !important;
+  animation: none !important;
 }
 .ke-intro-deco {
   position: absolute !important;
@@ -4034,19 +4029,17 @@ a.footer-mega {
   pointer-events: none !important;
   z-index: 1 !important;
   opacity: 1 !important;
-  filter: blur(1px) !important;
+  animation: none !important;
 }
 .ke-intro-deco--tl {
   left: -3% !important;
   top: -4% !important;
   background: radial-gradient(circle at 40% 40%, rgba(163, 18, 42, 0.35), rgba(163, 18, 42, 0) 70%) !important;
-  animation: ke-card-fade 0.4s ease 0.06s both !important;
 }
 .ke-intro-deco--br {
   right: -4% !important;
   bottom: -5% !important;
   background: radial-gradient(circle at 60% 60%, rgba(199, 116, 134, 0.32), rgba(199, 116, 134, 0) 70%) !important;
-  animation: ke-card-fade 0.4s ease 0.1s both !important;
 }
 
 .ke-intro-card {
@@ -4070,27 +4063,29 @@ a.footer-mega {
   from { opacity: 0; transform: translateY(22px) scale(0.94); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
-@keyframes ke-card-fade {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
 
-/* text: always opacity 1 (beat section 15), animate transform only */
+/* ALL text: always fully visible, no animation */
 .ke-intro-kicker,
 .ke-intro-name,
 .ke-intro-title,
 .ke-intro-sub,
-.ke-intro--card .ke-intro-skip {
+.ke-intro--card .ke-intro-skip,
+.ke-intro--card .ke-intro-kicker,
+.ke-intro--card .ke-intro-name,
+.ke-intro--card .ke-intro-title,
+.ke-intro--card .ke-intro-sub {
   opacity: 1 !important;
+  animation: none !important;
+  transform: none !important;
+  visibility: visible !important;
 }
 .ke-intro-kicker {
   margin: 0 0 14px !important;
-  font-family: var(--body, Outfit, sans-serif) !important;
+  font-family: "Outfit", "Segoe UI", system-ui, sans-serif !important;
   font-size: 11px !important;
   letter-spacing: 0.38em !important;
   text-transform: uppercase !important;
   color: #c77486 !important;
-  animation: ke-card-up 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both !important;
 }
 .ke-intro-product-wrap {
   width: min(58vw, 180px) !important;
@@ -4118,18 +4113,13 @@ a.footer-mega {
   from { opacity: 0; transform: scale(0.86); }
   to { opacity: 1; transform: scale(1); }
 }
-@keyframes ke-card-up {
-  from { transform: translateY(12px); }
-  to { transform: translateY(0); }
-}
 .ke-intro-name {
   margin: 12px 0 0 !important;
-  font-family: var(--body, Outfit, sans-serif) !important;
+  font-family: "Outfit", "Segoe UI", system-ui, sans-serif !important;
   font-size: 13px !important;
   letter-spacing: 0.16em !important;
   text-transform: uppercase !important;
   color: #5e3a4d !important;
-  animation: ke-card-up 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both !important;
 }
 .ke-intro-check {
   width: 52px !important;
@@ -4146,25 +4136,22 @@ a.footer-mega {
 }
 .ke-intro-title {
   margin: 0 !important;
-  font-family: var(--display, "Playfair Display", serif) !important;
+  font-family: "Playfair Display", Georgia, serif !important;
   font-size: clamp(22px, 5.5vw, 28px) !important;
   font-weight: 500 !important;
   line-height: 1.15 !important;
   letter-spacing: -0.01em !important;
   color: #5e3a4d !important;
-  animation: ke-card-up 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both !important;
 }
 .ke-intro-title em { color: #c77486 !important; font-style: italic !important; }
 .ke-intro-sub {
   margin: 8px 0 0 !important;
-  font-family: var(--body, Outfit, sans-serif) !important;
+  font-family: "Outfit", "Segoe UI", system-ui, sans-serif !important;
   font-size: 12px !important;
   letter-spacing: 0.14em !important;
   text-transform: uppercase !important;
   color: #8a6a78 !important;
-  animation: ke-card-up 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both !important;
 }
-
 .ke-intro--card .ke-intro-skip {
   position: absolute !important;
   right: 50% !important;
@@ -4174,19 +4161,16 @@ a.footer-mega {
   border: 1px solid rgba(94, 58, 77, 0.3) !important;
   background: rgba(255, 255, 255, 0.7) !important;
   color: #5e3a4d !important;
-  font-family: var(--body, Outfit, sans-serif) !important;
+  font-family: "Outfit", "Segoe UI", system-ui, sans-serif !important;
   font-size: 11px !important;
   letter-spacing: 0.22em !important;
   text-transform: uppercase !important;
   padding: 10px 22px !important;
   border-radius: 999px !important;
   cursor: pointer !important;
-  animation: ke-card-skip 0.4s ease 0.28s both !important;
+  opacity: 1 !important;
+  animation: none !important;
   backdrop-filter: blur(6px) !important;
-}
-@keyframes ke-card-skip {
-  from { transform: translateX(50%) translateY(12px); }
-  to { transform: translateX(50%) translateY(0); }
 }
 .ke-intro--card .ke-intro-skip:hover {
   background: #5e3a4d !important;

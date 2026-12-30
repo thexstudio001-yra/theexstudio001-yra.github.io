@@ -109,7 +109,7 @@
       var skip = document.getElementById('ke-intro-skip');
       if (skip) skip.addEventListener('click', hide);
       el.addEventListener('click', hide);
-      setTimeout(hide, 999999);
+      setTimeout(hide, 1600);
       window.addEventListener('keydown', function (e) {
         if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') hide();
       });
@@ -374,21 +374,5 @@
 })();
 </script>
 
-<script>
-(function(){
-  try{
-    var r=[];
-    ['ke-intro-kicker','ke-intro-name','ke-intro-title','ke-intro-sub','ke-intro-card'].forEach(function(c){
-      var el=document.querySelector('.'+c);
-      if(!el){r.push(c+':MISSING');return;}
-      var cs=getComputedStyle(el);
-      r.push(c+':op='+cs.opacity+',col='+cs.color+',disp='+cs.display+',vis='+cs.visibility+',h='+el.offsetHeight+',anim='+cs.animationName);
-    });
-    var intro=document.getElementById('ke-intro');
-    if(intro){var ics=getComputedStyle(intro);r.push('intro:op='+ics.opacity+',disp='+ics.display+',z='+ics.zIndex);}
-    document.documentElement.setAttribute('data-dbg', r.join(' | '));
-  }catch(e){document.documentElement.setAttribute('data-dbg','ERR:'+e.message);}
-})();
-</script>
 </body>
 </html>
