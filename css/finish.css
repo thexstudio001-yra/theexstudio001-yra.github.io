@@ -3990,6 +3990,16 @@ a.footer-mega {
   background: #f3efe9 !important;
   animation: ke-card-bg 0.4s ease forwards !important;
   cursor: pointer;
+  display: grid !important;
+  place-items: center !important;
+  justify-items: center !important;
+  align-content: center !important;
+  padding: 0 !important;
+}
+.ke-intro--card .ke-intro-card {
+  margin: 0 auto !important;
+  left: auto !important;
+  right: auto !important;
 }
 @keyframes ke-card-bg {
   from { background: #ebe6df; }
@@ -4068,7 +4078,7 @@ a.footer-mega {
   letter-spacing: 0.38em !important;
   text-transform: uppercase !important;
   color: #c77486 !important;
-  opacity: 0 !important;
+  opacity: 0;
   animation: ke-card-up 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.04s forwards !important;
 }
 .ke-intro-product-wrap {
@@ -4107,7 +4117,7 @@ a.footer-mega {
   letter-spacing: 0.16em !important;
   text-transform: uppercase !important;
   color: #5e3a4d !important;
-  opacity: 0 !important;
+  opacity: 0;
   animation: ke-card-up 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards !important;
 }
 .ke-intro-check {
@@ -4131,7 +4141,7 @@ a.footer-mega {
   line-height: 1.15 !important;
   letter-spacing: -0.01em !important;
   color: #5e3a4d !important;
-  opacity: 0 !important;
+  opacity: 0;
   animation: ke-card-up 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards !important;
 }
 .ke-intro-title em { color: #c77486 !important; }
@@ -4142,7 +4152,7 @@ a.footer-mega {
   letter-spacing: 0.14em !important;
   text-transform: uppercase !important;
   color: #8a6a78 !important;
-  opacity: 0 !important;
+  opacity: 0;
   animation: ke-card-up 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.24s forwards !important;
 }
 
@@ -4162,7 +4172,7 @@ a.footer-mega {
   padding: 10px 22px !important;
   border-radius: 999px !important;
   cursor: pointer !important;
-  opacity: 0 !important;
+  opacity: 0;
   animation: ke-card-up 0.4s ease 0.28s forwards !important;
   backdrop-filter: blur(6px) !important;
 }
