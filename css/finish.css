@@ -4187,3 +4187,167 @@ a.footer-mega {
 @media (prefers-reduced-motion: reduce) {
   .ke-intro.ke-intro--card { display: none !important; }
 }
+
+/* ---------- 46. responsive touch + mobile polish ---------- */
+
+/* Keep the directions CTA readable on the plum visit band. */
+.visit .visit-actions .btn--light {
+  background: #f4e1d2 !important;
+  border-color: #f4e1d2 !important;
+  color: #5e3a4d !important;
+}
+.visit .visit-actions .btn--light:hover,
+.visit .visit-actions .btn--light:focus-visible {
+  background: #ffffff !important;
+  border-color: #ffffff !important;
+  color: #5e3a4d !important;
+}
+
+/* Let the whole menu drawer scroll so links stay reachable on short screens. */
+.menu-drawer {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.menu-drawer .drawer-head {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: var(--surface);
+}
+.menu-drawer .menu-links {
+  flex: 0 0 auto;
+  overflow-y: visible;
+}
+.menu-toggle {
+  min-width: 44px;
+  min-height: 44px;
+  justify-content: center;
+}
+.menu-drawer .icon-button,
+.cart-drawer .icon-button {
+  width: 44px;
+  height: 44px;
+}
+
+@media (max-width: 900px) {
+  .header-main.wrap {
+    margin-inline: auto !important;
+  }
+  .brand {
+    justify-self: center;
+    max-width: 100%;
+  }
+  .header-actions {
+    gap: 0;
+  }
+  .header-action {
+    min-width: 36px;
+    min-height: 44px;
+    padding: 0 4px;
+  }
+  .header-action svg {
+    width: 19px;
+    height: 19px;
+  }
+  /* 16px prevents iOS Safari from zooming focused form fields. */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="submit"]):not([type="button"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .menu-toggle {
+    padding: 0;
+  }
+  .brand {
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+  }
+  .brand .ke-pic,
+  .brand picture {
+    flex: none;
+  }
+  .brand-logo {
+    height: 38px;
+    max-height: 38px;
+    width: auto;
+    flex: none;
+  }
+  .card-add {
+    min-height: 42px;
+    padding-block: 10px;
+  }
+
+  /* Single-column product grid must not inherit min-content width. */
+  .product-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .product-layout > *,
+  .product-gallery,
+  .product-main,
+  .product-thumbs,
+  .product-info {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  .product-thumbs {
+    width: 100%;
+  }
+
+  .about-hero h1 {
+    font-size: clamp(38px, 10.5vw, 60px) !important;
+    line-height: 1.03 !important;
+  }
+  .contact-hero h1 {
+    font-size: clamp(36px, 10.5vw, 58px) !important;
+    line-height: 1.05 !important;
+  }
+}
+
+@media (max-width: 399.98px) {
+  .header-actions .header-action[href$="/wishlist"] {
+    display: none !important;
+  }
+}
+
+@media (max-width: 349.98px) {
+  .header-actions .header-action[href$="/contact"] {
+    display: none !important;
+  }
+}
+
+@media (max-width: 389.98px) {
+  .announcement {
+    padding-block: 0 !important;
+  }
+  .announcement .wrap {
+    min-height: 38px;
+    padding-block: 7px !important;
+    gap: 0 !important;
+    justify-content: center !important;
+  }
+  .announcement-note {
+    font-size: 10.5px !important;
+    letter-spacing: 0.06em !important;
+    white-space: nowrap;
+  }
+  .announcement-dot {
+    margin-right: 5px !important;
+  }
+}
+
+@media (max-height: 560px) {
+  .menu-drawer .menu-promo {
+    display: none !important;
+  }
+  .menu-drawer .drawer-head {
+    padding-block: 10px;
+  }
+  .menu-drawer .menu-links a {
+    padding-block: 10px;
+  }
+}
