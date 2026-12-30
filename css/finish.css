@@ -3405,49 +3405,85 @@ html.js .ke-intro img.ke-intro-shawl,
   /* deliberately NO transform/opacity !important here */
 }
 
-/* ---------- 35. visible directions CTA on dark visit band ---------- */
-.visit .visit-actions .btn--light {
-  background: #f4e1d2 !important;
-  border-color: #f4e1d2 !important;
-  color: #5e3a4d !important;
+/* ---------- 35. footer: logo only (no shop-name text) + big bold Kashmir ---------- */
+.footer-kicker {
+  display: block !important;
+  width: min(220px, 100%) !important;
+  height: auto !important;
+  aspect-ratio: 1011 / 469 !important;
+  margin: 0 0 12px !important;
+  padding: 0 !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  letter-spacing: 0 !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  background: url("/theexstudio001-yra.github.io/assets/opt/ke-logo-mark.png") no-repeat left center / contain !important;
+  background-clip: border-box !important;
+  -webkit-background-clip: border-box !important;
+  animation: none !important;
+  border: 0 !important;
+  text-indent: -9999px !important;
+  overflow: hidden !important;
 }
-.visit .visit-actions .btn--light:hover,
-.visit .visit-actions .btn--light:focus-visible {
-  background: #ffffff !important;
-  border-color: #ffffff !important;
+.footer-mega,
+.footer-service,
+.footer-newsletter,
+.footer-follow {
+  display: none !important;
+}
+.footer-mega {
+  display: block !important;
+  height: auto !important;
+  overflow: visible !important;
+  margin: clamp(28px, 5vw, 56px) 0 clamp(12px, 2vw, 20px) !important;
+  padding: 0 !important;
+  font-family: var(--display, "Playfair Display", serif) !important;
+  font-size: clamp(72px, 20vw, 240px) !important;
+  font-weight: 800 !important;
+  line-height: 0.9 !important;
+  letter-spacing: -0.06em !important;
+  text-align: center !important;
+  text-transform: capitalize !important;
+  white-space: nowrap !important;
   color: #5e3a4d !important;
+  -webkit-text-stroke: 0 !important;
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: #5e3a4d !important;
+  animation: none !important;
+  text-decoration: none !important;
+}
+.footer-mega:hover {
+  color: #c77486 !important;
+  -webkit-text-fill-color: #c77486 !important;
+}
+@media (max-width: 720px) {
+  .footer-mega {
+    font-size: clamp(56px, 18vw, 120px) !important;
+    white-space: normal !important;
+  }
 }
 
-/* ---------- 36. footer brand logo ---------- */
-.footer-logo {
-  display: inline-block;
-  width: min(210px, 100%);
-  max-width: 100%;
-  margin: 0 0 12px;
-  line-height: 0;
-  text-decoration: none;
-  transition: opacity 0.25s ease;
-}
-.footer-logo:hover {
-  opacity: 0.86;
-}
-.footer-logo picture {
-  display: block;
-}
-.footer-logo-img {
-  display: block !important;
-  width: 100% !important;
-  height: auto !important;
-  max-width: 100% !important;
-  object-fit: contain !important;
-  opacity: 1 !important;
+/* ---------- 36. shawl: never freeze opacity/transform outside keyframes ---------- */
+html.js .ke-intro-shawl,
+html.js img.ke-intro-shawl,
+.ke-intro-shawl,
+img.ke-intro-shawl {
+  opacity: 1;
+  /* no !important on opacity/transform — keyframes must win */
+  animation: shawl-soar 4.2s cubic-bezier(0.45, 0.05, 0.35, 1) forwards !important;
+  -webkit-animation: shawl-soar 4.2s cubic-bezier(0.45, 0.05, 0.35, 1) forwards !important;
   visibility: visible !important;
-  transform: none !important;
+  transition: none !important;
 }
 @media (prefers-reduced-motion: reduce) {
-  .footer-logo {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
+  html.js .ke-intro-shawl,
+  html.js img.ke-intro-shawl,
+  .ke-intro-shawl {
+    animation: shawl-soar 4.2s cubic-bezier(0.45, 0.05, 0.35, 1) forwards !important;
+    -webkit-animation: shawl-soar 4.2s cubic-bezier(0.45, 0.05, 0.35, 1) forwards !important;
+    opacity: 1;
   }
 }
