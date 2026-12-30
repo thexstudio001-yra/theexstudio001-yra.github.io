@@ -20,30 +20,44 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/theexstudio001-yra.github.io/css/finish.css?v=75">
   <script>
-    (function () {
-      var BASE = '/theexstudio001-yra.github.io';
-      var p = location.pathname;
-      if (p.indexOf(BASE) === 0) p = p.slice(BASE.length) || '/';
-      var map = {
-        '/shop': '/collection',
-        '/cart': '/checkout',
-        '/bag': '/checkout',
-        '/search': '/collection',
-        '/track-order': '/order',
-        '/shipping-policy': '/shipping',
-        '/refund-policy': '/shipping',
-        '/return-policy': '/shipping',
-        '/returns': '/shipping',
-        '/privacy-policy': '/privacy'
-      };
-      var to = map[p];
-      if (!to && /^\/product\/[^/]+/.test(p)) {
-        var slug = p.split('/')[2];
-        if (slug) to = '/product?piece=' + encodeURIComponent(slug);
-      }
-      if (to) location.replace(BASE + to + location.search + location.hash);
-    })();
-  </script>
+(function () {
+  var BASE = '/theexstudio001-yra.github.io';
+  var IMGS = [
+    '/assets/opt/hero-floral-shawl.jpg',
+    '/assets/opt/jamawar-stole-red-1.jpeg',
+    '/assets/opt/pure-pashmina-floral-1.jpeg',
+    '/assets/opt/kani-navy-floral-1.jpeg',
+    '/assets/opt/pashmina-jali-red-1.jpeg',
+    '/assets/opt/moon-light-stole-1.jpeg',
+    '/assets/opt/soozni-work-pure-pashmina-1.jpeg'
+  ];
+  function mount() {
+    var plate = document.querySelector('.hero--editorial .hero-plate');
+    if (!plate || plate.querySelector('.hero-fan')) return false;
+    var orig = plate.querySelector('img');
+    if (orig) orig.classList.add('ke-hero-orig');
+    var fan = document.createElement('div');
+    fan.className = 'hero-fan';
+    fan.setAttribute('aria-hidden', 'true');
+    IMGS.forEach(function (src) {
+      var im = document.createElement('img');
+      im.className = 'hero-fan-card';
+      im.src = BASE + src;
+      im.alt = '';
+      im.decoding = 'async';
+      im.draggable = false;
+      fan.appendChild(im);
+    });
+    plate.appendChild(fan);
+    return true;
+  }
+  if (mount()) return;
+  var n = 0;
+  var t = setInterval(function () {
+    if (mount() || ++n > 40) clearInterval(t);
+  }, 100);
+})();
+</script>
   <script src="/theexstudio001-yra.github.io/assets/ke-config.js"></script>
   <script src="/theexstudio001-yra.github.io/assets/ke-api.js"></script>
   <script>
