@@ -54,7 +54,7 @@
   if (mount()) return;
   var n = 0;
   var t = setInterval(function () {
-    var ok = mount(); if (ok || n === 0) document.documentElement.setAttribute('data-fan', 'n='+n+',ok='+ok+',plate='+!!document.querySelector('.hero--editorial .hero-plate')); if (ok || ++n > 40) clearInterval(t);
+    if (mount() || ++n > 40) clearInterval(t);
   }, 100);
 })();
 </script>
