@@ -54,7 +54,20 @@
   if (mount()) return;
   var n = 0;
   var t = setInterval(function () {
-    if (mount() || ++n > 40) clearInterval(t);
+    if (mount() || ++n > 40) {
+      clearInterval(t);
+      setTimeout(function () {
+        var r = [];
+        var orig = document.querySelector('.hero--editorial .hero-plate > img');
+        if (orig) { var c = getComputedStyle(orig); r.push('orig:cls=' + orig.className + ',disp=' + c.display + ',op=' + c.opacity); }
+        else r.push('orig:MISSING');
+        var cards = document.querySelectorAll('.hero-fan-card');
+        r.push('cards=' + cards.length);
+        if (cards[0]) { var c0 = getComputedStyle(cards[0]); r.push('c0:disp=' + c0.display + ',op=' + c0.opacity + ',w=' + cards[0].offsetWidth + ',t=' + c0.transform.substring(0, 60) + ',src=' + (cards[0].naturalWidth || 0)); }
+        if (cards[3]) { var c3 = getComputedStyle(cards[3]); r.push('c3:op=' + c3.opacity + ',w=' + cards[3].offsetWidth + ',t=' + c3.transform.substring(0, 60) + ',nw=' + (cards[3].naturalWidth || 0)); }
+        document.documentElement.setAttribute('data-fan2', r.join(' | '));
+      }, 800);
+    }
   }, 100);
 })();
 </script>
