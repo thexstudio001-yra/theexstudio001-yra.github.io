@@ -1,5 +1,5 @@
 /* ============================================================
-   LUXURY FINISH ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â header, spacing, photo alignment, simple
+   LUXURY FINISH ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â header, spacing, photo alignment, simple
    buttons/icons, refined palette + typography. Loaded last.
    ============================================================ */
 
@@ -590,7 +590,7 @@ input:focus-visible {
   height: 100%;
 }
 
-/* product detail ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â full frame, no zoom, same as grid photos */
+/* product detail ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â full frame, no zoom, same as grid photos */
 .product-main {
   aspect-ratio: 3 / 4 !important;
   min-height: 0 !important;
@@ -1702,7 +1702,7 @@ html.ke-intro-lock body {
   100% { opacity: 0; transform: translateY(55vh) rotate(280deg); }
 }
 
-/* copy ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â website related, not coming-soon */
+/* copy ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â website related, not coming-soon */
 .ke-intro-copy {
   position: relative;
   z-index: 5;
@@ -2621,7 +2621,7 @@ html.js .hero-stack-card,
   mix-blend-mode: multiply !important;
   padding: 10px !important;
 }
-/* 6 shawls only: 10s / 6 ÃƒÂ¢Ã¢â‚¬Â°Ã‹â€  1.67s stagger */
+/* 6 shawls only: 10s / 6 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â°Ãƒâ€¹Ã¢â‚¬Â  1.67s stagger */
 html.js .hero-plate .hero-stack .hero-stack-card:nth-child(1),
 .hero-plate .hero-stack .hero-stack-card:nth-child(1) { animation-delay: 0s !important; }
 html.js .hero-plate .hero-stack .hero-stack-card:nth-child(2),
@@ -3271,7 +3271,7 @@ html.js .ke-intro-shawl,
 }
 
 /* ---------- 32. unlock shawl so soar keyframes actually move it ---------- */
-/* IMPORTANT: never put transform/opacity !important on .ke-intro-shawl outside @keyframes ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â
+/* IMPORTANT: never put transform/opacity !important on .ke-intro-shawl outside @keyframes ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â
    author !important beats CSS animations and freezes the flight. */
 html.js .ke-intro .ke-intro-shawl,
 html.js .ke-intro-shawl,
@@ -3397,7 +3397,7 @@ html.js img.ke-intro-shawl,
 html.js img.ke-intro-shawl-2,
 html.js .ke-intro img.ke-intro-shawl,
 .ke-intro img.ke-intro-shawl {
-  /* section 25 must not match these ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â animation drives transform/opacity */
+  /* section 25 must not match these ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â animation drives transform/opacity */
   animation: shawl-soar 4.2s cubic-bezier(0.45, 0.05, 0.35, 1) forwards !important;
   -webkit-animation: shawl-soar 4.2s cubic-bezier(0.45, 0.05, 0.35, 1) forwards !important;
   transition: none !important;
@@ -3494,7 +3494,7 @@ html.js img.ke-intro-shawl,
 .ke-intro-shawl,
 img.ke-intro-shawl {
   opacity: 1;
-  /* no !important on opacity/transform ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â keyframes must win */
+  /* no !important on opacity/transform ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â keyframes must win */
   animation: shawl-soar 4.2s cubic-bezier(0.45, 0.05, 0.35, 1) forwards !important;
   -webkit-animation: shawl-soar 4.2s cubic-bezier(0.45, 0.05, 0.35, 1) forwards !important;
   visibility: visible !important;
@@ -3542,7 +3542,7 @@ a.footer-mega {
 }
 
 /* ============================================================
-   38 Ã¢â‚¬â€ PAGE TRANSITION OVERLAY (ke-page)
+   38 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â PAGE TRANSITION OVERLAY (ke-page)
    Silk curtains + shawl + petals + destination page name.
    Plays on every internal navigation; no rebuild required.
    ============================================================ */
@@ -3716,9 +3716,9 @@ a.footer-mega {
 }
 
 /* ============================================================
-   39 â€” INTRO POSTER (first load only)
-   Cream paper Â· huge black serif Â· champagne shawl drape
-   Â· red dot Â· COMING Soon. Matches reference image.
+   39 Ã¢â‚¬â€ INTRO POSTER (first load only)
+   Cream paper Ã‚Â· huge black serif Ã‚Â· champagne shawl drape
+   Ã‚Â· red dot Ã‚Â· COMING Soon. Matches reference image.
    ============================================================ */
 .ke-intro.ke-intro--poster {
   background: #f3ebe2 !important;
@@ -3941,10 +3941,16 @@ a.footer-mega {
   box-shadow: 0 30px 70px -28px rgba(40, 28, 20, 0.5), 0 4px 18px -6px rgba(40, 28, 20, 0.28) !important;
 }
 .ke-intro--poster .ke-intro-drape img {
-  object-position: center 42% !important;
-  transform: scale(2.1) !important;
+  width: 240% !important;
+  height: 240% !important;
+  max-width: none !important;
+  margin-left: -70% !important;
+  margin-top: -95% !important;
+  object-fit: cover !important;
+  object-position: center 38% !important;
+  transform: none !important;
   mix-blend-mode: multiply !important;
-  filter: contrast(1.05) saturate(1.08) !important;
+  filter: contrast(1.08) saturate(1.12) !important;
 }
 .ke-intro--poster .ke-intro-skip,
 .ke-intro--poster button.ke-intro-skip {
