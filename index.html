@@ -49,6 +49,13 @@
       fan.appendChild(im);
     });
     Array.prototype.slice.call(plate.querySelectorAll('img')).forEach(function (im) { if (!im.classList.contains('hero-fan-card') && im.parentNode) im.parentNode.removeChild(im); }); plate.appendChild(fan);
+    if (window.MutationObserver) {
+      new MutationObserver(function () {
+        Array.prototype.slice.call(plate.querySelectorAll('img:not(.hero-fan-card)')).forEach(function (im) {
+          if (im.parentNode) im.parentNode.removeChild(im);
+        });
+      }).observe(plate, { childList: true, subtree: true });
+    }
     return true;
   }
   if (mount()) return;

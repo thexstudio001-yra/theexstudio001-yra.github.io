@@ -4197,12 +4197,25 @@ a.footer-mega {
 
 /* ---------- 46. hero only: spread-cards fan animation ---------- */
 .hero--editorial .hero-plate { overflow: visible !important; }
-.hero--editorial .hero-plate img:not(.hero-fan-card) { display: none !important; }
+.hero--editorial .hero-plate img:not(.hero-fan-card),
+.hero--editorial .hero-plate > img,
+html.js .hero--editorial .hero-plate img:not(.hero-fan-card) {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  position: absolute !important;
+  width: 0 !important;
+  height: 0 !important;
+  pointer-events: none !important;
+}
 .hero-fan {
   position: absolute;
   inset: 0;
   z-index: 3;
   pointer-events: none;
+  background: #f3efe9;
+  border-radius: 50%;
+  overflow: visible;
 }
 .hero--editorial .hero-plate .hero-fan-card {
   position: absolute;
