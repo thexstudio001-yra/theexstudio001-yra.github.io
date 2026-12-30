@@ -2727,7 +2727,7 @@ html.js main .passport-media img,
 html.js main .journal-media img,
 html.js .product-card img,
 html.js .category-card img,
-html.js img:not(.ke-intro-shawl):not(.ke-intro-shawl-2):not(.ke-intro-mark) {
+html.js img:not(.ke-intro-shawl):not(.ke-intro-shawl-2):not(.ke-intro-mark):not(.hero-fan-card) {
   opacity: 1 !important;
   transform: none !important;
   visibility: visible !important;
@@ -4197,7 +4197,8 @@ a.footer-mega {
 
 /* ---------- 46. hero only: spread-cards fan animation ---------- */
 .hero--editorial .hero-plate { overflow: visible !important; }
-.hero--editorial .hero-plate > img.ke-hero-orig { display: none !important; }
+.hero--editorial .hero-plate > img.ke-hero-orig,
+.hero--editorial .hero-plate > img:not(.hero-fan-card) { display: none !important; }
 .hero-fan {
   position: absolute;
   inset: 0;
@@ -4229,38 +4230,38 @@ a.footer-mega {
   animation: fan-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 /* fan positions: pivot via translate + rotate, arc opening upward */
-.hero--editorial .hero-plate .hero-fan-card:nth-child(1) {
-  transform: translate(-115%, -18%) rotate(-38deg);
+html.js .hero--editorial .hero-plate .hero-fan-card:nth-child(1) {
+  transform: translate(-115%, -18%) rotate(-38deg) !important;
   animation-delay: 0.05s;
   z-index: 1;
 }
-.hero--editorial .hero-plate .hero-fan-card:nth-child(2) {
-  transform: translate(-78%, -38%) rotate(-25deg);
+html.js .hero--editorial .hero-plate .hero-fan-card:nth-child(2) {
+  transform: translate(-78%, -38%) rotate(-25deg) !important;
   animation-delay: 0.1s;
   z-index: 2;
 }
-.hero--editorial .hero-plate .hero-fan-card:nth-child(3) {
-  transform: translate(-40%, -52%) rotate(-13deg);
+html.js .hero--editorial .hero-plate .hero-fan-card:nth-child(3) {
+  transform: translate(-40%, -52%) rotate(-13deg) !important;
   animation-delay: 0.15s;
   z-index: 3;
 }
-.hero--editorial .hero-plate .hero-fan-card:nth-child(4) {
-  transform: translate(-50%, -58%) rotate(0deg);
+html.js .hero--editorial .hero-plate .hero-fan-card:nth-child(4) {
+  transform: translate(-50%, -58%) rotate(0deg) !important;
   animation-delay: 0.2s;
   z-index: 7;
 }
-.hero--editorial .hero-plate .hero-fan-card:nth-child(5) {
-  transform: translate(-10%, -52%) rotate(13deg);
+html.js .hero--editorial .hero-plate .hero-fan-card:nth-child(5) {
+  transform: translate(-10%, -52%) rotate(13deg) !important;
   animation-delay: 0.15s;
   z-index: 5;
 }
-.hero--editorial .hero-plate .hero-fan-card:nth-child(6) {
-  transform: translate(22%, -38%) rotate(25deg);
+html.js .hero--editorial .hero-plate .hero-fan-card:nth-child(6) {
+  transform: translate(22%, -38%) rotate(25deg) !important;
   animation-delay: 0.1s;
   z-index: 4;
 }
-.hero--editorial .hero-plate .hero-fan-card:nth-child(7) {
-  transform: translate(55%, -18%) rotate(38deg);
+html.js .hero--editorial .hero-plate .hero-fan-card:nth-child(7) {
+  transform: translate(55%, -18%) rotate(38deg) !important;
   animation-delay: 0.05s;
   z-index: 2;
 }
