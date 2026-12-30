@@ -63,7 +63,7 @@
         else r.push('orig:MISSING');
         var cards = document.querySelectorAll('.hero-fan-card');
         r.push('cards=' + cards.length);
-        if (cards[0]) { var c0 = getComputedStyle(cards[0]); r.push('c0:disp=' + c0.display + ',op=' + c0.opacity + ',w=' + cards[0].offsetWidth + ',t=' + c0.transform.substring(0, 60) + ',src=' + (cards[0].naturalWidth || 0)); }
+        if (cards[0]) { var c0 = getComputedStyle(cards[0]); r.push('c0:op=' + c0.opacity + ',w=' + cards[0].offsetWidth + ',t=' + c0.transform + ',an=' + c0.animationName + ',td=' + c0.transitionDuration + ',tag=' + cards[0].tagName + ',parent=' + cards[0].parentElement.className); }
         if (cards[3]) { var c3 = getComputedStyle(cards[3]); r.push('c3:op=' + c3.opacity + ',w=' + cards[3].offsetWidth + ',t=' + c3.transform.substring(0, 60) + ',nw=' + (cards[3].naturalWidth || 0)); }
         document.documentElement.setAttribute('data-fan2', r.join(' | '));
       }, 800);
