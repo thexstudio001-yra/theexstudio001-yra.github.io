@@ -1,5 +1,5 @@
-/* ============================================================
-   LUXURY FINISH Ã¢â‚¬â€ header, spacing, photo alignment, simple
+﻿/* ============================================================
+   LUXURY FINISH ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â header, spacing, photo alignment, simple
    buttons/icons, refined palette + typography. Loaded last.
    ============================================================ */
 
@@ -590,7 +590,7 @@ input:focus-visible {
   height: 100%;
 }
 
-/* product detail Ã¢â‚¬â€ full frame, no zoom, same as grid photos */
+/* product detail ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â full frame, no zoom, same as grid photos */
 .product-main {
   aspect-ratio: 3 / 4 !important;
   min-height: 0 !important;
@@ -1702,7 +1702,7 @@ html.ke-intro-lock body {
   100% { opacity: 0; transform: translateY(55vh) rotate(280deg); }
 }
 
-/* copy — website related, not coming-soon */
+/* copy â€” website related, not coming-soon */
 .ke-intro-copy {
   position: relative;
   z-index: 5;
@@ -2621,7 +2621,7 @@ html.js .hero-stack-card,
   mix-blend-mode: multiply !important;
   padding: 10px !important;
 }
-/* 6 shawls only: 10s / 6 ≈ 1.67s stagger */
+/* 6 shawls only: 10s / 6 â‰ˆ 1.67s stagger */
 html.js .hero-plate .hero-stack .hero-stack-card:nth-child(1),
 .hero-plate .hero-stack .hero-stack-card:nth-child(1) { animation-delay: 0s !important; }
 html.js .hero-plate .hero-stack .hero-stack-card:nth-child(2),
@@ -3271,7 +3271,7 @@ html.js .ke-intro-shawl,
 }
 
 /* ---------- 32. unlock shawl so soar keyframes actually move it ---------- */
-/* IMPORTANT: never put transform/opacity !important on .ke-intro-shawl outside @keyframes —
+/* IMPORTANT: never put transform/opacity !important on .ke-intro-shawl outside @keyframes â€”
    author !important beats CSS animations and freezes the flight. */
 html.js .ke-intro .ke-intro-shawl,
 html.js .ke-intro-shawl,
@@ -3397,7 +3397,7 @@ html.js img.ke-intro-shawl,
 html.js img.ke-intro-shawl-2,
 html.js .ke-intro img.ke-intro-shawl,
 .ke-intro img.ke-intro-shawl {
-  /* section 25 must not match these — animation drives transform/opacity */
+  /* section 25 must not match these â€” animation drives transform/opacity */
   animation: shawl-soar 4.2s cubic-bezier(0.45, 0.05, 0.35, 1) forwards !important;
   -webkit-animation: shawl-soar 4.2s cubic-bezier(0.45, 0.05, 0.35, 1) forwards !important;
   transition: none !important;
@@ -3466,13 +3466,34 @@ html.js .ke-intro img.ke-intro-shawl,
   }
 }
 
+.footer-logo {
+  display: inline-block !important;
+  width: min(220px, 100%) !important;
+  max-width: 100% !important;
+  margin: 0 0 12px !important;
+  line-height: 0 !important;
+  text-decoration: none !important;
+}
+.footer-logo-img,
+.footer-logo picture,
+.footer-logo img {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  max-width: 100% !important;
+  object-fit: contain !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  border: 0 !important;
+}
 /* ---------- 36. shawl: never freeze opacity/transform outside keyframes ---------- */
 html.js .ke-intro-shawl,
 html.js img.ke-intro-shawl,
 .ke-intro-shawl,
 img.ke-intro-shawl {
   opacity: 1;
-  /* no !important on opacity/transform — keyframes must win */
+  /* no !important on opacity/transform â€” keyframes must win */
   animation: shawl-soar 4.2s cubic-bezier(0.45, 0.05, 0.35, 1) forwards !important;
   -webkit-animation: shawl-soar 4.2s cubic-bezier(0.45, 0.05, 0.35, 1) forwards !important;
   visibility: visible !important;
