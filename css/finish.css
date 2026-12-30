@@ -1,5 +1,5 @@
 /* ============================================================
-   LUXURY FINISH ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â header, spacing, photo alignment, simple
+   LUXURY FINISH ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â header, spacing, photo alignment, simple
    buttons/icons, refined palette + typography. Loaded last.
    ============================================================ */
 
@@ -590,7 +590,7 @@ input:focus-visible {
   height: 100%;
 }
 
-/* product detail ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â full frame, no zoom, same as grid photos */
+/* product detail ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â full frame, no zoom, same as grid photos */
 .product-main {
   aspect-ratio: 3 / 4 !important;
   min-height: 0 !important;
@@ -1702,7 +1702,7 @@ html.ke-intro-lock body {
   100% { opacity: 0; transform: translateY(55vh) rotate(280deg); }
 }
 
-/* copy â€” website related, not coming-soon */
+/* copy Ã¢â‚¬â€ website related, not coming-soon */
 .ke-intro-copy {
   position: relative;
   z-index: 5;
@@ -2621,7 +2621,7 @@ html.js .hero-stack-card,
   mix-blend-mode: multiply !important;
   padding: 10px !important;
 }
-/* 6 shawls only: 10s / 6 â‰ˆ 1.67s stagger */
+/* 6 shawls only: 10s / 6 Ã¢â€°Ë† 1.67s stagger */
 html.js .hero-plate .hero-stack .hero-stack-card:nth-child(1),
 .hero-plate .hero-stack .hero-stack-card:nth-child(1) { animation-delay: 0s !important; }
 html.js .hero-plate .hero-stack .hero-stack-card:nth-child(2),
@@ -3271,7 +3271,7 @@ html.js .ke-intro-shawl,
 }
 
 /* ---------- 32. unlock shawl so soar keyframes actually move it ---------- */
-/* IMPORTANT: never put transform/opacity !important on .ke-intro-shawl outside @keyframes â€”
+/* IMPORTANT: never put transform/opacity !important on .ke-intro-shawl outside @keyframes Ã¢â‚¬â€
    author !important beats CSS animations and freezes the flight. */
 html.js .ke-intro .ke-intro-shawl,
 html.js .ke-intro-shawl,
@@ -3397,7 +3397,7 @@ html.js img.ke-intro-shawl,
 html.js img.ke-intro-shawl-2,
 html.js .ke-intro img.ke-intro-shawl,
 .ke-intro img.ke-intro-shawl {
-  /* section 25 must not match these â€” animation drives transform/opacity */
+  /* section 25 must not match these Ã¢â‚¬â€ animation drives transform/opacity */
   animation: shawl-soar 4.2s cubic-bezier(0.45, 0.05, 0.35, 1) forwards !important;
   -webkit-animation: shawl-soar 4.2s cubic-bezier(0.45, 0.05, 0.35, 1) forwards !important;
   transition: none !important;
@@ -3494,7 +3494,7 @@ html.js img.ke-intro-shawl,
 .ke-intro-shawl,
 img.ke-intro-shawl {
   opacity: 1;
-  /* no !important on opacity/transform â€” keyframes must win */
+  /* no !important on opacity/transform Ã¢â‚¬â€ keyframes must win */
   animation: shawl-soar 4.2s cubic-bezier(0.45, 0.05, 0.35, 1) forwards !important;
   -webkit-animation: shawl-soar 4.2s cubic-bezier(0.45, 0.05, 0.35, 1) forwards !important;
   visibility: visible !important;
@@ -3542,7 +3542,7 @@ a.footer-mega {
 }
 
 /* ============================================================
-   38 — PAGE TRANSITION OVERLAY (ke-page)
+   38 â€” PAGE TRANSITION OVERLAY (ke-page)
    Silk curtains + shawl + petals + destination page name.
    Plays on every internal navigation; no rebuild required.
    ============================================================ */
@@ -3713,4 +3713,216 @@ a.footer-mega {
   .ke-page.is-active .ke-page-shawl,
   .ke-page.is-active .ke-page-kicker,
   .ke-page.is-active .ke-page-title { opacity: 1; }
+}
+
+/* ============================================================
+   39 — INTRO POSTER (first load only)
+   Cream paper · huge black serif · champagne shawl drape
+   · red dot · COMING Soon. Matches reference image.
+   ============================================================ */
+.ke-intro.ke-intro--poster {
+  background: #f3ebe2 !important;
+  animation: ke-intro-poster-bg 4.2s ease forwards !important;
+  cursor: pointer;
+}
+.ke-intro-poster .ke-intro-stage,
+.ke-intro--poster .ke-intro-stage {
+  position: relative;
+  z-index: 2;
+  width: min(92vw, 920px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.ke-intro--poster .ke-intro-brand {
+  margin: 0;
+  font-family: var(--display, "Playfair Display", Georgia, serif);
+  font-weight: 700;
+  font-size: clamp(72px, 16vw, 168px);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  color: #14100e;
+  text-transform: uppercase;
+  text-align: center;
+  user-select: none;
+  opacity: 0;
+  animation: poster-brand 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards;
+}
+.ke-intro--poster .ke-intro-drape {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: min(78%, 560px);
+  height: clamp(88px, 16vw, 148px);
+  transform: translate(-50%, -50%) rotate(-1.5deg);
+  z-index: 3;
+  border-radius: 40% 48% 42% 50% / 55% 45% 55% 45%;
+  overflow: hidden;
+  box-shadow:
+    0 28px 60px -24px rgba(40, 28, 20, 0.45),
+    0 8px 24px -8px rgba(40, 28, 20, 0.25);
+  opacity: 0;
+  animation: poster-drape 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+}
+.ke-intro--poster .ke-intro-drape img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 38%;
+  display: block;
+  transform: scale(1.15);
+}
+/* soft fabric ends */
+.ke-intro--poster .ke-intro-drape::before,
+.ke-intro--poster .ke-intro-drape::after {
+  content: "";
+  position: absolute;
+  top: 8%;
+  width: 14%;
+  height: 92%;
+  z-index: 4;
+  pointer-events: none;
+}
+.ke-intro--poster .ke-intro-drape::before {
+  left: -4%;
+  background: linear-gradient(90deg, #f3ebe2 0%, rgba(243, 235, 226, 0) 100%);
+  border-radius: 60% 0 0 40% / 40% 0 0 60%;
+}
+.ke-intro--poster .ke-intro-drape::after {
+  right: -4%;
+  background: linear-gradient(270deg, #f3ebe2 0%, rgba(243, 235, 226, 0) 100%);
+  border-radius: 0 60% 40% 0 / 0 40% 60% 0;
+}
+.ke-intro--poster .ke-intro-dot {
+  position: absolute;
+  right: 11%;
+  top: 28%;
+  width: clamp(14px, 2.2vw, 22px);
+  height: clamp(14px, 2.2vw, 22px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #e83535, #b71010 70%);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  z-index: 5;
+  opacity: 0;
+  transform: scale(0.4);
+  animation: poster-dot 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.95s forwards;
+}
+.ke-intro--poster .ke-intro-coming {
+  position: relative;
+  z-index: 4;
+  margin-top: clamp(36px, 7vw, 72px);
+  text-align: center;
+  color: #3a2e26;
+  opacity: 0;
+  animation: poster-coming 0.85s ease 0.7s forwards;
+}
+.ke-intro--poster .ke-intro-coming-word {
+  display: block;
+  font-family: var(--display, "Playfair Display", Georgia, serif);
+  font-weight: 500;
+  font-size: clamp(22px, 4.2vw, 40px);
+  letter-spacing: 0.38em;
+  text-indent: 0.38em;
+  text-transform: uppercase;
+  color: #6b5344;
+  line-height: 1;
+}
+.ke-intro--poster .ke-intro-coming-script {
+  display: block;
+  font-family: var(--display, "Playfair Display", Georgia, serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(34px, 6.5vw, 58px);
+  letter-spacing: 0.02em;
+  color: #2c221c;
+  margin-top: -0.15em;
+  margin-left: 1.6em;
+  line-height: 1.1;
+}
+.ke-intro--poster .ke-intro-skip {
+  position: absolute;
+  bottom: clamp(20px, 4vh, 40px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  border: 1px solid rgba(40, 28, 20, 0.35);
+  background: transparent;
+  color: #3a2e26;
+  font-family: var(--body, Outfit, sans-serif);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  padding: 10px 28px;
+  border-radius: 2px;
+  cursor: pointer;
+  opacity: 0;
+  animation: poster-coming 0.7s ease 1.2s forwards;
+}
+.ke-intro--poster .ke-intro-skip:hover {
+  background: #14100e;
+  color: #f3ebe2;
+  border-color: #14100e;
+}
+/* hide legacy silk/petal nodes if any remain */
+.ke-intro--poster .ke-intro-silk,
+.ke-intro--poster .ke-intro-petal,
+.ke-intro--poster .ke-intro-copy {
+  display: none !important;
+}
+.ke-intro--poster.ke-intro--out {
+  animation: ke-intro-out 0.85s cubic-bezier(0.4, 0, 0.2, 1) forwards !important;
+}
+@keyframes poster-brand {
+  from { opacity: 0; transform: translateY(28px) scale(0.97); letter-spacing: 0.04em; }
+  to   { opacity: 1; transform: translateY(0) scale(1); letter-spacing: -0.03em; }
+}
+@keyframes poster-drape {
+  from { opacity: 0; transform: translate(-50%, -68%) rotate(-6deg) scale(0.92); }
+  to   { opacity: 1; transform: translate(-50%, -50%) rotate(-1.5deg) scale(1); }
+}
+@keyframes poster-dot {
+  from { opacity: 0; transform: scale(0.3); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes poster-coming {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes ke-intro-poster-bg {
+  0%, 78% { background: #f3ebe2; }
+  100% { background: #fbf8f5; }
+}
+@media (max-width: 640px) {
+  .ke-intro--poster .ke-intro-drape {
+    width: 88%;
+    height: clamp(72px, 20vw, 110px);
+    top: 40%;
+  }
+  .ke-intro--poster .ke-intro-dot {
+    right: 6%;
+    top: 24%;
+  }
+  .ke-intro--poster .ke-intro-coming {
+    margin-top: clamp(28px, 10vw, 48px);
+  }
+  .ke-intro--poster .ke-intro-coming-script {
+    margin-left: 1.1em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ke-intro--poster .ke-intro-brand,
+  .ke-intro--poster .ke-intro-drape,
+  .ke-intro--poster .ke-intro-dot,
+  .ke-intro--poster .ke-intro-coming,
+  .ke-intro--poster .ke-intro-skip {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .ke-intro--poster .ke-intro-drape {
+    transform: translate(-50%, -50%) rotate(-1.5deg) !important;
+  }
 }
