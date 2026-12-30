@@ -66,7 +66,7 @@
   <script type="module" crossorigin src="/theexstudio001-yra.github.io/assets/index-DBmb-sy4.js?v=3?v=2"></script>
   <script src="/theexstudio001-yra.github.io/assets/care-widget.js" defer></script>
 </head>
-<body><style>#ke-intro{background:red !important;z-index:2147483647 !important;opacity:1 !important;display:flex !important;} .ke-intro-card{outline:5px solid blue !important;}</style>
+<body>
   <div id="root"></div>
         <div id="ke-intro" class="ke-intro ke-intro--card" aria-hidden="true">
     <div class="ke-intro-bgtext" aria-hidden="true">KASHMIR</div>
@@ -374,19 +374,5 @@
 })();
 </script>
 
-<script>
-setTimeout(function(){
-  var el=document.getElementById('ke-intro');
-  if(!el){document.documentElement.setAttribute('data-dbg2','GONE');return;}
-  var cs=getComputedStyle(el);
-  var card=el.querySelector('.ke-intro-card');
-  var ccs=card?getComputedStyle(card):null;
-  document.documentElement.setAttribute('data-dbg2',
-    'cls='+el.className+
-    '|intro:disp='+cs.display+',op='+cs.opacity+',vis='+cs.visibility+',z='+cs.zIndex+',pos='+cs.position+
-    (ccs?'|card:disp='+ccs.display+',op='+ccs.opacity+',h='+card.offsetHeight+',w='+card.offsetWidth:',none')+
-    '|out='+el.classList.contains('ke-intro--out'));
-},500);
-</script>
 </body>
 </html>

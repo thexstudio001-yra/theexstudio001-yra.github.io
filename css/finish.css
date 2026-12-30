@@ -1549,7 +1549,7 @@ html.ke-intro-lock body {
 .ke-intro {
   position: fixed;
   inset: 0;
-  z-index: 99999;
+  z-index: 2147483001;
   display: grid;
   place-items: center;
   background: #f7f0e8;
@@ -3988,6 +3988,8 @@ a.footer-mega {
 /* ---------- 45. card intro (order-success style) fast 0.4s ---------- */
 .ke-intro.ke-intro--card {
   background: #f3efe9 !important;
+  opacity: 1 !important;
+  z-index: 2147483001 !important;
   cursor: pointer;
   display: flex !important;
   align-items: center !important;
