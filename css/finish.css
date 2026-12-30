@@ -1,4 +1,4 @@
-﻿/* ============================================================
+/* ============================================================
    LUXURY FINISH ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â header, spacing, photo alignment, simple
    buttons/icons, refined palette + typography. Loaded last.
    ============================================================ */
@@ -3539,4 +3539,178 @@ a.footer-mega {
   transform: none !important;
   animation: none !important;
   text-decoration: none !important;
+}
+
+/* ============================================================
+   38 — PAGE TRANSITION OVERLAY (ke-page)
+   Silk curtains + shawl + petals + destination page name.
+   Plays on every internal navigation; no rebuild required.
+   ============================================================ */
+.ke-page {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: grid;
+  place-items: center;
+  background: #f7f0e8;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+.ke-page.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+.ke-page-silk {
+  position: absolute;
+  z-index: 2;
+  background: radial-gradient(ellipse at 30% 20%, #e85a6a 0%, #c77486 35%, #9b3d55 70%, #6e2a3e 100%);
+  box-shadow: inset 0 0 60px rgba(0,0,0,0.25);
+  pointer-events: none;
+}
+.ke-page-silk--l {
+  left: -6%;
+  top: -15%;
+  width: 38%;
+  height: 130%;
+  border-radius: 0 45% 55% 0 / 0 30% 70% 0;
+  transform-origin: left center;
+  animation: silk-left 3.2s ease-in-out infinite alternate;
+}
+.ke-page-silk--r {
+  right: -8%;
+  top: -12%;
+  width: 34%;
+  height: 128%;
+  border-radius: 45% 0 0 55% / 30% 0 0 70%;
+  transform-origin: right center;
+  background: radial-gradient(ellipse at 70% 25%, #d46575 0%, #b85a70 40%, #8a3548 75%, #5e2436 100%);
+  animation: silk-right 3.4s ease-in-out infinite alternate;
+}
+.ke-page-silk--b {
+  left: -5%;
+  bottom: -8%;
+  width: 110%;
+  height: 22%;
+  border-radius: 50% 50% 0 0 / 80% 80% 0 0;
+  background: radial-gradient(ellipse at 50% 100%, #c77486 0%, #a34a62 50%, #7a3048 100%);
+  animation: silk-bottom 2.8s ease-in-out infinite alternate;
+}
+.ke-page-shawl {
+  position: absolute;
+  z-index: 4;
+  width: min(38vw, 240px);
+  height: auto;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  border-radius: 12px;
+  left: 8%;
+  top: 50%;
+  transform: translateY(-50%) rotate(-8deg);
+  opacity: 0;
+  box-shadow: 0 30px 80px -30px rgba(94, 58, 77, 0.55);
+  pointer-events: none;
+  animation: ke-page-shawl-in 1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+}
+.ke-page.is-leaving .ke-page-shawl {
+  animation: ke-page-shawl-out 0.5s ease forwards;
+}
+@keyframes ke-page-shawl-in {
+  from { opacity: 0; transform: translateY(-40%) rotate(-18deg) scale(0.7); }
+  to   { opacity: 1; transform: translateY(-50%) rotate(-8deg) scale(1); }
+}
+@keyframes ke-page-shawl-out {
+  from { opacity: 1; transform: translateY(-50%) rotate(-8deg) scale(1); }
+  to   { opacity: 0; transform: translateY(-60%) rotate(4deg) scale(0.92); }
+}
+.ke-page-copy {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+  padding: 24px;
+  max-width: min(88vw, 720px);
+  color: #5e3a4d;
+  pointer-events: none;
+}
+.ke-page-kicker {
+  margin: 0 0 10px;
+  font-family: var(--body, Outfit, sans-serif);
+  font-size: 12px;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: #c77486;
+  opacity: 0;
+  animation: copy-in 0.7s ease 0.25s forwards;
+}
+.ke-page-title {
+  margin: 0;
+  font-family: var(--display, "Playfair Display", serif);
+  font-size: clamp(40px, 9vw, 88px);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: #5e3a4d;
+  text-transform: capitalize;
+  opacity: 0;
+  animation: copy-in 0.85s ease 0.4s forwards;
+}
+.ke-page.is-leaving .ke-page-kicker,
+.ke-page.is-leaving .ke-page-title {
+  animation: ke-page-copy-out 0.4s ease forwards;
+}
+@keyframes ke-page-copy-out {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(-14px); }
+}
+.ke-page-petal {
+  position: absolute;
+  top: -8vh;
+  width: 14px;
+  height: 18px;
+  background: radial-gradient(ellipse at 30% 30%, #e88a9a, #c77486 60%, #9b3d55);
+  border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%;
+  z-index: 6;
+  opacity: 0;
+  pointer-events: none;
+  animation: rose-flow 4.5s linear infinite;
+  animation-delay: var(--pd, 0s);
+  left: var(--pl, 50%);
+  transform: scale(var(--ps, 1));
+}
+@keyframes rose-flow {
+  0%   { opacity: 0; transform: translate3d(0, -6vh, 0) rotate(0deg) scale(0.6); }
+  8%   { opacity: 0.95; transform: translate3d(12px, 4vh, 0) rotate(40deg) scale(1); }
+  35%  { opacity: 1; transform: translate3d(-18px, 28vh, 0) rotate(140deg) scale(1.05); }
+  65%  { opacity: 0.9; transform: translate3d(22px, 55vh, 0) rotate(240deg) scale(0.98); }
+  90%  { opacity: 0.35; transform: translate3d(-10px, 82vh, 0) rotate(320deg) scale(0.9); }
+  100% { opacity: 0; transform: translate3d(8px, 100vh, 0) rotate(380deg) scale(0.85); }
+}
+@media (max-width: 640px) {
+  .ke-page-shawl {
+    width: min(46vw, 170px);
+    left: 4%;
+    top: auto;
+    bottom: 14%;
+    transform: rotate(-6deg);
+    animation: ke-page-shawl-in-m 1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+  }
+  @keyframes ke-page-shawl-in-m {
+    from { opacity: 0; transform: translateY(30%) rotate(-16deg) scale(0.7); }
+    to   { opacity: 1; transform: translateY(0) rotate(-6deg) scale(1); }
+  }
+  .ke-page-title { font-size: clamp(32px, 11vw, 52px); }
+  .ke-page-silk--l { width: 44%; }
+  .ke-page-silk--r { width: 40%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ke-page, .ke-page-silk, .ke-page-shawl, .ke-page-kicker, .ke-page-title, .ke-page-petal {
+    animation: none !important;
+    transition: none !important;
+  }
+  .ke-page.is-active .ke-page-shawl,
+  .ke-page.is-active .ke-page-kicker,
+  .ke-page.is-active .ke-page-title { opacity: 1; }
 }

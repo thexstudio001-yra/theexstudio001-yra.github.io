@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/theexstudio001-yra.github.io/css/finish.css?v=65">
+  <link rel="stylesheet" href="/theexstudio001-yra.github.io/css/finish.css?v=66">
   <script>
     (function () {
       var BASE = '/theexstudio001-yra.github.io';
@@ -175,6 +175,147 @@
       mo.observe(document.body, { childList: true, subtree: true });
     }
   })();
+</script>
+<script>
+(function () {
+  if (window.__kePageInit) return;
+  window.__kePageInit = true;
+
+  var BASE = "/theexstudio001-yra.github.io";
+  var NAMES = {
+    "/": "Home",
+    "/collection": "Collection",
+    "/product": "The Piece",
+    "/wishlist": "Wishlist",
+    "/checkout": "Checkout",
+    "/about": "About",
+    "/contact": "Contact",
+    "/journal": "Stories",
+    "/faq": "FAQ",
+    "/care": "Care Guide",
+    "/shipping": "Shipping",
+    "/terms": "Terms",
+    "/privacy": "Privacy",
+    "/order": "Order Tracking",
+    "/process": "How We Work",
+    "/credits": "Credits",
+    "/admin": "Admin"
+  };
+  var JOURNAL = {
+    "/journal/pashmina": "Pashmina",
+    "/journal/carpets": "Carpets",
+    "/journal/craft": "Craft",
+    "/journal/heritage": "Heritage"
+  };
+
+  function pageName(path) {
+    if (!path) return "Home";
+    path = path.split("?")[0].split("#")[0];
+    if (path.length > 1 && path.charAt(path.length - 1) === "/") path = path.slice(0, -1);
+    if (path.indexOf(BASE) === 0) path = path.slice(BASE.length) || "/";
+    if (path.charAt(0) !== "/") path = "/" + path;
+    if (JOURNAL[path]) return JOURNAL[path];
+    if (NAMES[path]) return NAMES[path];
+    if (path.indexOf("/product/") === 0) return "The Piece";
+    if (path.indexOf("/journal/") === 0) return "Stories";
+    var seg = path.split("/").filter(Boolean).pop();
+    if (!seg) return "Home";
+    return seg.replace(/[-_]+/g, " ").replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+  }
+
+  var el = document.createElement("div");
+  el.className = "ke-page";
+  el.setAttribute("aria-hidden", "true");
+  el.innerHTML =
+    '<div class="ke-page-silk ke-page-silk--l"></div>' +
+    '<div class="ke-page-silk ke-page-silk--r"></div>' +
+    '<div class="ke-page-silk ke-page-silk--b"></div>' +
+    '<img class="ke-page-shawl" src="' + BASE + '/assets/opt/jamawar-stole-red-1.jpeg" alt="" width="1200" height="1600" decoding="async">' +
+    '<div class="ke-page-copy"><p class="ke-page-kicker">Kashmir Emporium</p><h1 class="ke-page-title">Home</h1></div>';
+  var titleEl = el.querySelector(".ke-page-title");
+
+  var petals = document.createDocumentFragment();
+  for (var i = 0; i < 16; i++) {
+    var p = document.createElement("span");
+    p.className = "ke-page-petal";
+    p.style.setProperty("--pl", (4 + Math.random() * 92).toFixed(1) + "%");
+    p.style.setProperty("--pd", (Math.random() * 4.2).toFixed(2) + "s");
+    p.style.setProperty("--ps", (0.7 + Math.random() * 0.7).toFixed(2));
+    petals.appendChild(p);
+  }
+  el.appendChild(petals);
+
+  function mount() { if (document.body) document.body.appendChild(el); }
+  if (document.body) mount();
+  else document.addEventListener("DOMContentLoaded", mount);
+
+  var busy = false;
+  var timer = null;
+
+  function show(name) {
+    if (busy) return;
+    busy = true;
+    titleEl.textContent = name;
+    el.classList.remove("is-leaving");
+    el.classList.add("is-active");
+    // restart title animation
+    titleEl.style.animation = "none";
+    void titleEl.offsetWidth;
+    titleEl.style.animation = "";
+    var kicker = el.querySelector(".ke-page-kicker");
+    if (kicker) {
+      kicker.style.animation = "none";
+      void kicker.offsetWidth;
+      kicker.style.animation = "";
+    }
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      el.classList.add("is-leaving");
+      setTimeout(function () {
+        el.classList.remove("is-active", "is-leaving");
+        busy = false;
+      }, 480);
+    }, 1400);
+  }
+
+  function isInternal(href) {
+    if (!href || href.charAt(0) === "#") return false;
+    if (/^(tel:|mailto:|https?:\/\/(?!thexstudio001-yra\.github\.io))/i.test(href)) return false;
+    if (href.indexOf(BASE) === 0) return true;
+    if (href.charAt(0) === "/") return true;
+    // relative like ./collection or collection
+    if (/^\.{0,2}\//.test(href)) return true;
+    return false;
+  }
+
+  function toPath(href) {
+    if (href.indexOf(BASE) === 0) return href.slice(BASE.length) || "/";
+    if (href.charAt(0) === "/") return href;
+    return "/" + href.replace(/^\.\//, "");
+  }
+
+  document.addEventListener("click", function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
+    var href = a.getAttribute("href");
+    if (!isInternal(href)) return;
+    var path = toPath(href);
+    // same page? allow default (hash etc)
+    var cur = location.pathname + location.search;
+    if (path === cur || path === location.pathname) return;
+    e.preventDefault();
+    show(pageName(path));
+    setTimeout(function () {
+      history.pushState({}, "", href);
+      window.dispatchEvent(new PopStateEvent("popstate", { state: {} }));
+    }, 200);
+  }, true);
+
+  window.addEventListener("popstate", function () {
+    show(pageName(location.pathname + location.search));
+  });
+})();
 </script>
 </body>
 </html>
