@@ -88,11 +88,11 @@ const DESKTOP: FanPreset = {
   canvasH: 398,
   pivotX: 362,
   pivotY: 418,
-  restArc: 76,
-  openArc: 96,
-  lift: 26,
-  activeScale: 1.06,
-  push: 5,
+  restArc: 58,
+  openArc: 98,
+  lift: 28,
+  activeScale: 1.07,
+  push: 6,
   pushReach: 2,
 };
 
@@ -104,8 +104,8 @@ const COMPACT: FanPreset = {
   canvasH: 354,
   pivotX: 316,
   pivotY: 360,
-  restArc: 82,
-  openArc: 98,
+  restArc: 72,
+  openArc: 100,
   lift: 22,
   activeScale: 1.05,
   push: 4.5,
@@ -113,6 +113,22 @@ const COMPACT: FanPreset = {
 };
 
 const COMPACT_BREAKPOINT = 560;
+const DEAL_ARC = 18;
+const DEAL_RADIUS_INSET = 44;
+const DEAL_SCALE = 0.8;
+const DEAL_STAGGER_MS = 62;
+const DEAL_SETTLE_MS = 1280;
+const DEMO_INDEX = 3;
+const DEMO_FIRST_DELAY_MS = 700;
+const DEMO_SHOW_MS = 1500;
+const DEMO_HOLD_MS = 4200;
+
+function prefersReducedMotion() {
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+    return false;
+  }
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
 
 function getPose(
   index: number,
@@ -150,6 +166,22 @@ function getPose(
   };
 }
 
+function getDealPose(index: number, preset: FanPreset, count: number) {
+  const angle = -DEAL_ARC / 2 + (index * DEAL_ARC) / Math.max(1, count - 1);
+  const radius = preset.R - DEAL_RADIUS_INSET;
+  const rad = (angle * Math.PI) / 180;
+  const cx = radius * Math.sin(rad);
+  const cy = -radius * Math.cos(rad);
+  const x = preset.pivotX + cx - preset.W / 2;
+  const y = preset.pivotY + cy - preset.H / 2;
+  const center = (count - 1) / 2;
+
+  return {
+    transform: `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) rotate(${angle.toFixed(2)}deg) scale(${DEAL_SCALE})`,
+    zIndex: count - Math.ceil(Math.abs(index - center)),
+  };
+}
+
 export function HeroCardSpread() {
   const rootRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<Array<HTMLAnchorElement | null>>([]);
@@ -162,6 +194,17 @@ export function HeroCardSpread() {
     }
     return window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   });
+  const [reducedMotion, setReducedMotion] = useState<boolean>(() =>
+    prefersReducedMotion(),
+  );
+  const [introDone, setIntroDone] = useState<boolean>(
+    () => typeof document === "undefined" || !document.getElementById("ke-intro"),
+  );
+  const [dealt, setDealt] = useState<boolean>(() => prefersReducedMotion());
+  const [entering, setEntering] = useState(false);
+  const [interacted, setInteracted] = useState(false);
+  const [demoActive, setDemoActive] = useState(false);
+  const [inView, setInView] = useState(true);
 
   useLayoutEffect(() => {
     const node = rootRef.current;
@@ -193,15 +236,124 @@ export function HeroCardSpread() {
     return () => query.removeEventListener("change", update);
   }, []);
 
+  useEffect(() => {
+    if (typeof window.matchMedia !== "function") return;
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReducedMotion(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    if (introDone) return;
+    const checkIntro = () => {
+      if (!document.getElementById("ke-intro")) setIntroDone(true);
+    };
+    checkIntro();
+    const observer = new MutationObserver(checkIntro);
+    observer.observe(document.body, { childList: true });
+    return () => observer.disconnect();
+  }, [introDone]);
+
+  useEffect(() => {
+    if (!introDone || dealt) return;
+    if (reducedMotion) {
+      setDealt(true);
+      return;
+    }
+
+    let firstFrame = 0;
+    let secondFrame = 0;
+    firstFrame = requestAnimationFrame(() => {
+      secondFrame = requestAnimationFrame(() => {
+        setEntering(true);
+        setDealt(true);
+      });
+    });
+    return () => {
+      cancelAnimationFrame(firstFrame);
+      cancelAnimationFrame(secondFrame);
+    };
+  }, [dealt, introDone, reducedMotion]);
+
+  useEffect(() => {
+    if (!entering) return;
+    const timeout = window.setTimeout(() => setEntering(false), DEAL_SETTLE_MS);
+    return () => window.clearTimeout(timeout);
+  }, [entering]);
+
+  useEffect(() => {
+    const node = rootRef.current;
+    if (!node || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      (entries) => setInView(entries[0]?.isIntersecting ?? true),
+      { threshold: 0.12 },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
   const isCompact = width > 0 && width < COMPACT_BREAKPOINT;
+  const autoDemoReady =
+    dealt &&
+    !entering &&
+    finePointer &&
+    !isCompact &&
+    !reducedMotion &&
+    !interacted &&
+    inView;
+
+  useEffect(() => {
+    if (!autoDemoReady) {
+      setDemoActive(false);
+      return;
+    }
+
+    let cancelled = false;
+    let showTimer = 0;
+    let hideTimer = 0;
+
+    const scheduleShow = (delay: number) => {
+      showTimer = window.setTimeout(() => {
+        if (cancelled) return;
+        if (document.visibilityState === "hidden") {
+          scheduleShow(1200);
+          return;
+        }
+        setDemoActive(true);
+        hideTimer = window.setTimeout(() => {
+          if (cancelled) return;
+          setDemoActive(false);
+          scheduleShow(DEMO_HOLD_MS);
+        }, DEMO_SHOW_MS);
+      }, delay);
+    };
+
+    scheduleShow(DEMO_FIRST_DELAY_MS);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(showTimer);
+      window.clearTimeout(hideTimer);
+    };
+  }, [autoDemoReady]);
+
   const preset = isCompact ? COMPACT : DESKTOP;
   const scale = width > 0 ? Math.min(1, width / preset.canvasW) : 1;
-  const expanded = !finePointer || isCompact || open;
+  const expanded = !finePointer || isCompact || open || demoActive;
+  const effectiveActive = active ?? (demoActive ? DEMO_INDEX : null);
   const arc = expanded ? preset.openArc : preset.restArc;
   const containerHeight = Math.round(preset.canvasH * scale);
 
+  const claimInteraction = () => {
+    setInteracted(true);
+    setDemoActive(false);
+  };
+
   const onRootPointerEnter = (event: ReactPointerEvent<HTMLDivElement>) => {
-    if (event.pointerType !== "touch") setOpen(true);
+    if (event.pointerType === "touch") return;
+    claimInteraction();
+    setOpen(true);
   };
 
   const onRootPointerLeave = (event: ReactPointerEvent<HTMLDivElement>) => {
@@ -230,6 +382,7 @@ export function HeroCardSpread() {
     else return;
 
     event.preventDefault();
+    claimInteraction();
     cardRefs.current[next]?.focus();
   };
 
@@ -241,7 +394,9 @@ export function HeroCardSpread() {
       role="group"
       aria-label="Featured handwoven shawls"
       data-open={expanded ? "true" : "false"}
-      data-active={active === null ? "" : String(active)}
+      data-active={effectiveActive === null ? "" : String(effectiveActive)}
+      data-dealing={entering ? "true" : "false"}
+      data-demo={demoActive ? "true" : "false"}
       onPointerEnter={onRootPointerEnter}
       onPointerLeave={onRootPointerLeave}
       onBlur={onRootBlur}
@@ -260,9 +415,11 @@ export function HeroCardSpread() {
         }}
       >
         {CARDS.map((card, index) => {
-          const pose = getPose(index, active, arc, preset, CARDS.length);
-          const isActive = active === index;
-          const isDimmed = active !== null && !isActive;
+          const pose = dealt
+            ? getPose(index, effectiveActive, arc, preset, CARDS.length)
+            : getDealPose(index, preset, CARDS.length);
+          const isActive = effectiveActive === index;
+          const isDimmed = effectiveActive !== null && !isActive;
 
           return (
             <a
@@ -281,12 +438,18 @@ export function HeroCardSpread() {
                 height: `${preset.H}px`,
                 transform: pose.transform,
                 zIndex: pose.zIndex,
+                opacity: dealt ? undefined : 0,
+                transitionDelay: entering
+                  ? `${index * DEAL_STAGGER_MS}ms`
+                  : undefined,
               }}
               onPointerEnter={() => {
+                claimInteraction();
                 if (finePointer) setOpen(true);
                 setActive(index);
               }}
               onFocus={() => {
+                claimInteraction();
                 setOpen(true);
                 setActive(index);
               }}
