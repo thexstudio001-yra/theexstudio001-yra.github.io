@@ -55,32 +55,7 @@
           if (im.parentNode) im.parentNode.removeChild(im);
         });
       }).observe(plate, { childList: true, subtree: true });
-      setTimeout(function () {
-        var r = [];
-        var all = document.querySelectorAll('.hero--editorial .hero-plate img');
-        r.push('plateImgs=' + all.length);
-        all.forEach(function (im, i) {
-          var c = getComputedStyle(im);
-          r.push(i + ':cls=' + im.className.substring(0, 30) + ',disp=' + c.display + ',vis=' + c.visibility + ',op=' + c.opacity + ',z=' + c.zIndex + ',pos=' + c.position);
-        });
-        var fan = document.querySelector('.hero-fan');
-        if (fan) { var fc = getComputedStyle(fan); r.push('fan:bg=' + fc.backgroundColor + ',z=' + fc.zIndex + ',r=' + fc.borderRadius); }
-        var big = [];
-document.querySelectorAll('img').forEach(function (im) {
-          if (im.naturalWidth > 400 && !im.classList.contains('hero-fan-card')) {
-            var c = getComputedStyle(im);
-            big.push('OUTSIDE:src=' + im.src.split('/').pop() + ',w=' + im.offsetWidth + ',disp=' + c.display + ',parent=' + (im.parentElement ? im.parentElement.className : '?'));
-          }
-        });
-        var plate = document.querySelector('.hero--editorial .hero-plate');
-        if (plate) {
-          var pc = getComputedStyle(plate);
-          r.push('plate:bgimg=' + (pc.backgroundImage || 'none').substring(0, 80));
-          r.push('plateHTML=' + plate.innerHTML.substring(0, 200));
-        }
-        r.push('big=' + big.length + ';' + big.join(' ;; '));
-        document.documentElement.setAttribute('data-h', r.join(' | '));
-      }, 1500);
+      
     }
     return true;
   }
