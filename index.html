@@ -470,5 +470,16 @@
 })();
 </script>
 
-</body>
+<script>
+setTimeout(function(){
+  var m = document.querySelector('main'); if(!m){document.documentElement.setAttribute('data-gaps','NO MAIN');return;}
+  var r = [];
+  Array.prototype.slice.call(m.children).forEach(function(c, i){
+    var s = getComputedStyle(c);
+    var b = c.getBoundingClientRect();
+    r.push(i+':'+c.tagName+'.'+(c.className||'').toString().split(' ')[0]+' h='+Math.round(b.height)+' pt='+s.paddingTop+' pb='+s.paddingBottom+' mt='+s.marginTop+' mb='+s.marginBottom);
+  });
+  document.documentElement.setAttribute('data-gaps', r.join(' | '));
+}, 6000);
+</script></body>
 </html>
