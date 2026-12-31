@@ -4196,7 +4196,17 @@ a.footer-mega {
 }
 
 /* ---------- 46. hero only: spread-cards fan animation ---------- */
-.hero--editorial .hero-plate { overflow: visible !important; }
+.hero--editorial .hero-plate { overflow: visible !important; background: #f3efe9 !important; }
+.hero--editorial .hero-plate > *:not(.hero-fan) { display: none !important; }
+.hero--editorial .hero-plate > img,
+.hero--editorial .hero-plate img:not(.hero-fan-card) {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+  pointer-events: none !important;
+}
 .hero--editorial .hero-plate img:not(.hero-fan-card),
 .hero--editorial .hero-plate > img,
 html.js .hero--editorial .hero-plate img:not(.hero-fan-card) {

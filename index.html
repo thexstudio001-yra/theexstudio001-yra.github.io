@@ -49,42 +49,17 @@
       fan.appendChild(im);
     });
     Array.prototype.slice.call(plate.querySelectorAll('img')).forEach(function (im) { if (!im.classList.contains('hero-fan-card') && im.parentNode) im.parentNode.removeChild(im); }); plate.appendChild(fan);
-    if (window.MutationObserver) {
-      new MutationObserver(function () {
-        Array.prototype.slice.call(plate.querySelectorAll('img:not(.hero-fan-card)')).forEach(function (im) {
-          if (im.parentNode) im.parentNode.removeChild(im);
-        });
-      }).observe(plate, { childList: true, subtree: true });
-      setTimeout(function () {
-        var r = [];
-        var els = plate.querySelectorAll('*');
-        r.push('children=' + els.length);
-        els.forEach(function (el, i) {
-          if (i > 25) return;
-          var c = getComputedStyle(el);
-          var bg = c.backgroundImage;
-          if (bg && bg !== 'none') r.push('BG:' + el.tagName + '.' + (el.className||'').toString().substring(0,40) + '=' + bg.substring(0,80));
-          if (parseInt(c.zIndex) > 2) r.push('Z:' + el.tagName + '.' + (el.className||'').toString().substring(0,40) + '=z' + c.zIndex + ',pos=' + c.position);
-        });
-        var pb = getComputedStyle(plate, '::before');
-        var pa = getComputedStyle(plate, '::after');
-        if (pb.backgroundImage !== 'none') r.push('plate::before BG=' + pb.backgroundImage.substring(0,80));
-        if (pa.backgroundImage !== 'none') r.push('plate::after BG=' + pa.backgroundImage.substring(0,80));
-        r.push('plateKids=' + Array.prototype.map.call(plate.children, function(c){return c.tagName+'.'+(c.className||'').toString().substring(0,25)}).join(','));
-        r.push('stackHTML=' + (plate.querySelector('.hero-stack') ? plate.querySelector('.hero-stack').innerHTML.substring(0, 200) : 'none'));
-        var el = plate;
-        while (el && el !== document.body) {
-          var c = getComputedStyle(el);
-          if (c.backgroundImage && c.backgroundImage !== 'none') r.push('ANC BG:' + el.tagName + '.' + (el.className||'').toString().substring(0,40) + '=' + c.backgroundImage.substring(0,100));
-          if (parseInt(c.zIndex) > 2 && c.position !== 'static') r.push('ANC Z:' + el.tagName + '.' + (el.className||'').toString().substring(0,40) + '=z' + c.zIndex);
-          el = el.parentElement;
-        }
-        document.querySelectorAll('.hero--editorial img, .hero img, figure img').forEach(function (im) {
-          var c = getComputedStyle(im);
-          if (c.display !== 'none' && im.offsetWidth > 200) r.push('BIGIM:' + im.src.split('/').pop() + ',w=' + im.offsetWidth + ',cls=' + im.className.substring(0,30));
-        });
-        document.documentElement.setAttribute('data-h2', r.join(' | '));
-      }, 2000);
+    function strip() {
+      Array.prototype.slice.call(plate.querySelectorAll('img:not(.hero-fan-card)')).forEach(function (im) {
+        if (im.parentNode) im.parentNode.removeChild(im);
+      });
+      Array.prototype.slice.call(plate.children).forEach(function (ch) {
+        if (!ch.classList.contains('hero-fan')) ch.style.setProperty('display', 'none', 'important');
+      });
+    }
+    strip();
+    (function loop() { strip(); requestAnimationFrame(loop); })();
+      
       
     }
     return true;
