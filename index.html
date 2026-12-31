@@ -487,7 +487,7 @@ setTimeout(function(){
     var pt = parseFloat(s.paddingTop)||0;
     var pb = parseFloat(s.paddingBottom)||0;
     var tot = g+mt+mb+pt+pb;
-    if (tot > 60) r.push('BIG:'+c.tagName+'.'+(c.className||'').toString().split(' ').slice(0,2).join('.')+' g='+s.rowGap+' m='+s.marginTop+'/'+s.marginBottom+' p='+s.paddingTop+'/'+s.paddingBottom+' h='+Math.round(c.getBoundingClientRect().height));
+    if (tot > 20) r.push('G:'+c.tagName+'.'+(c.className||'').toString().split(' ').slice(0,2).join('.')+' g='+s.rowGap+'/'+s.columnGap+' m='+s.marginTop+'/'+s.marginBottom+' p='+s.paddingTop+'/'+s.paddingBottom+' h='+Math.round(c.getBoundingClientRect().height));
   });
   document.documentElement.setAttribute('data-gaps', r.join(' | '));
 }, 6000);
