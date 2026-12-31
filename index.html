@@ -67,7 +67,7 @@
   if (mount()) return;
   var n = 0;
   var t = setInterval(function () {
-    if (mount() || ++n > 40) clearInterval(t);
+    if (mount() || ++n > 200) clearInterval(t);
   }, 100);
 })();
 </script>
@@ -418,6 +418,26 @@
 })();
 </script>
 
+<script>
+(function () {
+  if (!window.MutationObserver) return;
+  var tries = 0;
+  new MutationObserver(function () {
+    var plate = document.querySelector('.hero--editorial .hero-plate');
+    if (plate && !plate.querySelector('.hero-fan')) {
+      var BASE = '/theexstudio001-yra.github.io';
+      var IMGS = ['/assets/opt/hero-floral-shawl.jpg','/assets/opt/jamawar-stole-red-1.jpeg','/assets/opt/pure-pashmina-floral-1.jpeg','/assets/opt/kani-navy-floral-1.jpeg','/assets/opt/pashmina-jali-red-1.jpeg','/assets/opt/moon-light-stole-1.jpeg','/assets/opt/soozni-work-pure-pashmina-1.jpeg'];
+      var fan = document.createElement('div'); fan.className = 'hero-fan'; fan.setAttribute('aria-hidden','true');
+      IMGS.forEach(function (src) { var im = document.createElement('img'); im.className='hero-fan-card'; im.src=BASE+src; im.alt=''; im.decoding='async'; im.draggable=false; fan.appendChild(im); });
+      Array.prototype.slice.call(plate.querySelectorAll('img')).forEach(function (im) { if (im.parentNode) im.parentNode.removeChild(im); });
+      plate.appendChild(fan);
+      (function strip() { Array.prototype.slice.call(plate.children).forEach(function (ch) { if (!ch.classList.contains('hero-fan')) ch.style.setProperty('display','none','important'); }); requestAnimationFrame(strip); })();
+      tries = 999;
+    }
+    if (++tries > 400) obs.disconnect();
+  }).observe(document.documentElement, { childList: true, subtree: true });
+})();
+</script>
 <script>
 (function () {
   var plate = document.querySelector('.hero--editorial .hero-plate');
