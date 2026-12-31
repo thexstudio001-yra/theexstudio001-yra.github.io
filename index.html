@@ -449,5 +449,7 @@
   Array.prototype.slice.call(plate.querySelectorAll('img')).forEach(function (im) { if (!im.classList.contains('hero-fan-card') && im.parentNode) im.parentNode.removeChild(im); }); plate.appendChild(fan);
 })();
 </script>
-</body>
+<script>
+setTimeout(function(){var e=document.getElementById('ke-intro');if(!e){document.documentElement.setAttribute('data-aintro','GONE');return;}var r=[];['ke-pf','ke-sn','ke-bp','ke-intro-loom','ke-intro-kicker','ke-intro-title'].forEach(function(c){var el=e.querySelector('.'+c);if(!el){r.push(c+':MISSING');return;}var s=getComputedStyle(el);r.push(c+':op='+s.opacity+',an='+s.animationName+',disp='+s.display+',vis='+s.visibility+',tf='+s.transform.substring(0,40));});document.documentElement.setAttribute('data-aintro',r.join(' | '));},900);
+</script></body>
 </html>
