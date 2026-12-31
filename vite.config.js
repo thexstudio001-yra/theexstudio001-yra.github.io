@@ -89,9 +89,23 @@ function adminApi() {
   };
 }
 
+function prefixAssetPaths() {
+  const base = "/theexstudio001-yra.github.io";
+  return {
+    name: "prefix-asset-paths",
+    generateBundle(_opts, bundle) {
+      for (const item of Object.values(bundle)) {
+        if (item.type === "chunk" && item.fileName.endsWith(".js")) {
+          item.code = item.code.replace(/"\/assets\//g, `"${base}/assets/`);
+        }
+      }
+    }
+  };
+}
+
 export default defineConfig({
   base: "/theexstudio001-yra.github.io/",
-  plugins: [react(), adminApi()],
+  plugins: [react(), adminApi(), prefixAssetPaths()],
   build: {
     rollupOptions: {
       output: { entryFileNames: "assets/index.js" }
