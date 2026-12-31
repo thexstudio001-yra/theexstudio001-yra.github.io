@@ -1,5 +1,9 @@
 node_modules/
-vite.log
-dist/
+.env
+.env.*
+!.env.example
+supabase/.temp/
+supabase/.branches/
+supabase/seed/*.generated.sql
+.DS_Store
 *.log
-.verify-*.mjs
