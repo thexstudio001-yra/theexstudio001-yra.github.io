@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/theexstudio001-yra.github.io/css/finish.css?v=82">
+  <link rel="stylesheet" href="/theexstudio001-yra.github.io/css/finish.css?v=75">
   <script>
     (function () {
       var BASE = '/theexstudio001-yra.github.io';
@@ -63,31 +63,39 @@
       });
     };
   </script>
-  <script type="module" crossorigin src="/theexstudio001-yra.github.io/assets/index-DBmb-sy4.js?v=10"></script>
+  <script type="module" crossorigin src="/theexstudio001-yra.github.io/assets/index-DBmb-sy4.js?v=3?v=2"></script>
   <script src="/theexstudio001-yra.github.io/assets/care-widget.js" defer></script>
 </head>
 <body>
   <div id="root"></div>
-        <div id="ke-intro" class="ke-intro ke-intro--card" aria-hidden="true">
+                <div id="ke-intro" class="ke-intro ke-intro--card" aria-hidden="true">
     <div class="ke-intro-bgtext" aria-hidden="true">KASHMIR</div>
     <div class="ke-intro-deco ke-intro-deco--tl" aria-hidden="true"></div>
     <div class="ke-intro-deco ke-intro-deco--br" aria-hidden="true"></div>
     <div class="ke-intro-card">
-      <p class="ke-intro-kicker" style="opacity:1 !important;color:#c77486 !important;">Kashmir Emporium</p>
-      <div class="ke-intro-product-wrap">
-        <img class="ke-intro-product" src="/theexstudio001-yra.github.io/assets/opt/jamawar-stole-red-1.jpeg" alt="" width="1200" height="1600">
+      <p class="ke-intro-kicker">Kashmir Emporium</p>
+      <div class="ke-intro-stage">
+        <div class="ke-intro-loom" aria-hidden="true"></div>
+        <div class="ke-intro-product-wrap">
+          <img class="ke-intro-product" src="/theexstudio001-yra.github.io/assets/opt/jamawar-stole-red-1.jpeg" alt="" width="1200" height="1600">
+        </div>
+        <div class="ke-intro-dip" aria-hidden="true"></div>
+        <div class="ke-intro-sprinkles" aria-hidden="true">
+          <i class="ke-intro-sp"></i><i class="ke-intro-sp"></i><i class="ke-intro-sp"></i><i class="ke-intro-sp"></i>
+          <i class="ke-intro-sp"></i><i class="ke-intro-sp"></i><i class="ke-intro-sp"></i><i class="ke-intro-sp"></i>
+        </div>
       </div>
-      <p class="ke-intro-name" style="opacity:1 !important;color:#5e3a4d !important;">Jamawar Shawl</p>
+      <p class="ke-intro-name">Jamawar Shawl</p>
       <div class="ke-intro-check" aria-hidden="true">
         <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
           <circle cx="24" cy="24" r="24" fill="#2d6a4f"/>
           <path d="M14 24.5L21 31.5L34 17" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
-      <h1 class="ke-intro-title" style="opacity:1 !important;color:#5e3a4d !important;">Crafts from the Valley</h1>
-      <p class="ke-intro-sub" style="opacity:1 !important;color:#8a6a78 !important;">Spencer Plaza &middot; Chennai</p>
+      <h1 class="ke-intro-title">Crafts from the Valley</h1>
+      <p class="ke-intro-sub">Spencer Plaza &middot; Chennai</p>
     </div>
-    <button type="button" class="ke-intro-skip" id="ke-intro-skip" style="opacity:1 !important;color:#5e3a4d !important;">Enter</button>
+    <button type="button" class="ke-intro-skip" id="ke-intro-skip">Enter</button>
   </div>
   
   
@@ -109,7 +117,7 @@
       var skip = document.getElementById('ke-intro-skip');
       if (skip) skip.addEventListener('click', hide);
       el.addEventListener('click', hide);
-      setTimeout(hide, 1600);
+      setTimeout(hide, 2600);
       window.addEventListener('keydown', function (e) {
         if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') hide();
       });
