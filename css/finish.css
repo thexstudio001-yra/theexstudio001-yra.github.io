@@ -3992,7 +3992,7 @@ a.footer-mega {
 .ke-intro.ke-intro--poster .ke-intro-dot,
 .ke-intro.ke-intro--poster .ke-intro-coming { display: none !important; }
 .ke-intro--poster { background: #f7f0e8 !important; }
-/* ---------- 45. build-up storytelling intro (scoop-build style, KE details) ---------- */
+/* ---------- 45. layered build-up storytelling intro (standout client edition) ---------- */
 .ke-intro.ke-intro--card {
   background: #f3efe9 !important;
   opacity: 1 !important;
@@ -4027,9 +4027,13 @@ a.footer-mega {
   white-space: nowrap !important;
   pointer-events: none !important;
   z-index: 1 !important;
-  animation: ke-build-bg 1.2s ease both !important;
+  animation: ke-build-bg 2.6s ease-out both !important;
 }
-@keyframes ke-build-bg { from { opacity: 0; letter-spacing: 0.22em; } to { opacity: 1; letter-spacing: 0.04em; } }
+@keyframes ke-build-bg {
+  0% { opacity: 0; letter-spacing: 0.28em; transform: translate(-50%, -52%) scale(0.92); }
+  35% { opacity: 1; letter-spacing: 0.06em; }
+  100% { opacity: 1; letter-spacing: 0.04em; transform: translate(-50%, -52%) scale(1.04); }
+}
 
 .ke-intro-deco {
   position: absolute !important;
@@ -4038,9 +4042,11 @@ a.footer-mega {
   border-radius: 50% !important;
   pointer-events: none !important;
   z-index: 1 !important;
+  animation: ke-deco-pulse 3s ease-in-out infinite alternate !important;
 }
 .ke-intro-deco--tl { left: -3% !important; top: -4% !important; background: radial-gradient(circle at 40% 40%, rgba(163, 18, 42, 0.35), rgba(163, 18, 42, 0) 70%) !important; }
-.ke-intro-deco--br { right: -4% !important; bottom: -5% !important; background: radial-gradient(circle at 60% 60%, rgba(199, 116, 134, 0.32), rgba(199, 116, 134, 0) 70%) !important; }
+.ke-intro-deco--br { right: -4% !important; bottom: -5% !important; background: radial-gradient(circle at 60% 60%, rgba(199, 116, 134, 0.32), rgba(199, 116, 134, 0) 70%) !important; animation-delay: -1.5s !important; }
+@keyframes ke-deco-pulse { from { transform: scale(0.86); opacity: 0.6; } to { transform: scale(1.22); opacity: 1; } }
 
 .ke-intro-card {
   position: relative !important;
@@ -4055,7 +4061,9 @@ a.footer-mega {
   padding: 0 !important;
   text-align: center !important;
   box-shadow: none !important;
+  animation: ke-card-settle 0.55s cubic-bezier(0.22,1,0.36,1) both !important;
 }
+@keyframes ke-card-settle { from { opacity: 0; transform: translateY(18px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
 .ke-intro-kicker {
   margin: 0 0 18px !important;
@@ -4067,33 +4075,57 @@ a.footer-mega {
   animation: ke-st-up 0.45s cubic-bezier(0.22,1,0.36,1) 0.05s both !important;
 }
 
-/* STAGE 1: empty circular loom / base */
+/* STAGE 1: orbiting double ring + empty circular loom */
 .ke-intro-stage {
   position: relative !important;
   width: min(58vw, 198px) !important;
   height: min(58vw, 198px) !important;
   margin: 0 auto !important;
 }
+.ke-intro-ring {
+  position: absolute !important;
+  inset: -16px !important;
+  border-radius: 50% !important;
+  border: 1px dashed rgba(199, 116, 134, 0.55) !important;
+  pointer-events: none !important;
+  animation: ke-orbit-spin 9s linear infinite, ke-st-up 0.5s ease 0.12s both !important;
+}
+.ke-intro-ring::before,
+.ke-intro-ring::after {
+  content: "" !important;
+  position: absolute !important;
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 50% !important;
+  background: #c77486 !important;
+  box-shadow: 0 0 12px rgba(199, 116, 134, 0.8) !important;
+}
+.ke-intro-ring::before { top: -4px; left: 50%; }
+.ke-intro-ring::after { bottom: -4px; right: 22%; width: 6px; height: 6px; background: #d8a86a; }
+@keyframes ke-orbit-spin { to { transform: rotate(360deg); } }
+
 .ke-intro-loom {
   position: absolute !important;
   inset: 0 !important;
   border-radius: 50% !important;
   border: 1.5px solid rgba(199, 116, 134, 0.65) !important;
   background: radial-gradient(circle at 50% 60%, #fff 0%, #f4e1d2 100%) !important;
-  box-shadow: 0 24px 60px -24px rgba(94, 58, 77, 0.28) !important;
-  animation: ke-loom 0.45s cubic-bezier(0.22,1,0.36,1) 0.15s both !important;
+  box-shadow: 0 24px 60px -24px rgba(94, 58, 77, 0.28), 0 0 0 0 rgba(199,116,134,0.35) !important;
+  animation: ke-loom 0.45s cubic-bezier(0.22,1,0.36,1) 0.15s both, ke-loom-glow 2.4s ease-out 0.3s both !important;
 }
-@keyframes ke-loom { from { opacity: 0; transform: scale(0.55) rotate(-25deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
+@keyframes ke-loom { from { opacity: 0; transform: scale(0.5) rotate(-30deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
+@keyframes ke-loom-glow { 0% { box-shadow: 0 24px 60px -24px rgba(94,58,77,0.28), 0 0 0 0 rgba(199,116,134,0.4); } 55% { box-shadow: 0 24px 60px -24px rgba(94,58,77,0.28), 0 0 0 24px rgba(199,116,134,0); } 100% { box-shadow: 0 24px 60px -24px rgba(94,58,77,0.28), 0 0 0 0 rgba(199,116,134,0); } }
 
-/* STAGE 2: product drops into the loom like a scoop */
+/* STAGE 2: product drops into the loom like a scoop, then floats */
 .ke-intro-product-wrap {
   position: absolute !important;
   inset: 14px !important;
   border-radius: 50% !important;
   overflow: hidden !important;
-  animation: ke-scoop 0.5s cubic-bezier(0.34,1.4,0.64,1) 0.55s both !important;
+  animation: ke-scoop 0.5s cubic-bezier(0.34,1.4,0.64,1) 0.55s both, ke-float 3s ease-in-out 1.2s infinite alternate !important;
 }
-@keyframes ke-scoop { from { opacity: 0; transform: translateY(-46px) scale(0.6); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes ke-scoop { from { opacity: 0; transform: translateY(-52px) scale(0.55) rotate(-8deg); } to { opacity: 1; transform: translateY(0) scale(1) rotate(0); } }
+@keyframes ke-float { from { transform: translateY(0) scale(1); } to { transform: translateY(-5px) scale(1.025); } }
 .ke-intro-product {
   display: block !important;
   width: 100% !important;
@@ -4102,39 +4134,59 @@ a.footer-mega {
   object-position: center 22% !important;
 }
 
-/* STAGE 3: chocolate-dip style rosewood glaze sweep */
+/* STAGE 3: chocolate-dip style rosewood glaze sweep + light sheen */
 .ke-intro-dip {
   position: absolute !important;
   inset: 14px !important;
   border-radius: 50% !important;
   pointer-events: none !important;
-  background: linear-gradient(180deg, rgba(94,58,77,0) 42%, rgba(163,18,42,0.32) 72%, rgba(94,58,77,0.55) 100%) !important;
+  background: linear-gradient(180deg, rgba(94,58,77,0) 40%, rgba(163,18,42,0.32) 72%, rgba(94,58,77,0.55) 100%) !important;
   animation: ke-dip 0.5s cubic-bezier(0.4,0,0.2,1) 0.95s both !important;
 }
 @keyframes ke-dip { from { clip-path: inset(0 0 100% 0); opacity: 0.3; } to { clip-path: inset(0 0 0 0); opacity: 1; } }
+.ke-intro-sheen {
+  position: absolute !important;
+  inset: 14px !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+  animation: ke-sheen-in 0.4s ease 1.2s both !important;
+}
+.ke-intro-sheen::after {
+  content: "" !important;
+  position: absolute !important;
+  top: -20%; left: -120% !important;
+  width: 55%; height: 140% !important;
+  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.7) 50%, rgba(255,255,255,0) 100%) !important;
+  transform: rotate(22deg) !important;
+  animation: ke-sheen-sweep 0.9s ease-in-out 1.25s both !important;
+}
+@keyframes ke-sheen-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ke-sheen-sweep { from { left: -120%; } to { left: 160%; } }
 
-/* STAGE 4: chopped-pistachio style gold/crimson sprinkle pop */
+/* STAGE 4: chopped-pistachio style gold/crimson sprinkle pop + steady sparkle */
 .ke-intro-sprinkles { position: absolute !important; inset: 0 !important; pointer-events: none !important; }
 .ke-intro-sp {
   position: absolute !important;
   width: 9px !important;
   height: 9px !important;
   border-radius: 50% !important;
-  animation: ke-sp 0.34s cubic-bezier(0.34,1.6,0.64,1) both !important;
+  animation: ke-sp 0.34s cubic-bezier(0.34,1.6,0.64,1) both, ke-sp-twinkle 1.4s ease-in-out infinite alternate !important;
 }
 .ke-intro-sp:nth-child(odd) { background: #c77486 !important; }
 .ke-intro-sp:nth-child(even) { background: #d8a86a !important; }
-.ke-intro-sp:nth-child(1) { left: 6%; top: 26%; animation-delay: 1.25s; }
-.ke-intro-sp:nth-child(2) { right: 8%; top: 18%; animation-delay: 1.31s; }
-.ke-intro-sp:nth-child(3) { left: 14%; bottom: 20%; animation-delay: 1.37s; }
-.ke-intro-sp:nth-child(4) { right: 12%; bottom: 24%; animation-delay: 1.43s; }
-.ke-intro-sp:nth-child(5) { left: 46%; top: 2%; animation-delay: 1.49s; }
-.ke-intro-sp:nth-child(6) { right: 2%; top: 52%; animation-delay: 1.55s; }
-.ke-intro-sp:nth-child(7) { left: 2%; top: 58%; animation-delay: 1.61s; }
-.ke-intro-sp:nth-child(8) { left: 50%; bottom: 2%; animation-delay: 1.67s; }
+.ke-intro-sp:nth-child(1) { left: 6%; top: 26%; animation-delay: 1.25s, 1.6s; }
+.ke-intro-sp:nth-child(2) { right: 8%; top: 18%; animation-delay: 1.31s, 1.8s; }
+.ke-intro-sp:nth-child(3) { left: 14%; bottom: 20%; animation-delay: 1.37s, 2.0s; }
+.ke-intro-sp:nth-child(4) { right: 12%; bottom: 24%; animation-delay: 1.43s, 1.7s; }
+.ke-intro-sp:nth-child(5) { left: 46%; top: 2%; animation-delay: 1.49s, 2.1s; }
+.ke-intro-sp:nth-child(6) { right: 2%; top: 52%; animation-delay: 1.55s, 1.9s; }
+.ke-intro-sp:nth-child(7) { left: 2%; top: 58%; animation-delay: 1.61s, 2.2s; }
+.ke-intro-sp:nth-child(8) { left: 50%; bottom: 2%; animation-delay: 1.67s, 1.75s; }
 @keyframes ke-sp { from { opacity: 0; transform: scale(0) rotate(-40deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
+@keyframes ke-sp-twinkle { from { opacity: 0.55; transform: scale(0.85); } to { opacity: 1; transform: scale(1.25); } }
 
-/* STAGE 5: details land */
+/* STAGE 5: details land with check ring burst + title shimmer */
 .ke-intro-name {
   margin: 16px 0 0 !important;
   font-family: "Outfit", "Segoe UI", system-ui, sans-serif !important;
@@ -4145,11 +4197,21 @@ a.footer-mega {
   animation: ke-st-up 0.4s cubic-bezier(0.22,1,0.36,1) 1.45s both !important;
 }
 .ke-intro-check {
+  position: relative !important;
   width: 48px !important;
   height: 48px !important;
   margin: 14px auto 10px !important;
   animation: ke-check 0.45s cubic-bezier(0.34,1.56,0.64,1) 1.62s both !important;
 }
+.ke-intro-check::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: -6px !important;
+  border-radius: 50% !important;
+  border: 2px solid rgba(45, 106, 79, 0.55) !important;
+  animation: ke-check-ring 0.7s ease-out 1.75s both !important;
+}
+@keyframes ke-check-ring { from { opacity: 0.9; transform: scale(0.6); } to { opacity: 0; transform: scale(1.8); } }
 .ke-intro-check svg { display: block !important; width: 100% !important; height: 100% !important; }
 @keyframes ke-check { from { opacity: 0; transform: scale(0.2) rotate(-30deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
 .ke-intro-title {
@@ -4160,9 +4222,10 @@ a.footer-mega {
   line-height: 1.15 !important;
   letter-spacing: -0.01em !important;
   color: #5e3a4d !important;
-  animation: ke-st-up 0.45s cubic-bezier(0.22,1,0.36,1) 1.78s both !important;
+  animation: ke-st-up 0.45s cubic-bezier(0.22,1,0.36,1) 1.78s both, ke-title-glow 1.4s ease 2.1s both !important;
 }
 .ke-intro-title em { color: #c77486 !important; font-style: italic !important; }
+@keyframes ke-title-glow { 0% { text-shadow: 0 0 0 rgba(199,116,134,0); } 40% { text-shadow: 0 0 18px rgba(199,116,134,0.45); } 100% { text-shadow: 0 0 0 rgba(199,116,134,0); } }
 .ke-intro-sub {
   margin: 8px 0 0 !important;
   font-family: "Outfit", "Segoe UI", system-ui, sans-serif !important;
@@ -4173,6 +4236,29 @@ a.footer-mega {
   animation: ke-st-up 0.4s cubic-bezier(0.22,1,0.36,1) 1.92s both !important;
 }
 @keyframes ke-st-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+/* stepped progress bar */
+.ke-intro-progress {
+  position: absolute !important;
+  left: 50% !important;
+  bottom: 0 !important;
+  transform: translateX(-50%) !important;
+  width: 100% !important;
+  height: 3px !important;
+  background: rgba(94,58,77,0.1) !important;
+  z-index: 7 !important;
+  pointer-events: none !important;
+}
+.ke-intro-progress::after {
+  content: "" !important;
+  display: block !important;
+  height: 100% !important;
+  width: 100% !important;
+  background: linear-gradient(90deg, #c77486, #a3122a, #d8a86a) !important;
+  transform-origin: left center !important;
+  animation: ke-progress 2.6s linear both !important;
+}
+@keyframes ke-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 .ke-intro--card .ke-intro-skip {
   position: absolute !important;
@@ -4196,7 +4282,7 @@ a.footer-mega {
 @keyframes ke-skip-in { from { opacity: 0; transform: translate(50%, 12px); } to { opacity: 1; transform: translate(50%, 0); } }
 .ke-intro--card .ke-intro-skip:hover { background: #5e3a4d !important; color: #f4e1d2 !important; }
 .ke-intro--card.ke-intro--out { animation: ke-card-out 0.35s cubic-bezier(0.4, 0, 0.2, 1) forwards !important; }
-@keyframes ke-card-out { to { opacity: 0; transform: scale(1.04); visibility: hidden; } }
+@keyframes ke-card-out { to { opacity: 0; transform: scale(1.06); filter: blur(6px); visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) { .ke-intro.ke-intro--card { display: none !important; } }
 /* ---------- 46. hero only: spread-cards fan animation ---------- */
 .hero--editorial .hero-plate { overflow: visible !important; background: #f3efe9 !important; }
