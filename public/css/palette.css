@@ -1,0 +1,48 @@
+/* Soft luxury: near-white bg, plum ink, rosewood CTAs, sage/lavender accents only. */
+
+:root {
+  --bone: #ffffff !important;
+  --paper: #fbf8f5 !important;
+  --sand: #f4e1d2 !important;
+  --ink: #5e3a4d !important;
+  --ink-2: #5e3a4d !important;
+  --muted: #8a6a78 !important;
+  --accent: #c77486 !important;
+  --accent-2: #a8b89a !important;
+  --accent-3: #a7b0d6 !important;
+  --line: rgba(94, 58, 77, 0.14) !important;
+  --line-light: rgba(167, 176, 214, 0.4) !important;
+  --error: #c77486 !important;
+
+  --surface: #ffffff !important;
+  --surface-2: #fbf8f5 !important;
+  --surface-3: #f4e1d2 !important;
+  --line-strong: rgba(94, 58, 77, 0.28) !important;
+  --accent-soft: #f4e1d2 !important;
+  --saffron: #a7b0d6 !important;
+  --crimson: #c77486 !important;
+  --plum: #5e3a4d !important;
+  --rosewood: #c77486 !important;
+  --vanilla: #f4e1d2 !important;
+  --sage: #a8b89a !important;
+  --lavender: #a7b0d6 !important;
+}
+
+html,
+body {
+  background: #fbf8f5 !important;
+  color: #5e3a4d !important;
+}
+
+.order-warning,
+.order-status-banner,
+.checkout-status.is-error {
+  color: #5e3a4d;
+  background: #f4e1d2;
+}
+.visit-map-box-head {
+  background: #5e3a4d;
+  color: #f4e1d2;
+}
+.visit-map-box-pin { color: #c77486; }
+.visit-map-box { border-color: rgba(94, 58, 77, 0.25); }

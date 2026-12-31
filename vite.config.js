@@ -92,5 +92,10 @@ function adminApi() {
 export default defineConfig({
   base: "/theexstudio001-yra.github.io/",
   plugins: [react(), adminApi()],
+  build: {
+    rollupOptions: {
+      output: { entryFileNames: "assets/index.js" }
+    }
+  },
   server: { host: true, port: 5173 }
 });
