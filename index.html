@@ -55,6 +55,24 @@
           if (im.parentNode) im.parentNode.removeChild(im);
         });
       }).observe(plate, { childList: true, subtree: true });
+      setTimeout(function () {
+        var r = [];
+        var els = plate.querySelectorAll('*');
+        r.push('children=' + els.length);
+        els.forEach(function (el, i) {
+          if (i > 25) return;
+          var c = getComputedStyle(el);
+          var bg = c.backgroundImage;
+          if (bg && bg !== 'none') r.push('BG:' + el.tagName + '.' + (el.className||'').toString().substring(0,40) + '=' + bg.substring(0,80));
+          if (parseInt(c.zIndex) > 2) r.push('Z:' + el.tagName + '.' + (el.className||'').toString().substring(0,40) + '=z' + c.zIndex + ',pos=' + c.position);
+        });
+        var pb = getComputedStyle(plate, '::before');
+        var pa = getComputedStyle(plate, '::after');
+        if (pb.backgroundImage !== 'none') r.push('plate::before BG=' + pb.backgroundImage.substring(0,80));
+        if (pa.backgroundImage !== 'none') r.push('plate::after BG=' + pa.backgroundImage.substring(0,80));
+        r.push('plateKids=' + Array.prototype.map.call(plate.children, function(c){return c.tagName+'.'+(c.className||'').toString().substring(0,25)}).join(','));
+        document.documentElement.setAttribute('data-h2', r.join(' | '));
+      }, 2000);
       
     }
     return true;
