@@ -2727,7 +2727,7 @@ html.js main .passport-media img,
 html.js main .journal-media img,
 html.js .product-card img,
 html.js .category-card img,
-html.js img:not(.ke-intro-shawl):not(.ke-intro-shawl-2):not(.ke-intro-mark):not(.hero-fan-card) {
+html.js img:not(.ke-intro-shawl):not(.ke-intro-shawl-2):not(.ke-intro-mark) {
   opacity: 1 !important;
   transform: none !important;
   visibility: visible !important;
@@ -4195,109 +4195,486 @@ a.footer-mega {
   .ke-intro.ke-intro--card { display: none !important; }
 }
 
-/* ---------- 46. hero only: spread-cards fan animation ---------- */
-.hero--editorial .hero-plate { overflow: visible !important; background: #f3efe9 !important; }
-.hero--editorial .hero-plate > *:not(.hero-fan) { display: none !important; }
-.hero--editorial .hero-plate > img,
-.hero--editorial .hero-plate img:not(.hero-fan-card) {
-  display: none !important;
-  visibility: hidden !important;
-  opacity: 0 !important;
-  width: 0 !important;
-  height: 0 !important;
-  pointer-events: none !important;
+/* ---------- 46. responsive touch + mobile polish ---------- */
+
+/* Keep the directions CTA readable on the plum visit band. */
+.visit .visit-actions .btn--light {
+  background: #f4e1d2 !important;
+  border-color: #f4e1d2 !important;
+  color: #5e3a4d !important;
 }
-.hero--editorial .hero-plate img:not(.hero-fan-card),
-.hero--editorial .hero-plate > img,
-html.js .hero--editorial .hero-plate img:not(.hero-fan-card) {
-  display: none !important;
-  visibility: hidden !important;
-  opacity: 0 !important;
-  position: absolute !important;
-  width: 0 !important;
-  height: 0 !important;
-  pointer-events: none !important;
+.visit .visit-actions .btn--light:hover,
+.visit .visit-actions .btn--light:focus-visible {
+  background: #ffffff !important;
+  border-color: #ffffff !important;
+  color: #5e3a4d !important;
 }
-.hero-fan {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-  background: #f3efe9;
-  border-radius: 50%;
-  overflow: visible;
+
+/* Let the whole menu drawer scroll so links stay reachable on short screens. */
+.menu-drawer {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
 }
-.hero--editorial .hero-plate .hero-fan-card {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: clamp(70px, 15vw, 112px) !important;
-  height: auto !important;
-  max-width: none !important;
-  max-height: none !important;
-  aspect-ratio: 3 / 4 !important;
-  min-height: 0 !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  display: block !important;
-  object-fit: cover !important;
-  object-position: center top !important;
-  border: 3px solid #fff !important;
-  border-radius: 12px !important;
-  background: #f4e1d2;
-  box-shadow: 0 14px 32px -14px rgba(94, 58, 77, 0.5) !important;
-  zoom: 1 !important;
-  opacity: 0;
-  transform-origin: center center;
-  animation: fan-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-/* fan positions: pivot via translate + rotate, arc opening upward */
-html.js .hero--editorial .hero-plate .hero-fan-card:nth-child(1) {
-  transform: translate(-115%, -18%) rotate(-38deg) !important;
-  animation-delay: 0.05s;
-  z-index: 1;
-}
-html.js .hero--editorial .hero-plate .hero-fan-card:nth-child(2) {
-  transform: translate(-78%, -38%) rotate(-25deg) !important;
-  animation-delay: 0.1s;
-  z-index: 2;
-}
-html.js .hero--editorial .hero-plate .hero-fan-card:nth-child(3) {
-  transform: translate(-40%, -52%) rotate(-13deg) !important;
-  animation-delay: 0.15s;
-  z-index: 3;
-}
-html.js .hero--editorial .hero-plate .hero-fan-card:nth-child(4) {
-  transform: translate(-50%, -58%) rotate(0deg) !important;
-  animation-delay: 0.2s;
-  z-index: 7;
-}
-html.js .hero--editorial .hero-plate .hero-fan-card:nth-child(5) {
-  transform: translate(-10%, -52%) rotate(13deg) !important;
-  animation-delay: 0.15s;
-  z-index: 5;
-}
-html.js .hero--editorial .hero-plate .hero-fan-card:nth-child(6) {
-  transform: translate(22%, -38%) rotate(25deg) !important;
-  animation-delay: 0.1s;
+.menu-drawer .drawer-head {
+  position: sticky;
+  top: 0;
   z-index: 4;
+  background: var(--surface);
 }
-html.js .hero--editorial .hero-plate .hero-fan-card:nth-child(7) {
-  transform: translate(55%, -18%) rotate(38deg) !important;
-  animation-delay: 0.05s;
-  z-index: 2;
+.menu-drawer .menu-links {
+  flex: 0 0 auto;
+  overflow-y: visible;
 }
-@keyframes fan-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+.menu-toggle {
+  min-width: 44px;
+  min-height: 44px;
+  justify-content: center;
 }
-@media (max-width: 640px) {
-  .hero--editorial .hero-plate .hero-fan-card {
-    width: clamp(56px, 17vw, 84px) !important;
-    border-width: 2px !important;
-    border-radius: 10px !important;
+.menu-drawer .icon-button,
+.cart-drawer .icon-button {
+  width: 44px;
+  height: 44px;
+}
+
+@media (max-width: 900px) {
+  .header-main.wrap {
+    margin-inline: auto !important;
+  }
+  .brand {
+    justify-self: center;
+    max-width: 100%;
+  }
+  .header-actions {
+    gap: 0;
+  }
+  .header-action {
+    min-width: 36px;
+    min-height: 44px;
+    padding: 0 4px;
+  }
+  .header-action svg {
+    width: 19px;
+    height: 19px;
+  }
+  /* 16px prevents iOS Safari from zooming focused form fields. */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="submit"]):not([type="button"]),
+  select,
+  textarea {
+    font-size: 16px !important;
   }
 }
+
+@media (max-width: 760px) {
+  .menu-toggle {
+    padding: 0;
+  }
+  .brand {
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+  }
+  .brand .ke-pic,
+  .brand picture {
+    flex: none;
+  }
+  .brand-logo {
+    height: 38px;
+    max-height: 38px;
+    width: auto;
+    flex: none;
+  }
+  .card-add {
+    min-height: 42px;
+    padding-block: 10px;
+  }
+
+  /* Single-column product grid must not inherit min-content width. */
+  .product-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .product-layout > *,
+  .product-gallery,
+  .product-main,
+  .product-thumbs,
+  .product-info {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  .product-thumbs {
+    width: 100%;
+  }
+
+  .about-hero h1 {
+    font-size: clamp(38px, 10.5vw, 60px) !important;
+    line-height: 1.03 !important;
+  }
+  .contact-hero h1 {
+    font-size: clamp(36px, 10.5vw, 58px) !important;
+    line-height: 1.05 !important;
+  }
+}
+
+@media (max-width: 399.98px) {
+  .header-actions .header-action[href$="/wishlist"] {
+    display: none !important;
+  }
+}
+
+@media (max-width: 349.98px) {
+  .header-actions .header-action[href$="/contact"] {
+    display: none !important;
+  }
+}
+
+@media (max-width: 389.98px) {
+  .announcement {
+    padding-block: 0 !important;
+  }
+  .announcement .wrap {
+    min-height: 38px;
+    padding-block: 7px !important;
+    gap: 0 !important;
+    justify-content: center !important;
+  }
+  .announcement-note {
+    font-size: 10.5px !important;
+    letter-spacing: 0.06em !important;
+    white-space: nowrap;
+  }
+  .announcement-dot {
+    margin-right: 5px !important;
+  }
+}
+
+@media (max-height: 560px) {
+  .menu-drawer .menu-promo {
+    display: none !important;
+  }
+  .menu-drawer .drawer-head {
+    padding-block: 10px;
+  }
+  .menu-drawer .menu-links a {
+    padding-block: 10px;
+  }
+}
+
+/* ---------- 47. visit split showcase ---------- */
+
+main .visit.visit--split {
+  padding: clamp(40px, 5.5vw, 76px) 0 !important;
+  scroll-margin-top: 108px;
+}
+main .visit .visit-grid.visit-grid--split {
+  display: grid !important;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) !important;
+  align-items: center !important;
+  gap: clamp(32px, 4.5vw, 72px) !important;
+  padding-block: 0 !important;
+}
+main .visit .visit-grid--split > .visit-media {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  overflow: visible;
+}
+main .visit .visit-grid--split > .visit-media img {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 800 / 567 !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+  border: 1px solid rgba(246, 240, 231, 0.18);
+  border-radius: 18px;
+  background: #f4e1d2;
+  box-shadow: 0 24px 50px rgba(24, 12, 20, 0.28);
+  filter: saturate(0.96) contrast(1.02);
+}
+main .visit .visit-grid--split .visit-media figcaption {
+  margin-top: 11px;
+  color: rgba(246, 240, 231, 0.74);
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 0.005em;
+}
+main .visit .visit-grid--split .visit-copy {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+}
+main .visit .visit-grid--split .visit-copy h2 {
+  max-width: 12ch;
+  margin: 0 0 18px;
+  font-family: var(--display);
+  font-size: clamp(34px, 3.8vw, 52px);
+  font-weight: 500;
+  line-height: 1.03;
+  letter-spacing: -0.03em;
+  color: #fff8ef;
+  text-wrap: balance;
+}
+main .visit .visit-grid--split .visit-copy > p {
+  max-width: 46ch;
+  margin: 0 0 24px;
+  color: rgba(246, 240, 231, 0.84);
+  font-size: 17px;
+  line-height: 1.65;
+}
+main .visit .visit-grid--split .visit-details {
+  display: grid;
+  grid-template-columns: 1.05fr 0.9fr 1.35fr;
+  gap: 16px 20px;
+  margin: 0;
+  padding-top: 22px;
+  border-top: 1px solid rgba(246, 240, 231, 0.16);
+}
+main .visit .visit-grid--split .visit-details > div {
+  display: block;
+  min-width: 0;
+}
+main .visit .visit-grid--split .visit-details > div:first-child {
+  grid-column: 1 / -1;
+}
+main .visit .visit-grid--split .visit-details dt {
+  color: var(--sand);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+main .visit .visit-grid--split .visit-details dd {
+  margin: 5px 0 0;
+  color: rgba(246, 240, 231, 0.94);
+  font-size: 13.5px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+main .visit .visit-grid--split .visit-details a {
+  color: #fff8ef;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+main .visit .visit-grid--split .visit-actions {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+  margin-top: 24px;
+}
+main .visit .visit-grid--split .visit-actions .btn--light {
+  min-height: 50px;
+  padding: 0 24px;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  box-shadow: 0 12px 26px rgba(24, 12, 20, 0.22);
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+main .visit .visit-grid--split .visit-actions .visit-cta:hover,
+main .visit .visit-grid--split .visit-actions .visit-cta:focus-visible {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 30px rgba(24, 12, 20, 0.28);
+}
+main .visit .visit-grid--split .visit-actions .visit-cta:active {
+  transform: translateY(0);
+}
+main .visit .visit-grid--split .visit-actions .visit-cta-arrow {
+  display: inline-block;
+  font-size: 1.1em;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+main .visit .visit-grid--split .visit-actions .visit-cta:hover .visit-cta-arrow,
+main .visit .visit-grid--split .visit-actions .visit-cta:focus-visible .visit-cta-arrow {
+  transform: translate(2px, -2px);
+}
+main .visit .visit-grid--split .visit-actions .text-link--light {
+  min-height: 44px;
+  color: #fff8ef;
+  font-size: 14px;
+  font-weight: 600;
+}
+main .visit .visit-grid--split .visit-actions .text-link--light:hover,
+main .visit .visit-grid--split .visit-actions .text-link--light:focus-visible {
+  color: #f4e1d2;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .hero--editorial .hero-plate .hero-fan-card { animation: none !important; opacity: 1; }
+  main .visit .visit-grid--split .visit-actions .btn--light,
+  main .visit .visit-grid--split .visit-actions .visit-cta-arrow {
+    transition: none;
+  }
+}
+
+@media (max-width: 1179.98px) {
+  main .visit .visit-grid--split .visit-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px 22px;
+  }
+  main .visit .visit-grid--split .visit-details > div:first-child,
+  main .visit .visit-grid--split .visit-details > div:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 900px) {
+  main .visit .visit-grid.visit-grid--split {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 30px !important;
+  }
+  main .visit .visit-grid--split > .visit-media,
+  main .visit .visit-grid--split .visit-copy {
+    max-width: 640px;
+    margin-inline: auto;
+  }
+  main .visit .visit-grid--split .visit-copy h2 {
+    max-width: none;
+  }
+}
+
+@media (max-width: 600px) {
+  main .visit.visit--split {
+    padding: 34px 0 38px !important;
+  }
+  main .visit .visit-grid.visit-grid--split {
+    gap: 24px !important;
+  }
+  main .visit .visit-grid--split > .visit-media,
+  main .visit .visit-grid--split .visit-copy {
+    max-width: none;
+  }
+  main .visit .visit-grid--split > .visit-media img {
+    border-radius: 14px;
+  }
+  main .visit .visit-grid--split .visit-copy h2 {
+    margin-bottom: 14px;
+    font-size: clamp(32px, 9.6vw, 42px);
+  }
+  main .visit .visit-grid--split .visit-copy > p {
+    margin-bottom: 20px;
+    font-size: 16px;
+    line-height: 1.62;
+  }
+  main .visit .visit-grid--split .visit-details {
+    gap: 14px 18px;
+    padding-top: 18px;
+  }
+  main .visit .visit-grid--split .visit-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    margin-top: 22px;
+  }
+  main .visit .visit-grid--split .visit-actions .btn--light {
+    width: 100%;
+    min-height: 52px;
+  }
+  main .visit .visit-grid--split .visit-actions .text-link--light {
+    justify-content: center;
+  }
+}
+
+/* ---------- 48. hero card spread (shawl fan) ---------- */
+.hero--editorial .hero-plate.hero-plate--spread,
+html.js .hero--editorial .hero-plate.hero-plate--spread {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100% !important;
+  max-width: 700px;
+  aspect-ratio: auto !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+  padding: 0 !important;
+  min-height: 0 !important;
+  animation: none !important;
+}
+.hero--editorial .hero-plate--spread::before,
+.hero--editorial .hero-plate--spread::after,
+html.js .hero--editorial .hero-plate--spread::before,
+html.js .hero--editorial .hero-plate--spread::after {
+  content: none !important;
+  display: none !important;
+  border: 0 !important;
+  animation: none !important;
+}
+.hero-card-spread-mount {
+  width: 100%;
+  min-height: 1px;
+}
+.hero--editorial .hero-plate--spread .hero-plate-meta {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 12px;
+  margin: 0;
+  padding: 16px 0 0 !important;
+  font-family: "Outfit", "Helvetica Neue", Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted, #8a6a78);
+  text-align: center;
+}
+.hero--editorial .hero-plate--spread .hero-plate-meta > span {
+  color: var(--accent, #c77486);
+  font-weight: 600;
+}
+.hero--editorial .hero-plate--spread .hero-plate-meta a {
+  color: var(--ink, #5e3a4d);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(94, 58, 77, 0.28);
+  padding-bottom: 2px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.hero--editorial .hero-plate--spread .hero-plate-meta a:hover,
+.hero--editorial .hero-plate--spread .hero-plate-meta a:focus-visible {
+  color: var(--accent, #c77486);
+  border-color: var(--accent, #c77486);
+}
+.hero--editorial .hero-plate--spread figcaption {
+  display: block !important;
+  max-width: 46ch;
+  margin: 7px auto 0;
+  padding: 0;
+  font-family: "Outfit", "Helvetica Neue", Arial, sans-serif;
+  font-size: 12.5px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: 0.005em;
+  text-transform: none;
+  color: var(--muted, #8a6a78);
+  text-align: center;
+}
+@media (max-width: 860px) {
+  .hero--editorial .hero-plate.hero-plate--spread,
+  html.js .hero--editorial .hero-plate.hero-plate--spread {
+    width: 100% !important;
+    max-width: 680px;
+    margin: 2px auto 6px !important;
+    order: -1;
+  }
+  .hero--editorial .hero-plate--spread .hero-plate-meta {
+    padding-top: 10px !important;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+  }
+  .hero--editorial .hero-plate--spread figcaption {
+    max-width: 34ch;
+    margin-top: 5px;
+    font-size: 12px;
+  }
 }

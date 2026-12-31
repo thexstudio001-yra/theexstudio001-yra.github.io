@@ -1,0 +1,140 @@
+.hero-card-spread {
+  position: relative;
+  width: 100%;
+  max-width: 724px;
+  margin: 0 auto;
+  isolation: isolate;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hero-card-spread::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  top: 52%;
+  width: 86%;
+  height: 72%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(199, 116, 134, 0.17) 0%,
+    rgba(167, 176, 214, 0.1) 42%,
+    rgba(251, 248, 245, 0) 72%
+  );
+  filter: blur(14px);
+  pointer-events: none;
+}
+
+.hcs-stage {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 50%;
+  transform-origin: top center;
+}
+
+.hcs-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  box-sizing: border-box;
+  padding: 5px;
+  border: 1px solid rgba(94, 58, 77, 0.18);
+  border-radius: 17px;
+  background: linear-gradient(150deg, #fdf8f3 0%, #f4e1d2 100%);
+  box-shadow:
+    0 24px 38px -24px rgba(94, 58, 77, 0.55),
+    0 8px 16px -10px rgba(94, 58, 77, 0.22);
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+  transform-origin: center center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: transform, opacity, filter;
+  cursor: pointer;
+  transition:
+    transform 0.68s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.38s ease,
+    filter 0.38s ease,
+    box-shadow 0.38s ease;
+}
+
+.hcs-card img {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 11px !important;
+  box-shadow: none !important;
+  object-fit: cover !important;
+  object-position: center top !important;
+  aspect-ratio: auto !important;
+  background: #fbf8f5;
+  transform: none !important;
+  animation: none !important;
+  zoom: 1 !important;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.hcs-card.is-dimmed {
+  opacity: 0.9;
+  filter: saturate(0.78) brightness(0.92);
+}
+
+.hcs-card.is-active {
+  z-index: 40;
+  opacity: 1;
+  filter: none;
+  box-shadow:
+    0 36px 54px -22px rgba(94, 58, 77, 0.58),
+    0 12px 24px -14px rgba(94, 58, 77, 0.3),
+    0 0 0 1px rgba(199, 116, 134, 0.4);
+}
+
+.hcs-card:focus-visible {
+  outline: 2px solid var(--accent, #c77486);
+  outline-offset: 3px;
+  box-shadow:
+    0 36px 54px -22px rgba(94, 58, 77, 0.58),
+    0 0 0 5px rgba(94, 58, 77, 0.35);
+}
+
+.hcs-sr {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 860px) {
+  .hero-card-spread::before {
+    width: 92%;
+    height: 76%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hcs-card {
+    transition: none !important;
+  }
+}

@@ -9,6 +9,7 @@
     "dev:api": "node --env-file-if-exists=.env scripts/dev-api.mjs",
     "dev:site": "node scripts/dev-site.mjs",
     "build:seo": "node scripts/build-static-seo.mjs",
+    "build:hero-cards": "node scripts/build-hero-cards.mjs",
     "extract": "node scripts/extract-catalog.mjs && node scripts/extract-help.mjs",
     "build:seed": "node scripts/build-seed-sql.mjs --out supabase/seed/catalog_seed.generated.sql --force && node scripts/build-help-sql.mjs --out supabase/seed/help_seed.generated.sql --force",
     "seed:rebuild": "npm run extract && npm run build:seed",
@@ -19,10 +20,25 @@
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.6.4",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
     "deno": "^2.9.10",
-    "sharp": "^0.35.6"
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
   },
   "engines": {
     "node": ">=22"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.97.0",
+    "motion": "^15.0.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.3"
   }
 }
