@@ -4346,7 +4346,7 @@ a.footer-mega {
   18% { opacity: 1; }
   100% { opacity: 0; transform: translate3d(var(--bx, 90px), var(--by, -70px), 0) rotate(var(--br, 320deg)) scale(1.3); }
 }@media (prefers-reduced-motion: reduce) { .ke-intro.ke-intro--card { display: none !important; } }
-/* ---------- 46. hero only: spread-cards fan animation ---------- */
+/* ---------- 46. hero only: circular moving spread-cards carousel ---------- */
 .hero--editorial .hero-plate { overflow: visible !important; background: #f3efe9 !important; }
 .hero--editorial .hero-plate > *:not(.hero-fan) { display: none !important; }
 .hero--editorial .hero-plate > img,
@@ -4374,15 +4374,39 @@ html.js .hero--editorial .hero-plate img:not(.hero-fan-card) {
   inset: 0;
   z-index: 3;
   pointer-events: none;
-  background: #f3efe9;
+  background: radial-gradient(circle at 50% 45%, #fff 0%, #f4e1d2 72%, #ecd5c4 100%);
+  border: 1.5px solid rgba(199, 116, 134, 0.55);
   border-radius: 50%;
+  box-shadow: 0 24px 60px -24px rgba(94, 58, 77, 0.28), inset 0 0 0 8px rgba(255,255,255,0.45);
   overflow: visible;
+  animation: fan-sway 7s ease-in-out infinite alternate !important;
+}
+.hero-fan::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: -14px !important;
+  border-radius: 50% !important;
+  border: 1.5px dashed rgba(199, 116, 134, 0.65) !important;
+  animation: fan-ring-spin 16s linear infinite !important;
+}
+.hero-fan::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: -14px !important;
+  border-radius: 50% !important;
+  background: radial-gradient(circle at 50% 6%, #c77486 0 4px, transparent 5px) !important;
+  animation: fan-ring-spin 16s linear infinite !important;
+}
+@keyframes fan-ring-spin { to { transform: rotate(360deg); } }
+@keyframes fan-sway {
+  from { transform: rotate(-8deg) scale(0.985); }
+  to { transform: rotate(8deg) scale(1.015); }
 }
 .hero--editorial .hero-plate .hero-fan-card {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: clamp(70px, 15vw, 112px) !important;
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  width: clamp(52px, 11vw, 82px) !important;
   height: auto !important;
   max-width: none !important;
   max-height: none !important;
@@ -4400,55 +4424,29 @@ html.js .hero--editorial .hero-plate img:not(.hero-fan-card) {
   zoom: 1 !important;
   opacity: 0;
   transform-origin: center center;
-  animation: fan-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: fan-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards, fan-float 3s ease-in-out infinite alternate !important;
 }
-/* fan positions: pivot via translate + rotate, arc opening upward */
-html.js .hero--editorial .hero-plate .hero-fan-card:nth-child(1) {
-  transform: translate(-115%, -18%) rotate(-38deg) !important;
-  animation-delay: 0.05s;
-  z-index: 1;
+html.js .hero--editorial .hero-plate .hero-fan-card {
+  transform: translate(-50%, -50%) rotate(var(--a, 0deg)) translateY(calc(-1 * var(--r, 84px))) rotate(calc(-1 * var(--a, 0deg))) !important;
 }
-html.js .hero--editorial .hero-plate .hero-fan-card:nth-child(2) {
-  transform: translate(-78%, -38%) rotate(-25deg) !important;
-  animation-delay: 0.1s;
-  z-index: 2;
-}
-html.js .hero--editorial .hero-plate .hero-fan-card:nth-child(3) {
-  transform: translate(-40%, -52%) rotate(-13deg) !important;
-  animation-delay: 0.15s;
-  z-index: 3;
-}
-html.js .hero--editorial .hero-plate .hero-fan-card:nth-child(4) {
-  transform: translate(-50%, -58%) rotate(0deg) !important;
-  animation-delay: 0.2s;
-  z-index: 7;
-}
-html.js .hero--editorial .hero-plate .hero-fan-card:nth-child(5) {
-  transform: translate(-10%, -52%) rotate(13deg) !important;
-  animation-delay: 0.15s;
-  z-index: 5;
-}
-html.js .hero--editorial .hero-plate .hero-fan-card:nth-child(6) {
-  transform: translate(22%, -38%) rotate(25deg) !important;
-  animation-delay: 0.1s;
-  z-index: 4;
-}
-html.js .hero--editorial .hero-plate .hero-fan-card:nth-child(7) {
-  transform: translate(55%, -18%) rotate(38deg) !important;
-  animation-delay: 0.05s;
-  z-index: 2;
-}
-@keyframes fan-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
+html.js .hero--editorial .hero-plate .hero-fan-card:nth-child(1) { --a: 0deg; --r: clamp(56px, 12vw, 96px); animation-delay: 0.05s, 0s; z-index: 4; }
+html.js .hero--editorial .hero-plate .hero-fan-card:nth-child(2) { --a: 51.43deg; --r: clamp(56px, 12vw, 96px); animation-delay: 0.1s, -0.4s; z-index: 3; }
+html.js .hero--editorial .hero-plate .hero-fan-card:nth-child(3) { --a: 102.86deg; --r: clamp(56px, 12vw, 96px); animation-delay: 0.15s, -0.8s; z-index: 2; }
+html.js .hero--editorial .hero-plate .hero-fan-card:nth-child(4) { --a: 154.29deg; --r: clamp(56px, 12vw, 96px); animation-delay: 0.2s, -1.2s; z-index: 1; }
+html.js .hero--editorial .hero-plate .hero-fan-card:nth-child(5) { --a: 205.71deg; --r: clamp(56px, 12vw, 96px); animation-delay: 0.15s, -1.6s; z-index: 1; }
+html.js .hero--editorial .hero-plate .hero-fan-card:nth-child(6) { --a: 257.14deg; --r: clamp(56px, 12vw, 96px); animation-delay: 0.1s, -2s; z-index: 2; }
+html.js .hero--editorial .hero-plate .hero-fan-card:nth-child(7) { --a: 308.57deg; --r: clamp(56px, 12vw, 96px); animation-delay: 0.05s, -2.4s; z-index: 3; }
+@keyframes fan-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fan-float { from { translate: 0 0; } to { translate: 0 -7px; } }
 @media (max-width: 640px) {
   .hero--editorial .hero-plate .hero-fan-card {
-    width: clamp(56px, 17vw, 84px) !important;
+    width: clamp(44px, 13vw, 64px) !important;
     border-width: 2px !important;
     border-radius: 10px !important;
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero--editorial .hero-plate .hero-fan-card { animation: none !important; opacity: 1; }
+  .hero-fan { animation: none !important; }
+  .hero-fan::before, .hero-fan::after { animation: none !important; }
 }
