@@ -4450,3 +4450,65 @@ html.js .hero--editorial .hero-plate .hero-fan-card:nth-child(7) { --a: 308.57de
   .hero-fan { animation: none !important; }
   .hero-fan::before, .hero-fan::after { animation: none !important; }
 }
+
+/* ---------- 47. tight spacing: kill remaining white space / gaps ---------- */
+main .section,
+main .section--white,
+main .section--tight,
+main .quote-band,
+main .edit-band,
+main .trust-band,
+main .visit,
+main .hero--editorial {
+  padding-block: 8px !important;
+  margin-block: 0 !important;
+}
+main > * + * { margin-top: 6px !important; }
+main .wrap { gap: 6px !important; padding-inline: 12px !important; }
+main .wrap > * + * { margin-top: 6px !important; }
+main .section-head { margin-bottom: 8px !important; gap: 2px !important; }
+main .hero-topline { padding-bottom: 6px !important; }
+main .hero-actions { margin-top: 8px !important; gap: 8px !important; }
+main .hero-meta { margin-top: 8px !important; gap: 8px !important; }
+main .hero-display { margin-top: 10px !important; margin-bottom: 6px !important; }
+main .hero-lower { margin-top: 10px !important; gap: 10px !important; }
+main .hero-ticker { margin-top: 8px !important; padding: 6px 10px !important; }
+main .hero-plate { padding: 4px !important; margin: 0 0 4px !important; }
+main .hero-plate-meta { margin-top: 4px !important; padding-bottom: 4px !important; }
+main .hero-index-label { padding: 4px 0 !important; margin-bottom: 0 !important; }
+main .hero-index a { padding: 6px 0 !important; }
+main .product-info,
+main .product-card-body,
+main .category-info { gap: 4px !important; padding: 6px 8px 8px !important; }
+main .product-grid,
+main .category-grid,
+main .blog-grid,
+main .article-grid,
+main .journal-grid,
+main .collection-grid,
+main .related .product-grid { gap: 6px !important; }
+main .quote-band-foot { gap: 8px !important; padding-top: 8px !important; }
+main .edit-band-inner { padding: 8px !important; }
+main .trust-card { gap: 6px !important; padding: 8px !important; }
+main .passport-grid { gap: 8px !important; }
+main .passport-list { margin: 8px 0 !important; padding: 10px !important; }
+main .passport-row { gap: 8px !important; padding: 6px !important; }
+main .visit-grid { padding: 10px !important; gap: 8px !important; }
+main .visit-details { margin: 8px 0 !important; gap: 8px !important; }
+main .visit-actions { margin-top: 8px !important; }
+main .journal-card { padding: 6px 8px !important; }
+main .ke-review-card { padding: 10px !important; }
+main .ke-review-card figcaption,
+main figure figcaption { margin-top: 6px !important; }
+main .filters,
+main .collection-head,
+main .collection-toolbar { margin-bottom: 6px !important; padding-block: 4px !important; }
+main .related,
+main .recommendations { padding-top: 8px !important; }
+main .cta-band,
+main .newsletter,
+main .promo { padding-block: 8px !important; margin-top: 6px !important; }
+main .site-footer { margin-top: 6px !important; padding-block: 12px 8px !important; }
+main .footer-top { gap: 8px !important; margin-bottom: 8px !important; }
+main .footer-bottom { margin-top: 4px !important; padding-top: 6px !important; }
+main p { margin-bottom: 4px !important; }
