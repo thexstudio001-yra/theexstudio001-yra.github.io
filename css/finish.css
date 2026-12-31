@@ -4372,52 +4372,15 @@ main .visit .visit-grid.visit-grid--split {
   gap: clamp(32px, 4.5vw, 72px) !important;
   padding-block: 0 !important;
 }
-main .visit .visit-grid--split > .visit-media-duo {
-  display: grid;
-  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
-  align-items: start;
-  gap: clamp(12px, 1.5vw, 20px);
+main .visit .visit-grid--split > .visit-spiral-root {
+  display: block;
+  position: relative;
   width: 100%;
   max-width: none;
   min-width: 0;
+  height: 600px;
   margin: 0;
-}
-main .visit .visit-grid--split .visit-photo {
-  position: relative;
-  min-width: 0;
-  margin: 0;
-}
-main .visit .visit-grid--split .visit-photo--main {
-  margin-top: clamp(26px, 3.6vw, 44px);
-}
-main .visit .visit-grid--split .visit-photo--detail {
-  margin-top: 0;
-}
-main .visit .visit-grid--split .visit-photo img {
-  display: block;
-  width: 100% !important;
-  height: auto !important;
-  object-fit: cover !important;
-  object-position: center center !important;
-  border: 1px solid rgba(246, 240, 231, 0.18);
-  border-radius: 16px;
-  background: #f4e1d2;
-  box-shadow: 0 24px 46px rgba(24, 12, 20, 0.28);
-  filter: saturate(0.97) contrast(1.02);
-}
-main .visit .visit-grid--split .visit-photo--main img {
-  aspect-ratio: 1 / 1 !important;
-}
-main .visit .visit-grid--split .visit-photo--detail img {
-  aspect-ratio: 3 / 4 !important;
-}
-main .visit .visit-grid--split .visit-photo figcaption {
-  max-width: 30ch;
-  margin-top: 10px;
-  color: rgba(246, 240, 231, 0.72);
-  font-size: 12px;
-  line-height: 1.5;
-  letter-spacing: 0.005em;
+  overflow: hidden;
 }
 main .visit .visit-grid--split .visit-copy {
   width: 100%;
@@ -4547,7 +4510,7 @@ main .visit .visit-grid--split .visit-actions .text-link--light:focus-visible {
     grid-template-columns: minmax(0, 1fr) !important;
     gap: 30px !important;
   }
-  main .visit .visit-grid--split > .visit-media-duo,
+  main .visit .visit-grid--split > .visit-spiral-root,
   main .visit .visit-grid--split .visit-copy {
     max-width: 640px;
     margin-inline: auto;
@@ -4564,23 +4527,12 @@ main .visit .visit-grid--split .visit-actions .text-link--light:focus-visible {
   main .visit .visit-grid.visit-grid--split {
     gap: 24px !important;
   }
-  main .visit .visit-grid--split > .visit-media-duo,
+  main .visit .visit-grid--split > .visit-spiral-root,
   main .visit .visit-grid--split .visit-copy {
     max-width: none;
   }
-  main .visit .visit-grid--split > .visit-media-duo {
-    gap: 10px;
-  }
-  main .visit .visit-grid--split .visit-photo--main {
-    margin-top: 22px;
-  }
-  main .visit .visit-grid--split .visit-photo img {
-    border-radius: 13px;
-  }
-  main .visit .visit-grid--split .visit-photo figcaption {
-    margin-top: 8px;
-    font-size: 11.5px;
-    line-height: 1.45;
+  main .visit .visit-grid--split > .visit-spiral-root {
+    height: 440px;
   }
   main .visit .visit-grid--split .visit-copy h2 {
     margin-bottom: 14px;

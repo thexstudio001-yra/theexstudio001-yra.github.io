@@ -10,6 +10,7 @@
     "dev:site": "node scripts/dev-site.mjs",
     "build:seo": "node scripts/build-static-seo.mjs",
     "build:hero-cards": "node scripts/build-hero-cards.mjs",
+    "build:visit-spiral": "node scripts/build-visit-spiral.mjs",
     "extract": "node scripts/extract-catalog.mjs && node scripts/extract-help.mjs",
     "build:seed": "node scripts/build-seed-sql.mjs --out supabase/seed/catalog_seed.generated.sql --force && node scripts/build-help-sql.mjs --out supabase/seed/help_seed.generated.sql --force",
     "seed:rebuild": "npm run extract && npm run build:seed",
