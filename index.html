@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/theexstudio001-yra.github.io/css/finish.css?v=75">
+  <link rel="stylesheet" href="/theexstudio001-yra.github.io/css/finish.css?v=76">
   <script>
 (function () {
   var BASE = '/theexstudio001-yra.github.io';
@@ -153,7 +153,7 @@
       var skip = document.getElementById('ke-intro-skip');
       if (skip) skip.addEventListener('click', hide);
       el.addEventListener('click', hide);
-      setTimeout(hide, 2600);
+      setTimeout(hide, 3400);
       window.addEventListener('keydown', function (e) {
         if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') hide();
       });
@@ -449,7 +449,6 @@
   Array.prototype.slice.call(plate.querySelectorAll('img')).forEach(function (im) { if (!im.classList.contains('hero-fan-card') && im.parentNode) im.parentNode.removeChild(im); }); plate.appendChild(fan);
 })();
 </script>
-<script>
-setTimeout(function(){var e=document.getElementById('ke-intro');if(!e){document.documentElement.setAttribute('data-aintro','GONE');return;}var r=[];['ke-pf','ke-sn','ke-bp','ke-intro-loom','ke-intro-kicker','ke-intro-title'].forEach(function(c){var el=e.querySelector('.'+c);if(!el){r.push(c+':MISSING');return;}var s=getComputedStyle(el);r.push(c+':op='+s.opacity+',an='+s.animationName+',disp='+s.display+',vis='+s.visibility+',tf='+s.transform.substring(0,40));});document.documentElement.setAttribute('data-aintro',r.join(' | '));},900);
-</script></body>
+
+</body>
 </html>

@@ -4256,7 +4256,7 @@ a.footer-mega {
   width: 100% !important;
   background: linear-gradient(90deg, #c77486, #a3122a, #d8a86a) !important;
   transform-origin: left center !important;
-  animation: ke-progress 2.6s linear both !important;
+  animation: ke-progress 3.2s linear both !important;
 }
 @keyframes ke-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
