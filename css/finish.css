@@ -4362,7 +4362,7 @@ a.footer-mega {
 /* ---------- 47. visit split showcase ---------- */
 
 main .visit.visit--split {
-  padding: clamp(40px, 5.5vw, 76px) 0 !important;
+  padding: clamp(34px, 3.6vw, 52px) 0 !important;
   scroll-margin-top: 108px;
 }
 main .visit .visit-grid.visit-grid--split {
@@ -4378,7 +4378,7 @@ main .visit .visit-grid--split > .visit-spiral-root {
   width: 100%;
   max-width: none;
   min-width: 0;
-  height: 600px;
+  height: 440px;
   margin: 0;
   overflow: hidden;
 }
@@ -4508,7 +4508,7 @@ main .visit .visit-grid--split .visit-actions .text-link--light:focus-visible {
 @media (max-width: 900px) {
   main .visit .visit-grid.visit-grid--split {
     grid-template-columns: minmax(0, 1fr) !important;
-    gap: 30px !important;
+    gap: 24px !important;
   }
   main .visit .visit-grid--split > .visit-spiral-root,
   main .visit .visit-grid--split .visit-copy {
@@ -4522,17 +4522,17 @@ main .visit .visit-grid--split .visit-actions .text-link--light:focus-visible {
 
 @media (max-width: 600px) {
   main .visit.visit--split {
-    padding: 34px 0 38px !important;
+    padding: 30px 0 34px !important;
   }
   main .visit .visit-grid.visit-grid--split {
-    gap: 24px !important;
+    gap: 18px !important;
   }
   main .visit .visit-grid--split > .visit-spiral-root,
   main .visit .visit-grid--split .visit-copy {
     max-width: none;
   }
   main .visit .visit-grid--split > .visit-spiral-root {
-    height: 440px;
+    height: 330px;
   }
   main .visit .visit-grid--split .visit-copy h2 {
     margin-bottom: 14px;
